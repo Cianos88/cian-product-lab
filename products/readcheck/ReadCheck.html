@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ReadCheck — sponsor script review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#182638;font:15px/1.5 system-ui,sans-serif}header{background:#142339;color:white;padding:25px max(5%,calc((100vw - 1200px)/2));border-bottom:5px solid #45c8a9}h1,h2,p{margin:0 0 10px}h1{font-size:30px;letter-spacing:-1px}h2{font-size:19px}small,.muted{color:#56667a}header small{color:#b8cce1}main{max-width:1200px;margin:auto;padding:20px;display:grid;grid-template-columns:1.15fr .85fr;gap:18px}section{background:white;border:1px solid #dce3eb;border-radius:14px;padding:20px;min-width:0}label{display:block;font-weight:650;margin:12px 0 4px}textarea,input,select,button{font:inherit}textarea,input,select{width:100%;border:1px solid #b9c7d7;border-radius:7px;padding:9px;background:#fff;color:inherit}textarea{resize:vertical;min-height:75px}button{border:0;border-radius:8px;padding:9px 14px;background:#176451;color:white;font-weight:650;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#e8eef4;color:#26394c}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{border-radius:20px;padding:4px 10px;background:#e8eef4;font-size:13px;font-weight:700}.ok{background:#e0f6ed;color:#125b40}.bad{background:#ffe9db;color:#864016}ul{padding:0;list-style:none}li{padding:9px 0;border-bottom:1px solid #e5eaf0;overflow-wrap:anywhere}li b{display:block}.pass{color:#146447}.fail{color:#a3481c}.full{grid-column:1/-1}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f6fa;padding:12px;border-radius:8px;font:14px/1.5 system-ui}footer{max-width:1200px;margin:auto;padding:0 20px 24px;color:#56667a}@media(max-width:720px){main{grid-template-columns:1fr;padding:12px}section{padding:15px}}
+</style>
+<header><small>PRIVATE WORKSPACE · PODCAST AD OPERATIONS</small><h1>ReadCheck</h1><p>Review sponsor scripts against the brief before a human signs off.</p></header>
+<main>
+<section><h2>Campaign brief</h2><p class="muted">Choose a fictional example or edit the fields for a new review.</p>
+<label for="sample">Example</label><select id="sample"></select>
+<label for="name">Campaign name</label><input id="name">
+<label for="required">Required exact phrases</label><textarea id="required" rows="3"></textarea><small>One phrase per line. Include disclosure and call to action.</small>
+<label for="forbidden">Prohibited phrases</label><textarea id="forbidden" rows="2"></textarea>
+<label for="limit">Maximum words</label><input id="limit" type="number" min="1" step="1">
+<label for="script">Host script</label><textarea id="script" rows="6"></textarea>
+<div class="actions"><button id="reset" class="secondary">Reset example</button></div></section>
+<section><div class="row"><h2>Live checks</h2><span id="badge" class="pill"></span></div><p class="muted">Literal text checks ignore case and extra spaces. A human must verify meaning and accuracy.</p><ul id="checks"></ul>
+<h2>Human decision</h2><p id="status" class="muted"></p><label for="note">Reviewer note</label><textarea id="note" rows="2" placeholder="What should change?"></textarea>
+<div class="actions"><button id="approve">Approve</button><button id="revise" class="secondary">Request revision</button></div>
+<p class="muted">Editing the brief or script invalidates the previous decision.</p></section>
+<section class="full"><h2>Unsent review email</h2><p class="muted">Copy or download the draft for manual review. Nothing is sent.</p><pre id="email"></pre><div class="actions"><button id="copy">Copy draft</button><button id="download" class="secondary">Download .txt</button><span id="feedback" role="status"></span></div></section>
+</main><footer>Local-only demo · Fictional examples · No accounts or external services</footer>
+<script>(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory();else root.ReadCheck=factory()})(typeof globalThis!=='undefined'?globalThis:this,function(){
+ const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+ const normal=s=>String(s||'').toLowerCase().replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim();
+ const words=s=>(String(s||'').trim().match(/\S+/g)||[]).length;
+ function check(c){
+  const script=normal(c.script), results=[];
+  const add=(label,pass,detail)=>results.push({label,pass,detail});
+  add('Script supplied',!!script,script?'Text available':'Paste a script');
+  const limit=Number(c.limit);
+  add('Word limit',Number.isInteger(limit)&&limit>0&&words(c.script)<=limit,words(c.script)+' / '+(limit||'invalid')+' words');
+  for(const phrase of lines(c.required)) add('Required phrase',script.includes(normal(phrase)),phrase);
+  for(const phrase of lines(c.forbidden)) add('Prohibited phrase',!script.includes(normal(phrase)),phrase);
+  return {results,issues:results.filter(x=>!x.pass).length,wordCount:words(c.script)};
+ }
+ function snapshot(c){return JSON.stringify([c.name,c.script,c.required,c.forbidden,c.limit])}
+ function status(c){return c.review && c.review.snapshot===snapshot(c)?c.review.decision:'Pending review'}
+ function draft(c){
+  const report=check(c), state=status(c);
+  const intro=state==='Approved'&&report.issues===0?'The current script has been approved by the reviewer.':'The current script needs review before approval.';
+  const issues=report.results.filter(x=>!x.pass).map(x=>'- '+x.label+': '+x.detail).join('\n');
+  return 'Subject: '+c.name+' — script review\n\nHi,\n\n'+intro+'\n'+(issues?'\nItems to address:\n'+issues+'\n':'')+'\nReview status: '+state+'\n'+(c.review&&c.review.note&&c.review.snapshot===snapshot(c)?'Reviewer note: '+c.review.note+'\n':'')+'\nThanks';
+ }
+ const samples=[
+  {name:'Pitchside Coffee · Episode 41',required:'This episode is sponsored by Pitchside Coffee.\nUse code MATCH at checkout.',forbidden:'cures fatigue\nguaranteed energy',limit:80,script:'This episode is sponsored by Pitchside Coffee. Their new matchday blend is available online. Use code MATCH at checkout. Your first order gets 10% off.'},
+  {name:'Archive Audio · Episode 12',required:'This episode is sponsored by Archive Audio.\nVisit archive.example/scene.',forbidden:'guaranteed results',limit:60,script:'This episode is sponsored by Archive Audio. Their library has guaranteed results for every edit.'}
+ ];
+ return {lines,words,check,snapshot,status,draft,samples};
+});
+</script>
+<script>
+const E=ReadCheck, $=id=>document.getElementById(id), fields=['name','required','forbidden','limit','script'];
+let selected=0, review=null;
+const storageKey='readcheck-demo-v1';
+function current(){return {...Object.fromEntries(fields.map(k=>[k,$(k).value])),review}}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify({selected,form:current()}))}catch{}}
+function fill(c){fields.forEach(k=>$(k).value=c[k]??'');review=c.review||null;$('note').value=review?.note||''}
+function render(){
+ const c=current(), report=E.check(c);
+ $('badge').textContent=report.issues?report.issues+' issue(s)':'Checks clear';
+ $('badge').className='pill '+(report.issues?'bad':'ok');
+ $('checks').replaceChildren(...report.results.map(r=>{let li=document.createElement('li'),b=document.createElement('b');b.className=r.pass?'pass':'fail';b.textContent=(r.pass?'✓ ':'! ')+r.label;li.append(b,document.createTextNode(r.detail));return li}));
+ $('status').textContent='Status: '+E.status(c);
+ $('approve').disabled=report.issues>0;
+ $('email').textContent=E.draft(c);save();
+}
+E.samples.forEach((s,i)=>{let o=document.createElement('option');o.value=i;o.textContent=s.name;$('sample').append(o)});
+let saved;try{saved=JSON.parse(localStorage.getItem(storageKey)||'null')}catch{}
+if(saved&&Number.isInteger(saved.selected)&&E.samples[saved.selected]&&saved.form){selected=saved.selected;fill(saved.form)}else fill(E.samples[0]);
+$('sample').value=selected;
+$('sample').onchange=()=>{selected=Number($('sample').value);fill(E.samples[selected]);render()};
+$('reset').onclick=()=>{fill(E.samples[selected]);render()};
+fields.forEach(k=>$(k).addEventListener('input',()=>{review=null;$('note').value='';render()}));
+function decide(decision){const c=current();if(decision==='Approved'&&E.check(c).issues)return;review={decision,note:$('note').value.trim(),snapshot:E.snapshot(c)};render()}
+$('approve').onclick=()=>decide('Approved');$('revise').onclick=()=>decide('Revision requested');
+$('note').oninput=()=>{if(review){review=null;render()}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('email').textContent);$('feedback').textContent='Copied'}catch{$('feedback').textContent='Select the draft text to copy it.'}};
+$('download').onclick=()=>{const u=URL.createObjectURL(new Blob([$('email').textContent],{type:'text/plain'}));const a=document.createElement('a');a.href=u;a.download='review-draft.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+render();
+</script></html>
