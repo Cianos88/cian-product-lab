@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict'),{review,sample}=require('./engine.js');
+const r=review(sample,'2026-12-22');assert.equal(r[0].deadline,'2026-12-16');assert.equal(r[0].status,'Past notice');assert.equal(r[1].deadline,'2027-01-29');assert.equal(r[1].status,'Review soon');assert.equal(r[2].status,'Later');
+assert.throws(()=>review(sample,'2026-02-30'));assert.throws(()=>review([sample[0],sample[0]],'2026-12-22'));assert.throws(()=>review([{...sample[0],days:-1}],'2026-12-22'));assert.equal(review([{...sample[0],end:'2027-01-01',days:10}],'2026-12-22')[0].left,0);console.log('8 checks passed');
