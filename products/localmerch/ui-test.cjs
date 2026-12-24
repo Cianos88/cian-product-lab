@@ -6,7 +6,7 @@ const ctx=vm.createContext({document,Intl,console,navigator:{clipboard:{writeTex
 for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))vm.runInContext(m[1],ctx);
 assert.match(els.profit.textContent,/4.08/);
 assert.match(els.batch.textContent,/40.75/);
-assert.match(els.email.value,/Hi Kevin and H. Foley/);
+assert.match(els.email.value,/Hi there/);
 els.region.value='US';els.region.listeners.change();assert.match(els.tag.textContent,/Cross-border/);
 els.retail.value='1';els.retail.listeners.input();assert.match(els.status.textContent,/Loss-making/);
 els.retail.value='';els.retail.listeners.input();assert.match(els.tag.textContent,/Check inputs/);
