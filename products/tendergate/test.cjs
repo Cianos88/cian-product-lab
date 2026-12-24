@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),{inspect,sample}=require('./engine.js');
+let r=inspect(sample,'2026-12-30','2026-12-23');
+assert.equal(r.blockers.length,2);assert.equal(r.days,7);assert.equal(r.ready,false);
+let full=sample.map(x=>({...x,owner:'Owner',evidence:'Page 1',reviewed:true}));
+assert.equal(inspect(full,'2026-12-30','2026-12-23').ready,true);
+assert.equal(inspect(full,'2026-12-22','2026-12-23').ready,false);
+assert.equal(inspect([{...full[0],evidence:''}],'2026-12-30','2026-12-23').blockers.length,1);
+assert.throws(()=>inspect([full[0],full[0]],'2026-12-30','2026-12-23'));
+assert.throws(()=>inspect(full,'2026-02-30','2026-12-23'));
+assert.throws(()=>inspect([],'2026-12-30','2026-12-23'));
+console.log('9 checks passed');

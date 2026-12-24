@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TenderGate · Private demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#20333c;font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:28px 18px}header{border-bottom:2px solid #345c67;padding-bottom:16px}h1{font-size:clamp(42px,7vw,70px);line-height:1;letter-spacing:-.065em;margin:10px 0}h2{margin:0 0 8px}.tag{font-size:12px;letter-spacing:.14em;font-weight:700;text-transform:uppercase}section{background:white;border:1px solid #cfd9da;border-radius:16px;padding:20px;margin-top:18px}.bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}label{display:block;font-size:14px;font-weight:650}input,button{font:inherit;border:1px solid #aab9bc;border-radius:8px;padding:8px}button{background:#235563;color:white;font-weight:650;cursor:pointer}button:disabled{opacity:.5;cursor:default}.scroll{overflow:auto}table{border-collapse:collapse;min-width:790px;width:100%;text-align:left}td,th{padding:8px;border-bottom:1px solid #dce3e3;vertical-align:top}td input[type=text]{width:100%;min-width:105px}input[type=checkbox]{width:20px;height:20px}#result{background:#e6eeef;padding:14px;border-radius:10px;margin:14px 0;font-weight:650}.warn{color:#923b16}small{color:#52666e}#error{color:#a21c25}
+</style>
+<main><header><div class="tag">Private prototype · 23 December 2026</div><h1>TenderGate</h1><p>Review a tender’s mandatory requirements before submission.</p></header>
+<section><h2>1. Review dates</h2><div class="bar"><label>Review date<input type="date" id="today" value="2026-12-23"></label><label>Submission deadline<input type="date" id="deadline" value="2026-12-30"></label></div><p>Fictional tender. Enter requirements from the actual tender documents and verify each evidence reference yourself.</p></section>
+<section><h2>2. Requirement register</h2><p>Mark a requirement reviewed only after checking its evidence. Changes to a row clear its review.</p><div class="scroll"><table><thead><tr><th>Requirement</th><th>Mandatory</th><th>Owner</th><th>Evidence reference</th><th>Reviewed</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><p><button id="add">Add requirement</button></p></section>
+<section><h2>3. Submission review</h2><div id="result" role="status"></div><p id="error" role="alert"></p><div class="bar"><button id="export">Download review CSV</button><button id="reset">Reset example</button></div><p><small>Local only. A clear result covers the entered requirements and date only. It does not certify compliance, interpret tender documents or submit a bid.</small></p></section></main>
+<script src="engine.js"></script><script>
+const $=id=>document.getElementById(id);let rows=[],seq=10;
+function refresh(){
+ try{const r=TenderGate.inspect(rows,$('deadline').value,$('today').value);
+ $('error').textContent='';$('result').textContent=(r.ready?'Entered mandatory checks complete':'Review required')+' · '+r.blockers.length+' mandatory gaps · '+(r.days<0?'Deadline passed':r.days+' days to deadline');
+ $('result').className=r.ready?'':'warn';$('export').disabled=false;return r;
+ }catch(e){$('result').textContent='Review unavailable';$('error').textContent=e.message;$('export').disabled=true;return null}
+}
+function draw(){
+ $('rows').replaceChildren();
+ for(const r of rows){const tr=document.createElement('tr');
+ for(const key of ['requirement','mandatory','owner','evidence','reviewed']){
+ const td=document.createElement('td'),i=document.createElement('input'),check=key==='mandatory'||key==='reviewed';
+ i.type=check?'checkbox':'text';i.setAttribute('aria-label',key+' '+r.id);
+ if(check)i.checked=r[key];else i.value=r[key];i.dataset.key=key;
+ i.oninput=()=>{r[key]=check?i.checked:i.value;if(key!=='reviewed'){r.reviewed=false;tr.querySelector('[data-key=reviewed]').checked=false}refresh()};
+ td.append(i);tr.append(td)}
+ const td=document.createElement('td'),del=document.createElement('button');del.textContent='Remove';del.onclick=()=>{rows=rows.filter(x=>x.id!==r.id);draw();refresh()};td.append(del);tr.append(td);$('rows').append(tr)}
+}
+function reset(){rows=structuredClone(TenderGate.sample);$('today').value='2026-12-23';$('deadline').value='2026-12-30';draw();refresh()}
+$('add').onclick=()=>{rows.push({id:'R'+seq++,requirement:'New requirement',mandatory:true,owner:'',evidence:'',reviewed:false});draw();refresh()};
+$('today').oninput=$('deadline').oninput=refresh;$('reset').onclick=reset;
+$('export').onclick=()=>{const r=refresh();if(!r)return;const esc=v=>{let s=String(v);if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const csv=[['ID','Requirement','Mandatory','Owner','Evidence','Reviewed','Complete'],...r.checks.map(x=>[x.id,x.requirement,x.mandatory,x.owner,x.evidence,x.reviewed,x.complete])].map(a=>a.map(esc).join(',')).join('\n');
+ const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='tender-review.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+reset();
+</script></html>
