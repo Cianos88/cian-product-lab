@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),{sample,summarize,update,resubmit,reminder,create,dayGap}=require('./ApprovalCue.js');
+assert.deepEqual(summarize(sample,'2026-12-24'),{awaiting:2,overdue:1,changes:1,approved:1});
+assert.equal(dayGap('2026-12-23','2026-12-24'),-1);assert.equal(dayGap('2026-12-24','2026-12-24'),0);
+const copy=structuredClone(sample),row=update(copy,'AC-104','approved','Approved by client','Mara Ellis','2026-12-24');assert.equal(row.status,'approved');assert.equal(row.history.at(-1).note,'Approved by client');
+const revised=resubmit(copy,'AC-106','2026-12-24');assert.equal(revised.version,2);assert.equal(revised.status,'awaiting');
+assert.match(reminder(sample[0]).subject,/v3/);assert.match(reminder(sample[0]).body,/consolidated set of notes/);
+const added=create(copy,{client:'Juniper House',item:'Homepage proof',owner:'Alex Morgan',due:'2026-12-28'},'2026-12-24');assert.equal(added.status,'awaiting');assert.equal(added.history.length,1);
+assert.throws(()=>create(copy,{client:'',item:'x',owner:'a',due:'2026-12-28'},'2026-12-24'));
+assert.throws(()=>update(copy,'missing','approved','ok','me','2026-12-24'));
+assert.throws(()=>dayGap('2026-02-30','2026-12-24'));
+console.log('9 logic checks passed');
