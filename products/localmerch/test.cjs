@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict');
+const m=require('./engine.js');
+const base={...m.defaults(),vat:0}, q=m.quote(base);
+assert.equal(q.profit,8.75);
+assert.equal(q.creator,4.375);
+assert.equal(q.operator,4.375);
+assert.equal(q.total,87.5);
+assert.equal(q.fast,true);
+assert.equal(m.quote({...base,region:'US'}).fast,false);
+assert.equal(m.quote({...base,days:3}).fast,false);
+assert.equal(m.quote({...base,vat:25}).tax,5);
+assert.equal(m.quote({...base,retail:1}).creator,0);
+assert(m.quote({...base,retail:1}).operator<0);
+assert.throws(()=>m.quote({...base,qty:0}));
+assert.throws(()=>m.quote({...base,creator:101}));
+assert.throws(()=>m.quote({...base,print:-1}));
+console.log('12 assertions passed');
+
+assert.equal(m.defaults().vat,23);
+assert(Math.abs(m.quote(m.defaults()).profit-4.075203252)<0.00001);

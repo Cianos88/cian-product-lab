@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LocalMerch · private pilot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1eb;color:#202820;font:16px/1.5 system-ui,sans-serif}header{background:#173c34;color:#fff;padding:24px max(5vw,20px)}header small{color:#b7e7ce;letter-spacing:.14em}h1{font-size:clamp(32px,5vw,55px);line-height:1;margin:10px 0}header p{margin:0;color:#d4e9df}main{max-width:1100px;margin:22px auto;padding:0 18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}section{background:white;border:1px solid #dcded5;border-radius:16px;padding:20px;margin-bottom:18px}h2{margin:0 0 12px;font-size:23px}label{display:block;font-size:13px;font-weight:650;color:#3f5047}input,select,textarea{width:100%;padding:9px;border:1px solid #bfcac1;border-radius:8px;background:#fff;font:inherit;color:inherit;margin:3px 0 9px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.tag{display:inline-block;background:#def1e6;color:#18543a;padding:4px 10px;border-radius:20px;font-size:13px}.big{font-size:38px;font-weight:750;color:#173c34}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{background:#eff5ef;border-radius:10px;padding:12px}.metric b{display:block;font-size:24px}.muted{color:#546259;font-size:13px}button{background:#173c34;color:white;border:0;border-radius:9px;padding:10px 15px;font:inherit;cursor:pointer}textarea{min-height:170px}a{color:#176449}#status{padding:10px;border-radius:8px;background:#f5e9cc;margin:12px 0}.shirt{height:120px;background:#e4a65c;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:12px 0}.shirt svg{height:100px;width:130px}.error{color:#a22}ul{padding-left:22px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><small>PRIVATE PILOT · FICTIONAL ORDERS</small><h1>LocalMerch</h1><p>Plan local print fulfilment and split creator earnings.</p></header>
+<main><div class="grid"><section><h2>Order assumptions</h2><div class="shirt"><svg viewBox="0 0 130 110" aria-label="Illustrated T-shirt"><path fill="#173c34" stroke="#102d26" stroke-width="2" d="M40 8L15 22 2 48 24 58 35 40 35 103 95 103 95 40 106 58 128 48 115 22 90 8 Q65 29 40 8Z"/><text x="65" y="61" text-anchor="middle" fill="#f3dcb3" font-size="9" font-family="system-ui">CREATOR</text></svg></div>
+<label>Fan destination<select id="region"><option>Ireland</option><option>UK</option><option>US</option></select></label>
+<label>Printer scenario<select id="printer"></select></label>
+<div class="fields" id="fields"></div><p class="muted">All costs and timelines are editable assumptions, not supplier quotes. VAT defaults to 23% for an Irish VAT-registered adult-clothing sale. Enter costs net of recoverable VAT.</p>
+</section><section><h2>Per-order economics</h2><span class="tag" id="tag"></span><div class="big" id="profit"></div><p class="muted">Profit before split, per shirt</p>
+<div class="metrics" id="metrics"></div><div id="status"></div><p id="detail" class="muted"></p><h3>Batch scenario</h3><div class="big" id="batch"></div><p class="muted">Operator share for the entered quantity, before fixed costs and income tax. Scenario only.</p></section></div>
+<section><h2>Validation email</h2><p class="muted">Draft only. No emails are sent and no orders are placed.</p><textarea id="email"></textarea><button id="copy">Copy draft</button> <span id="copied" class="muted"></span></section>
+<section><h2>What this demo does</h2><ul><li>Compares fictional regional print routes and estimates delivery timing.</li><li>Calculates fees, optional VAT, replacement reserve and creator split.</li><li>Flags routes that cannot meet the assumed two-day target.</li></ul><p class="muted">No live printer integration, shipping promise, payments, rights clearance or actual sales. A local shop must confirm capacity, tax, quality and delivery.</p><h3>Evidence</h3><ul><li><a href="https://areyougarbage.com/policies/shipping-policy">AYG shipping policy</a> — Tennessee warehouse, international delivery may take up to eight weeks.</li><li><a href="https://www.gelato.com/print-on-demand/europe">Gelato</a> — local production network, existing competitor.</li><li><a href="https://www.printful.com/uk/print-on-demand">Printful</a> — UK fulfilment and delivery estimates.</li><li><a href="https://www.revenue.ie/en/vat/vat-on-goods/clothing-footwear/clothing.aspx">Irish Revenue</a> — adult clothing generally uses the standard VAT rate.</li><li><a href="https://reads.ie/products/personalised-t-shirts">Reads Dublin</a> — one-off printed shirts and same/next-day dispatch advertised, from €13.82.</li></ul></section></main>
+<script>
+(function(root){
+  const printers = [
+    {id:'dublin',name:'Dublin print shop · simulated',print:10,ship:4.5,days:2,regions:['Ireland']},
+    {id:'uk',name:'UK print shop · simulated',print:9,ship:4,days:3,regions:['UK']},
+    {id:'us',name:'US print shop · simulated',print:10.5,ship:5,days:4,regions:['US']}
+  ];
+  function quote(o) {
+    const p=printers.find(x=>x.id===o.printer);
+    if(!p) throw Error('Choose a printer');
+    for(const k of ['retail','qty','fee','vat','creator','reserve','ship','print','days']) {
+      if(!Number.isFinite(o[k]) || o[k]<0) throw Error('Invalid '+k);
+    }
+    if(!Number.isInteger(o.qty)||o.qty<1||o.vat>100||o.fee>100||o.creator>100||o.days<1) throw Error('Check quantity, rates and delivery days');
+    const gross=o.retail, net=gross/(1+o.vat/100), tax=gross-net;
+    const fees=gross*o.fee/100, cost=o.print+o.ship+fees+o.reserve;
+    const profit=net-cost, distributable=Math.max(0,profit);
+    const creator=distributable*o.creator/100, operator=profit-creator;
+    return {gross,net,tax,fees,cost,profit,creator,operator,total:operator*o.qty,local:p.regions.includes(o.region),fast:o.days<=2&&p.regions.includes(o.region)};
+  }
+  function defaults(id='dublin') {
+    const p=printers.find(x=>x.id===id)||printers[0];
+    return {printer:p.id,region:p.regions[0],retail:25,qty:20,fee:3,vat:23,creator:50,reserve:1,print:p.print,ship:p.ship,days:p.days};
+  }
+  const api={printers,quote,defaults};
+  if(typeof module!=='undefined'&&module.exports) module.exports=api; else root.Merch=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+</script><script>
+const $=id=>document.getElementById(id);
+const labels={retail:'Retail incl. tax (€)',qty:'Scenario orders',print:'Print + shirt (€)',ship:'Shipping (€)',fee:'Payment fee (%)',vat:'VAT rate (%)',reserve:'Returns reserve (€)',creator:'Creator share (%)',days:'Estimated delivery (days)'};
+$('printer').innerHTML=Merch.printers.map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('');
+$('fields').innerHTML=Object.entries(labels).map(([k,l])=>'<label>'+l+'<input type="number" min="0" step="'+(['qty','days'].includes(k)?'1':'0.1')+'" id="'+k+'"></label>').join('');
+const money=n=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(n);
+function load(id,keepRegion=false){const d=Merch.defaults(id);for(const k of Object.keys(labels))$(k).value=d[k];$('printer').value=id;if(!keepRegion)$('region').value=d.region;render();}
+function render(){
+ try{const o={printer:$('printer').value,region:$('region').value};for(const k of Object.keys(labels)){if($(k).value==='')throw Error('Enter '+labels[k]);o[k]=Number($(k).value);}
+ const q=Merch.quote(o);
+ $('profit').textContent=money(q.profit);$('batch').textContent=money(q.total);
+ $('metrics').innerHTML=[['Creator share',q.creator],['Operator share',q.operator],['Tax reserve',q.tax],['Payment fee',q.fees]].map(([l,v])=>'<div class="metric"><span class="muted">'+l+'</span><b>'+money(v)+'</b></div>').join('');
+ $('tag').textContent=q.fast?'Local · target ≤ 2 days':q.local?'Local · slower than target':'Cross-border route';
+ $('status').textContent=q.profit<=0?'Loss-making scenario. Revise costs or retail.':q.fast?'Two-day target possible in this simulation.':'Two-day target not met in this simulation.';
+ $('detail').textContent='Net revenue '+money(q.net)+' less print, shipping, fees and reserve '+money(q.cost)+'.';
+ }catch(e){$('status').textContent=e.message;$('profit').textContent='—';$('batch').textContent='—';$('metrics').innerHTML='';$('tag').textContent='Check inputs';$('detail').textContent='';}
+}
+$('printer').addEventListener('change',e=>load(e.target.value));
+$('region').addEventListener('change',render);
+for(const k of Object.keys(labels))$(k).addEventListener('input',render);
+$('email').value='Subject: Local merchandise pilot\n\nHi there,\n\nI’m exploring an authorised local fulfilment pilot for your audience, with clear quality checks and a transparent profit split.\n\nWould you consider a small test if a sample and confirmed fulfilment quote met your requirements?\n\nThanks,\nYour name';
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('email').value);$('copied').textContent='Copied';}catch(e){$('email').select();$('copied').textContent='Text selected for copying';}};
+load('dublin');
+</script></body></html>
