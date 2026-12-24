@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PriceSlip · Supplier price review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ed;color:#21332d;font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:32px 22px}header{border-bottom:2px solid #21483b;padding-bottom:18px}h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.06em;line-height:1;margin:8px 0}h2{font-size:23px;margin:0 0 10px}.eyebrow{font-size:12px;letter-spacing:.15em;font-weight:750;color:#426458;text-transform:uppercase}.panel{background:white;border:1px solid #d5d9d0;border-radius:16px;padding:20px;margin-top:18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}label{display:block;font-weight:650}textarea,input,button{font:inherit}textarea{width:100%;height:160px;margin-top:6px;border:1px solid #aebbb0;border-radius:9px;padding:10px;font:13px/1.5 ui-monospace,monospace;resize:vertical}button{border:0;border-radius:9px;padding:10px 16px;background:#215743;color:white;font-weight:650;cursor:pointer}button.secondary{background:#e5ebe3;color:#21483b}button:disabled{opacity:.5;cursor:default}.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}input[type=number]{width:90px;padding:8px;border:1px solid #aebbb0;border-radius:8px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.metric{background:#edf3ed;padding:14px;border-radius:12px}.metric strong{display:block;font-size:26px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #dce1da}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#526357}.tag{border-radius:20px;padding:3px 9px;background:#e6ece6;font-size:13px}.increase{background:#ffe5bd;color:#754500}.muted{color:#57665e;font-size:14px}#error{color:#a12727;font-weight:650}footer{margin-top:20px}.filter{display:flex;gap:10px;align-items:center} @media(max-width:700px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+<main><header><div class="eyebrow">Private prototype · 21 December 2026</div><h1>PriceSlip</h1><p>Compare supplier invoice lines by unit price and review changes before paying.</p></header>
+<section class="panel"><h2>1. Add two invoice exports</h2><p class="muted">Fictional examples are loaded. Paste CSV in the same format. Use one row per supplier and SKU, EUR prices excluding VAT, and kg, L or each as the base unit. Pack quantity is the amount in one pack.</p>
+<div class="grid"><label>Previous invoice<textarea id="before" spellcheck="false"></textarea></label><label>Latest invoice<textarea id="after" spellcheck="false"></textarea></label></div>
+<div class="actions"><label>Flag increases from <input id="threshold" type="number" value="5" min="0" step="0.1"> %</label><button id="compare">Compare invoices</button><button class="secondary" id="reset">Reset example</button></div><p id="error" role="alert"></p></section>
+<section class="panel"><h2>2. Review differences</h2><p class="muted">Impact uses the latest quantity purchased × the change in unit price. It is an estimate for review, not a confirmed overcharge.</p>
+<div class="metrics"><div class="metric">Price increases<strong id="flags">—</strong></div><div class="metric">Flagged impact<strong id="impact">—</strong></div><div class="metric">Needs review<strong id="review">—</strong></div></div>
+<div class="actions"><label class="filter"><input type="checkbox" id="only"> Increases only</label><button class="secondary" id="download" disabled>Download review CSV</button></div>
+<div class="scroll"><table><thead><tr><th>Supplier / item</th><th>Status</th><th>Old €/unit</th><th>New €/unit</th><th>Change</th><th>Impact</th></tr></thead><tbody id="results"></tbody></table></div></section>
+<footer class="muted">Local demo. No uploads, accounts or messages. Confirm SKU matches and unusual pack sizes with the supplier.</footer></main>
+<script src="engine.js"></script><script>
+const $=id=>document.getElementById(id);let rows=[];
+const euro=n=>n==null?'—':new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(n);
+function render(){
+ const body=$('results');body.replaceChildren();
+ for(const r of rows.filter(r=>!$('only').checked||r.status==='Increase')){
+  const tr=document.createElement('tr');
+  const vals=[r.supplier+' / '+r.item+' ('+r.sku+')',r.status,r.old==null?'—':r.old.toFixed(4)+' / '+r.unit,r.status==='Missing in latest'?'—':r.per.toFixed(4)+' / '+r.unit,r.pct==null?'—':(r.pct>0?'+':'')+r.pct.toFixed(1)+'%',euro(r.impact)];
+  vals.forEach((v,i)=>{const td=document.createElement('td');if(i===1){const tag=document.createElement('span');tag.className='tag '+(r.status==='Increase'?'increase':'');tag.textContent=v;td.append(tag)}else td.textContent=v;tr.append(td)});body.append(tr)
+ }
+}
+function compare(){try{
+ rows=PriceSlip.compare($('before').value,$('after').value,Number($('threshold').value));$('error').textContent='';
+ const flags=rows.filter(r=>r.status==='Increase');$('flags').textContent=flags.length;$('impact').textContent=euro(flags.reduce((s,r)=>s+r.impact,0));$('review').textContent=rows.filter(r=>['New item','Missing in latest','Unit changed'].includes(r.status)).length;$('download').disabled=!rows.length;render()
+}catch(e){rows=[];$('error').textContent=e.message;['flags','impact','review'].forEach(id=>$(id).textContent='—');$('download').disabled=true;render()}}
+function reset(){$('before').value=PriceSlip.samples.before;$('after').value=PriceSlip.samples.after;$('threshold').value=5;$('only').checked=false;compare()}
+function invalidate(){rows=[];$('download').disabled=true;['flags','impact','review'].forEach(id=>$(id).textContent='—');$('error').textContent='Compare again to review your changes.';render()}
+$('compare').onclick=compare;$('reset').onclick=reset;$('only').onchange=render;['before','after','threshold'].forEach(id=>$(id).oninput=invalidate);
+$('download').onclick=()=>{const url=URL.createObjectURL(new Blob([PriceSlip.exportCSV(rows)],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='priceslip-review.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};reset();
+</script></html>

@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),P=require('./engine.js');
+const {before,after}=P.samples;const rows=P.compare(before,after);
+assert.equal(rows.filter(r=>r.status==='Increase').length,1);
+assert.equal(rows.find(r=>r.sku==='COFFEE').status,'Within threshold');
+assert.ok(Math.abs(rows.find(r=>r.sku==='MILK').impact-9)<1e-8);
+assert.equal(rows.find(r=>r.sku==='BUTTER').status,'Decrease');
+assert.equal(rows.find(r=>r.sku==='OATS').status,'New item');
+assert.equal(P.compare(before,before).filter(r=>r.status==='Increase').length,0);
+assert.equal(P.csv('a,b\n"one, two","a ""quote"""')[1][1],'a "quote"');
+assert.throws(()=>P.csv('a,"unfinished'));
+assert.throws(()=>P.parse(before+'\nCork Foods,MILK,Duplicate,1,L,2,1'),/Duplicate/);
+assert.throws(()=>P.parse(before.replace('15.60','-2')),/Invalid/);
+assert.throws(()=>P.compare(before,after,-1),/Threshold/);
+assert.equal(P.compare(before,after.replace('12,L','12,kg')).find(r=>r.sku==='MILK').status,'Unit changed');
+assert.equal(P.compare(before,after.split('\n').slice(0,2).join('\n')).filter(r=>r.status==='Missing in latest').length,3);
+assert.match(P.exportCSV(rows),/Impact EUR/);
+assert.ok(P.exportCSV([{...rows[0],item:'=1+1'}]).includes("'=1+1"));
+console.log('PriceSlip: 13 checks passed');
