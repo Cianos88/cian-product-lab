@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vow · Wedding estimates</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f7ef;color:#213f35;font:16px/1.5 system-ui}main{max-width:1080px;margin:auto;padding:24px 5% 40px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{border-bottom:1px solid #bfc6b9;padding-bottom:14px}strong,h1,h2,output{font:normal 32px Georgia,serif}small,label,.tag{font:600 11px/1.5 system-ui;text-transform:uppercase;letter-spacing:1.6px}h1{font-size:clamp(38px,5vw,61px);letter-spacing:-1.7px;margin:10px 0}h2{font-size:25px;margin:22px 0 12px}.hero{display:flex;align-items:center;justify-content:space-between;padding:32px 0 22px}svg{width:30%}.grid{display:grid;grid-template-columns:1.23fr 1fr;gap:5%}input,select,button{background:#fffef9;color:inherit;border:1px solid #bec6b9;border-radius:8px;padding:13px;font:inherit;width:100%;margin-top:5px;min-width:0}button{cursor:pointer}button:hover,button:focus-visible{outline:2px solid #b17c49}.fields{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}.choice{display:flex;justify-content:space-between;text-align:left;margin:8px 0;align-items:center;gap:6px}.choice[aria-pressed=true]{background:#e2ebdf;border:2px solid #34624b;padding:12px}.choice b{white-space:nowrap}.choice span{font:20px Georgia}.choice em{display:block;font:13px/1.5 system-ui;color:#53685c;margin-top:4px}aside{background:#193e34;color:#fffbee;border-radius:16px;padding:30px;align-self:start}output{font-size:clamp(36px,5vw,54px);display:block;margin:10px 0}aside .row{border-top:1px solid #ffffff38;padding:12px 0;font-size:14px}aside p,footer,#hint{font-size:14px}aside p{color:#dfebdb}aside button{background:#f3d4ad;color:#193e34;border:none;font-weight:600}aside .alt{color:white;background:none;border:1px solid #ffffff70;margin-top:10px}#tip{background:#ffffff12;border-radius:8px;padding:12px}#tip:empty{display:none}footer{margin-top:32px;border-top:1px solid #bfc6b9;padding-top:18px}a{color:inherit}dialog{border:none;border-radius:15px;color:inherit;width:min(480px,94%)}textarea{font:inherit;width:100%;height:290px;padding:10px}dialog::backdrop{background:#10282097}
+@media(max-width:760px){.grid{display:block}svg{display:none}aside{margin-top:18px;padding:22px}.hero{padding:22px 0 10px}.fields{grid-template-columns:1.4fr 1fr}input,select{padding:10px}header small{font-size:9px}}
+@media print{button,dialog,svg,.fields,#hint,section h2,section select{display:none!important}aside,aside p{color:#123;background:white}.grid{display:block}aside{padding:0}}
+</style>
+<main><header><strong>Vow ✳</strong><small>Private preview · Independent demo</small></header>
+<div id=picker></div><div class="hero"><div><small></small><h1></h1>Explore wedding packages for 2027.</div>
+<svg viewBox="0 0 330 124" aria-hidden="true"><defs><pattern id="w" width="24" height="27" patternUnits="userSpaceOnUse"><path d="M6 2h10v18H6zM11 2v18M6 11h10M4 21h14"/></pattern></defs><circle cx="225" cy="53" r="49" fill="#f3d4ad"/><g stroke="#385949" fill="#f9f7ef"><path d="M15 110Q166 101 320 110M27 115Q167 109 295 115M74 55V39H84V54M236 52V35H246V56M40 80L56 52H268L285 80Z"/><path d="M50 80h226v26H50zM96 53l13-23h98l19 23Z"/><path d="M96 54h130v52H96zM96 51h130M46 77h235"/><path fill="url(#w)" d="M50 81h226v25H50zM96 54h130v52H96z"/><path d="M143 106V57l17-15 17 15v49Z"/><path d="M152 106V86a8 8 0 0 1 16 0v20zM160 78v28M149 86h22"/><circle cx="160" cy="61" r="5"/><path d="M30 108V65m0 26Q4 88 18 67Q9 51 28 38Q46 49 42 65Q58 90 30 91M296 108V76m0 18Q272 90 285 69Q278 56 296 44Q313 53 308 70Q321 91 296 94"/></g></svg></div>
+<div class="grid"><section><div class="fields"><div><label for="date">Wedding date</label><input id="date" type="date" min="2027-01-01" max="2027-12-31" value="2027-06-19"></div><div><label for="guests">Paying guests</label><input id="guests" type="number" min="1" max="200" value="130"></div></div>
+<h2>Choose your reception</h2><div id="plans"></div><h2><label for="room">Ceremony location</label></h2><select id="room"></select><div id=extras></div><p id="hint"></p></section>
+<aside aria-live="polite"><small>Estimated venue spend</small><output id="total"></output><p id="when"></p><div id="lines"></div><p id="tip"></p><p>Accommodation, suppliers and unlisted extras are excluded. The venue must confirm prices, guest rules and availability.</p><button id="draft">Prepare an enquiry ↗</button><button class="alt" onclick="window.print()">Print / save PDF</button></aside></div>
+<footer></footer></main>
+<dialog id="modal"><h2>Your enquiry</h2><textarea id="note" aria-label="Enquiry text"></textarea><button id="copy">Copy enquiry</button><button onclick="document.querySelector('dialog').close()">Close</button><p>Nothing is sent automatically.</p></dialog>
+<style>
+#picker{max-width:360px;margin-top:18px}#picker select{font-size:15px}
+#extras .row{border-bottom:1px solid #cfdbd2;padding:9px 0;font:15px system-ui;letter-spacing:0;text-transform:none}
+#extras input{width:85px;margin:0;padding:7px}#extras input[type=checkbox]{width:22px;height:22px;accent-color:#193e34}
+#extras span{display:block;color:#50675d;font-size:13px}aside{position:sticky;top:12px}#tip button{font-size:14px;padding:9px}#lines b{text-align:right}
+@media(max-width:760px){aside{position:static}}
+@media print{#picker,#extras,#tip button,.hero svg,aside button{display:none!important}aside{position:static}#tip{padding:0}main{padding:0}}
+</style>
+<script>const venues=[{"id":"ballymaloe","name":"Ballymaloe House","place":"Shanagarry · Co. Cork","link":"https://www.ballymaloe.ie/wp-content/uploads/pdf/Ballymaloe-House-Wedding-Brochure-2026_2027.pdf","max":200,"note":"House dining seats up to 120. Confirm bedroom commitments, ceremony combinations and any supplementary charges.","plans":[{"name":"Exclusive hire","desc":"House dining or Grainstore","rate":230,"season":[1,2,3,11],"off":195,"mins":[null,100,100,100,100,110,125]},{"name":"Grainstore","desc":"Reception and ceremony in the Grainstore only","rate":210,"mins":[null,100,100,100,100,110,125],"allowed":[0,3,4]},{"name":"Intimate wedding","desc":"Monday to Thursday · up to 50","rate":195,"mins":[0,1,1,1,1,0,0],"limit":50}],"rooms":[["Conservatory",8,30,550],["Private room",30,100,750],["Carrigraun Room",50,125,750],["Grainstore Mezzanine",1,200,950],["Walled Garden",1,150,950],["Croquet Lawn",1,200,950]],"extras":[]},{"id":"shamrock","name":"Shamrock Lodge Hotel","place":"Athlone · Co. Westmeath","link":"https://www.shamrocklodgehotel.ie/wp-content/uploads/pdf/SLH_Wedding-Brochure_2027_2028.pdf","max":200,"note":"This preview covers up to 200 guests. Confirm capacity with the hotel. The €1,000 booking deposit is not an extra fee. Discretionary service and menu upgrades excluded.","plans":[{"name":"Princess Grace","desc":"Minimum 100 guests · 2027 rates","rate":75,"mins":[100,100,100,100,100,100,100]}],"rooms":[["Civil ceremony hire",1,200,250]],"extras":[["Hot canapés",6,"guest"],["Cheese boards",100,"board"],["Bottles of beer",6,"bottle"],["Cocktails",10,"drink"],["Gin reception",10,"drink"],["Chiavari chairs",6,"chair"],["Champagne tower",60,"flat"],["Piper",100,"flat"]]}];
+function price(v,date,n,p,r,x=[]){
+ const d=new Date(date+'T12:00:00Z'),a=v.plans[p],day=d.getUTCDay(),room=v.rooms[r-1],bad=err=>({total:null,err,items:[]})
+ if(!/^2027-\d\d-\d\d$/.test(date)||isNaN(d)||d.toISOString().slice(0,10)!==date)return bad('Choose a date in 2027.')
+ if(!Number.isInteger(n)||n<1||n>v.max)return bad('Enter 1–'+v.max+' guests for this preview.')
+ if(!a||!Number.isInteger(r)||r<0||r>v.rooms.length)return bad('Check package and room.')
+ const min=a.mins[day],rate=a.season?.includes(d.getUTCMonth()+1)?a.off:a.rate
+ if(min==null)return bad('Minimum numbers for this day are unpublished. Check with the venue.')
+ if(!min)return bad('This package is unavailable on that weekday.')
+ if(n<min)return bad('This date requires at least '+min+' guests.')
+ if(n>a.limit)return bad('This package allows up to '+a.limit+' guests.')
+ if(a.allowed&&!a.allowed.includes(r))return bad('Choose a ceremony space within the Grainstore.')
+ if(room&&(n<room[1]||n>room[2]))return bad('This space covers '+room[1]+'–'+room[2]+' guests.')
+ const items=[[n+' × €'+rate,n*rate]]
+ if(room)items.push([room[0],room[3]])
+ for(let [i,[label,cost,unit]] of v.extras.entries()){
+ let count=x[i]??0,flag=['guest','flat'].includes(unit)
+ if(!Number.isInteger(count)||count<0||count>(flag?1:999))return bad('Check the quantity for '+label+'.')
+ if(count)items.push([label+(flag?'':' × '+count),cost*(unit==='guest'?n:count)])
+ }
+ return {items,total:items.reduce((s,i)=>s+i[1],0),rate}
+}
+const $=s=>document.getElementById(s),money=n=>'€'+n.toLocaleString('en-IE'),fmt=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-IE',{dateStyle:'full',timeZone:'UTC'})
+let v,p,summary
+if(venues.length>1){
+ $('picker').innerHTML='<label for="switcher">Preview a venue</label><select id="switcher"></select>'
+ venues.forEach((a,i)=>$('switcher').add(new Option(a.name,i)))
+ $('switcher').onchange=()=>load(+ $('switcher').value)
+}
+function load(i){
+ v=venues[i];p=0
+ document.title=v.name+' · Wedding estimate'
+ document.querySelector('h1').textContent=v.name
+ document.querySelector('.hero small').textContent=v.place
+ document.querySelector('footer').innerHTML='<a target="_blank" rel="noopener" href="'+v.link+'">Venue brochure</a> · Independent prototype by Cian O’Sullivan. No affiliation or live availability. Your selections stay on this device.'
+ $('room').replaceChildren(new Option('No ceremony fee added',0))
+ v.rooms.forEach(([name,a,b,c],j)=>$('room').add(new Option(name+' · '+money(c),j+1)))
+ $('plans').innerHTML=v.plans.map((a,j)=>'<button class="choice"><span>'+a.name+'<em>'+a.desc+'</em></span><b></b></button>').join('')
+ document.querySelectorAll('.choice').forEach((b,j)=>b.onclick=()=>{p=j;draw()})
+ $('hint').textContent=v.note
+ $('extras').innerHTML=v.extras.length?'<h2>Optional extras</h2>'+v.extras.map(([name,cost,unit])=>'<label class="row"><div>'+name+'<span>'+money(cost)+(unit==='flat'?' once':' per '+unit)+'</span></div><input '+(['flat','guest'].includes(unit)?'type=checkbox':'type=number min=0 max=999 value=0')+'></label>').join(''):''
+ $('note').value=''
+ draw()
+}
+function draw(){
+ let date=$('date').value,n=+$('guests').value,r=+$('room').value,x=Array.from($('extras').querySelectorAll('input'),el=>el.type==='checkbox'?+el.checked:el.valueAsNumber),q=price(v,date,n,p,r,x)
+ document.querySelectorAll('.choice').forEach((b,j)=>{
+ const a=v.plans[j]
+ b.setAttribute('aria-pressed',j===p)
+ b.querySelector('b').textContent=(a.season&&!date?'€'+a.off+'–'+a.rate:money(a.season?.includes(+date.slice(5,7))?a.off:a.rate))+' pp'
+ })
+ $('total').textContent=q.err?'Check details':money(q.total)
+ $('when').textContent=date?fmt(date):'Date to confirm'
+ let lines=[['Reception',v.plans[p].name],['Guests',n||'TBC'],['Ceremony',v.rooms[r-1]?.[0]||'Not selected'],...q.items.map(([k,c])=>[k,money(c)])]
+ $('lines').innerHTML=lines.map(([k,c])=>'<div class="row"><span>'+k+'</span><b>'+c+'</b></div>').join('')
+ $('tip').textContent=q.err||''
+ if(date&&date.startsWith('2027-')){
+ let best=null
+ for(let t=Date.UTC(2027,0,1);t<Date.UTC(2028,0,1);t+=86400000){
+ let iso=new Date(t).toISOString().slice(0,10),a=price(v,iso,n,p,r,x),gap=Math.abs(Date.parse(date)-t)
+ if(a.err||(!q.err&&(a.total>=q.total||gap%604800000)))continue
+ if(!best||gap<best.gap)best={iso,gap,total:a.total}
+ }
+ if(best){
+ let btn=document.createElement('button')
+ btn.textContent='Try '+fmt(best.iso)+' · '+money(best.total)
+ btn.onclick=()=>{$('date').value=best.iso;draw()}
+ $('tip').append(document.createTextNode(q.err?' Another date meets the published rules.':'Same weekday in low season could save '+money(q.total-best.total)+'.'),btn)
+ }}
+ summary='Hi '+v.name+' wedding team,\n\nCould you confirm availability and prices for '+$('when').textContent+'?\n\n'+lines.map(z=>z.join(': ')).join('\n')+'\n'+(q.err?'Could you suggest another arrangement? '+q.err:'Indicative total: '+money(q.total))+'\n\nAre there extra charges, room commitments or minimum stays?\n\nMany thanks,'
+}
+document.querySelector('section').oninput=draw
+$('draft').onclick=()=>{$('note').value=summary;$('copy').textContent='Copy enquiry';$('modal').showModal()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('note').value);$('copy').textContent='Copied'}catch{$('note').select();$('copy').textContent='Selected — copy manually'}}
+load(0)
+</script></html>

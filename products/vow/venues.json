@@ -1,0 +1,13 @@
+[
+{"id":"ballymaloe","name":"Ballymaloe House","place":"Shanagarry · Co. Cork","link":"https://www.ballymaloe.ie/wp-content/uploads/pdf/Ballymaloe-House-Wedding-Brochure-2026_2027.pdf","max":200,
+"note":"House dining seats up to 120. Confirm bedroom commitments, ceremony combinations and any supplementary charges.",
+"plans":[
+{"name":"Exclusive hire","desc":"House dining or Grainstore","rate":230,"season":[1,2,3,11],"off":195,"mins":[null,100,100,100,100,110,125]},
+{"name":"Grainstore","desc":"Reception and ceremony in the Grainstore only","rate":210,"mins":[null,100,100,100,100,110,125],"allowed":[0,3,4]},
+{"name":"Intimate wedding","desc":"Monday to Thursday · up to 50","rate":195,"mins":[0,1,1,1,1,0,0],"limit":50}],
+"rooms":[["Conservatory",8,30,550],["Private room",30,100,750],["Carrigraun Room",50,125,750],["Grainstore Mezzanine",1,200,950],["Walled Garden",1,150,950],["Croquet Lawn",1,200,950]],"extras":[]},
+{"id":"shamrock","name":"Shamrock Lodge Hotel","place":"Athlone · Co. Westmeath","link":"https://www.shamrocklodgehotel.ie/wp-content/uploads/pdf/SLH_Wedding-Brochure_2027_2028.pdf","max":200,"note":"This preview covers up to 200 guests. Confirm capacity with the hotel. The €1,000 booking deposit is not an extra fee. Discretionary service and menu upgrades excluded.",
+"plans":[{"name":"Princess Grace","desc":"Minimum 100 guests · 2027 rates","rate":75,"mins":[100,100,100,100,100,100,100]}],
+"rooms":[["Civil ceremony hire",1,200,250]],
+"extras":[["Hot canapés",6,"guest"],["Cheese boards",100,"board"],["Bottles of beer",6,"bottle"],["Cocktails",10,"drink"],["Gin reception",10,"drink"],["Chiavari chairs",6,"chair"],["Champagne tower",60,"flat"],["Piper",100,"flat"]]}
+]
