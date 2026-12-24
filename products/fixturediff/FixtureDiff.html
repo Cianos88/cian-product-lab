@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FixtureDiff — club fixture updates</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:#172d2a;font:16px/1.5 system-ui,sans-serif}
+header{background:#123a34;color:#fff;padding:26px max(5%,calc((100vw - 1200px)/2));border-bottom:5px solid #e8ba63}
+h1,h2,p{margin:0 0 10px}h1{font-size:32px;letter-spacing:-1px}h2{font-size:21px}
+main{max-width:1200px;margin:auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{background:white;border:1px solid #d5e0dc;border-radius:12px;padding:20px;min-width:0}
+.wide{grid-column:1/-1}.muted,small{color:#526862}label{display:block;font-weight:650;margin:10px 0 4px}
+textarea,select,button{font:inherit}textarea,select{width:100%;border:1px solid #aebfb9;border-radius:7px;padding:10px;color:inherit;background:white}
+textarea{resize:vertical;font:13px/1.5 ui-monospace,monospace;white-space:pre;overflow:auto}
+button{border:0;border-radius:8px;padding:9px 14px;background:#176451;color:white;font-weight:650;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}.secondary{background:#e5eee9;color:#244138}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.card{padding:12px;border:1px solid #d5e0dc;border-radius:8px;margin:9px 0}.card label{display:flex;align-items:center;gap:9px;margin:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f4;padding:14px;border-radius:8px;font:14px/1.5 system-ui}
+#error{color:#963d19;font-weight:650}footer{max-width:1200px;margin:auto;padding:0 20px 20px;color:#526862}
+@media(max-width:720px){main{grid-template-columns:1fr;padding:12px}section{padding:14px}}
+</style>
+<header><small>PRIVATE DEMO · CLUB OPERATIONS</small><h1>FixtureDiff</h1><p>Compare fixture exports and prepare club updates for review.</p></header>
+<main>
+<section class="wide"><h2>1. Compare two snapshots</h2><p class="muted">Paste CSV with id, club, date, time, venue and status. Use stable IDs and local time. Status can be active, postponed or cancelled.</p>
+<div class="actions"><button id="sample" class="secondary">Load fictional example</button></div>
+<label for="before">Previous export</label><textarea id="before" rows="5"></textarea>
+<label for="after">Latest export</label><textarea id="after" rows="5"></textarea>
+<div class="actions"><button id="compare">Compare fixtures</button><span id="error" role="status"></span></div></section>
+<section><h2>2. Review changes</h2><p class="muted">Select only verified changes for the draft. A missing row needs confirmation.</p><div id="changes"></div></section>
+<section><h2>3. Prepare club email</h2><label for="club">Club</label><select id="club"></select>
+<pre id="draft">Select a verified change to prepare a draft.</pre>
+<div class="actions"><button id="copy" disabled>Copy draft</button><button id="download" class="secondary" disabled>Download text</button></div><p id="feedback" role="status"></p></section>
+</main><footer>Local browser demo · Fictional sample · No messages sent or external connections</footer>
+<script src="engine.js"></script>
+<script>
+const E=FixtureDiff,$=id=>document.getElementById(id);
+let changes=[],selected=new Set();
+function clear(){changes=[];selected.clear();$('changes').replaceChildren();$('club').replaceChildren();renderDraft()}
+function renderDraft(){
+ const club=$('club').value, chosen=changes.filter(c=>selected.has(c.id)&&(c.current||c.old).club===club);
+ $('draft').textContent=chosen.length?E.draft(chosen,club):'Select a verified change to prepare a draft.';
+ $('copy').disabled=$('download').disabled=!chosen.length;$('feedback').textContent='';
+}
+function clubs(){
+ const prior=$('club').value;
+ const names=[...new Set(changes.filter(c=>selected.has(c.id)).map(c=>(c.current||c.old).club))];
+ $('club').replaceChildren(...names.map(n=>{const o=document.createElement('option');o.value=o.textContent=n;return o}));
+ if(names.includes(prior))$('club').value=prior;renderDraft();
+}
+function compare(){
+ clear();$('error').textContent='';
+ try{
+  changes=E.compare($('before').value,$('after').value);
+  if(!changes.length)$('changes').textContent='No differences found.';
+  for(const c of changes){
+   const card=document.createElement('div');card.className='card';
+   const label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';
+   label.append(box,document.createTextNode(c.id+' · '+c.kind));card.append(label);
+   const detail=document.createElement('p'),o=c.current||c.old;
+   detail.textContent=o.club+' · '+o.date+' '+o.time+' · '+o.venue+' · '+o.status+(c.fields.length?' | Changed: '+c.fields.join(', '):'');
+   card.append(detail);
+   if(c.kind==='Missing from update'||c.fields.includes('club')){
+    box.disabled=true;const note=document.createElement('small');note.textContent='Resolve this change in the source exports first.';card.append(note);
+   }
+   box.onchange=()=>{box.checked?selected.add(c.id):selected.delete(c.id);clubs()};
+   $('changes').append(card);
+  }
+ }catch(e){$('error').textContent=e.message}
+}
+function sample(){$('before').value=E.samples.before;$('after').value=E.samples.after;compare()}
+$('sample').onclick=sample;$('compare').onclick=compare;$('club').onchange=renderDraft;
+for(const id of ['before','after'])$(id).oninput=()=>{clear();$('error').textContent='Compare again after editing.'};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('draft').textContent);$('feedback').textContent='Copied.'}catch{$('feedback').textContent='Select the draft text to copy it.'}};
+$('download').onclick=()=>{const u=URL.createObjectURL(new Blob([$('draft').textContent],{type:'text/plain'})),a=document.createElement('a');a.href=u;a.download='fixture-update.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+sample();
+</script></html>
