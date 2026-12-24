@@ -1,0 +1,125 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LunchPilot • Quote desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#183f33;font:15px/1.5 system-ui}header,main{width:min(1140px,94%);margin:auto}header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}header{padding:22px 0;border-bottom:1px solid #d6dbd0}strong{font-size:22px;letter-spacing:-1px}.pill{background:#e1eddd;border-radius:22px;padding:7px 14px;font-size:12px;font-weight:650}h1,h2{font:normal 48px Georgia;letter-spacing:-1.5px;margin:22px 0 4px}h2{font-size:27px;letter-spacing:-.6px;margin:0 0 14px}p{margin:4px 0 14px}small,label{font-size:13px;font-weight:600}main{padding-bottom:50px}.grid{display:grid;grid-template-columns: 1fr 1.2fr;gap:22px;margin-top:26px}section{background:#fffefa;border:1px solid #dfe1d6;border-radius:18px;padding:24px;min-width:0}input,textarea,button{font:inherit;color:inherit;border-radius:9px;padding:11px;border:1px solid #ccd5c9;background:white;min-width:0;width:100%;margin-top:5px}textarea,input{font-weight:400}textarea{resize:vertical;display:block}button,summary{cursor:pointer;font-weight:650}button{width:auto;background:#164937;color:white;border:0;padding:11px 17px;font-size:14px}button:hover{filter:brightness(.9)}button:disabled{opacity:.45;cursor:default}button.alt{color:#183f33;background:#e4ecdf}button.link{background:none;color:#245642;text-decoration:underline;padding:6px 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}input{font-size:16px}label{display:block}.card{width:100%;text-align:left;background:white;color:inherit;border:1px solid #ced9cc;padding:16px;margin-bottom:6px;font-weight:400}.card[aria-pressed=true]{background:#e9f4dc;border:2px solid #45733f;padding:15px}.card b{font-size:17px}.card span{display:block}.card .row{display:flex}.warn{color:#93411b;background:#fff0dc;padding:10px;border-radius:8px;margin:12px 0;font-size:14px}.warn:empty{display:none}.muted{color:#53695f}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}details{border-top:1px solid #dde0d6;margin:18px 0;padding-top:14px}#out{font-size:14px;background:#fafbf7}#status{font-size:13px}#tag{color:#964822}#logo{display:inline-block;background:#f8a56d;border-radius:60px 60px 6px 6px;width:31px;height:16px;margin-right:7px;border-bottom:3px solid #183f33} @media(max-width:820px){.grid{grid-template-columns:1fr}section{padding:16px}h1{font-size:38px}.row{flex-wrap:wrap}.pill{font-size:11px}strong{font-size:20px}}
+fieldset{border:1px solid #ccd5c9;border-radius:12px;margin:16px 0;padding:12px;min-width:0}legend{font-weight:650}fieldset label{margin:6px 0}.card,section{overflow-wrap:anywhere}#printout{display:none}@media print{header,main{display:none}#printout{display:block;white-space:pre-wrap;font:14pt/1.5 system-ui;margin:2cm;overflow-wrap:anywhere}body{background:white}}
+</style>
+<header><strong><i id=logo></i>LunchPilot</strong><span class=pill>Private demo · Sample prices</span></header>
+<main><h1>From inbox to lunch.</h1><p class=muted>Turn a catering request into a quote and a kitchen list. Your customer data stays on this device.</p>
+<div class=grid><section><h2>1. Check the request</h2>
+<label>Customer email<textarea id=email rows=5>Hi, could we get lunch for 45 people next Tuesday? Five vegetarians, three vegans. Budget €600. Thanks!</textarea></label>
+<div class=row><button id=parse>Read request</button><button class=link id=reset>Try sample</button></div>
+<div id=flags class=warn role=status></div>
+<div class=fields><label>Total guests<input id=guests type=number min=1 max=500></label><label><span id=budgetlabel>Total budget (€)</span><input id=budget type=number min=0 step=.01 placeholder=Optional></label><label>Vegetarian only<input id=veg type=number min=0></label><label>Vegan<input id=vegan type=number min=0></label></div>
+<label><input style="width:auto" type=checkbox id=unknown> Dietary split still to be confirmed</label>
+<label><input style="width:auto" type=checkbox id=each> Budget is per guest</label>
+<small id=changed role=status></small><div class=row><button id=pin class=alt>Save for comparison</button><button class=link id=clear hidden>Clear comparison</button></div><p class=muted id=baseline></p>
+<label>Requested date or time<input id=date placeholder="Ask customer"></label>
+<label style="margin-top:10px">Private kitchen notes<textarea rows=2 id=internal placeholder="Add allergy or preparation details for review"></textarea></label>
+<details><summary>Menu settings · prices and delivery</summary><div class=fields><label>Delivery (€)<input type=number id=fee value=18 min=0 step=.01></label><label>Minimum food (€)<input id=min type=number value=80 min=0 step=.01></label><label>Minimum guests per delivery<input id=low type=number min=1 max=500 value=1></label><label>Maximum guests per delivery<input id=high type=number min=1 max=500 value=500></label></div><label>Internal dispatch cost (€)<input id=dispatch type=number min=0 step=.01 placeholder=Optional></label><div id=rates></div><div class=actions><button id=exportMenu>Export menu</button><button id=importMenu class=alt>Load menu</button><input hidden id=upload type=file accept=".json"></div><p id=saved role=status></p><small>Prices include any applicable taxes. Each dietary variant has the same unit price. Export private menu settings to reuse them later.</small></details>
+<p class=muted>Rule-based extraction. Check counts and confirm allergies, delivery details and availability before accepting an order.</p></section>
+<section><div class=row><h2>2. Choose a menu</h2><small id=tag></small></div><div id=cards></div><div id=error class=warn role=alert></div>
+<details id=profit><summary>Private cost and margin</summary><p id=margin></p><small>Includes entered costs only. Use consistent tax treatment. Excludes other overheads. Hidden from customer and kitchen text.</small></details>
+<div id=compare hidden style="background:#ecf0e6;padding:14px;border-radius:12px;margin-top:10px"></div>
+<div class=actions><button id=quote>Selected menu</button><button id=all class=alt>All menus</button><button id=kitchen class=alt>Kitchen list</button></div>
+<small id=editlabel></small>
+
+<textarea id=out rows=12 aria-label="Generated text"></textarea>
+<div class=actions><button id=copy>Copy text</button><button id=save class=alt>Download text</button><button id=print class=alt>Print / PDF</button></div><span id=status role=status></span></section></div><section style="margin-top:18px"><div class=row><h2>Weekly lunch planner</h2><button class=alt id=weekSample>Try sample dates</button></div>
+<p class=muted>Use the selected menu for up to 12 weeks. Each delivery has its own minimum and delivery charge. Single-order budgets and dietary counts do not carry over.</p>
+<div class=grid style="margin-top:10px"><div><label>First delivery<input id=start type=date></label><label style="display:block;margin:12px 0">Guests each week, separated by commas<input id=weeks placeholder="30, 45, 0, 38"></label><small>Enter 0 to skip a week. Check holidays and availability.</small><h2 style="margin-top:18px" id=weekSum></h2><p role=status id=weekStatus></p></div>
+<div><textarea id=weekText rows=11 readonly aria-label="Weekly quote"></textarea><div class=actions><button id=weekCopy>Copy weekly reply</button><button id=weekSave class=alt>Download weekly reply</button></div></div></div></section>
+</main><div id=printout></div>
+<script>/*PARSER*/
+const $=id=>document.getElementById(id),sample=$('email').value,eu=c=>(c/100).toLocaleString('en-IE',{style:'currency',currency:'EUR'})
+const menu=[['Deli','Sandwiches and fruit',10.5],['Market','Wraps, salad and a cookie',12.5],['Feast','Grain bowls, dessert and juice',15.5]]
+let chosen=0,mode=0,dirty=false
+/*SETTINGS*/
+let dietaryAlert=false,baseline=null,live=null,original='',edits=new Map()
+$('pin').onclick=()=>{if(live){baseline=live;draw()}}
+$('clear').onclick=()=>{baseline=null;draw()}
+$('out').oninput=()=>{
+ if(!mode||mode===2)edits.set(original,$('out').value)
+ $('print').disabled=$('copy').disabled=$('save').disabled=!$('out').value.trim()
+ $('status').textContent='Edited for this quote. Repricing generates fresh text.'
+}
+function read(){
+ baseline=null;edits.clear();$('start').value='';$('weeks').value=''
+ const r=parseLunch($('email').value)
+ for(const id of ['guests','budget','veg','vegan','date'])$(id).value=r[id]??''
+ $('flags').textContent=r.notes.join(' ')
+ $('guests').dataset.source=r.guests??''
+ $('internal').value=''
+ $('each').checked=r.perHead!=null
+ if(r.perHead!=null)$('budget').value=r.perHead
+ dietaryAlert=r.notes.some(x=>/diet|allerg|veg|gluten|intoler|kitchen/i.test(x))
+ $('unknown').checked=r.veg==null&&r.vegan==null
+ dirty=false;chosen=0;mode=0;draw()
+}
+function draw(){try{render()}finally{weekly()}}
+function render(){
+ $('changed').textContent=!dirty&&$('guests').dataset.source&&$('guests').dataset.source!==$('guests').value?'Headcount changed from '+$('guests').dataset.source+'. Check the dietary split.':''
+ $('margin').textContent='Check the order and menu details first.';live=null;$('pin').disabled=true;$('out').readOnly=true;$('editlabel').textContent=''
+ $('clear').hidden=!baseline;$('compare').hidden=true
+ $('baseline').textContent=baseline?'Saved '+baseline.n+' guests · '+baseline.name+' · '+eu(baseline.total)+'. Change the guest count or menu to compare.':''
+ $('out').value='';$('cards').replaceChildren();$('status').textContent='';$('tag').textContent='';$('error').textContent=''
+ $('print').disabled=$('copy').disabled=$('save').disabled=true
+ const fail=s=>$('error').textContent=s
+ if(dirty)return fail('Read the edited request before quoting.')
+ const data=profile()
+ if(!validLimits(data))return fail('Menu settings need a guest range from 1 to 500, with minimum no higher than maximum.')
+ if(!validProfile(data))return fail('Check Menu settings. Use three different names, descriptions and valid prices.')
+ menu.forEach((row,i)=>{row[0]=data['name'+i];row[1]=data['desc'+i]})
+ const unknown=$('unknown').checked
+ $('veg').disabled=$('vegan').disabled=unknown
+ $('budgetlabel').textContent=$('each').checked?'Per guest (€)':'Total budget (€)'
+ const ids=['guests','veg','vegan','fee','min','r0','r1','r2','budget']
+ if(ids.some(id=>!$(id).disabled&&(!$(id).validity.valid||(!$(id).value&&id!=='budget')||+$(id).value>1000000)))return fail('Check all quantities and prices. Enter 0 for any dietary count that does not apply. Maximum 500 guests.')
+ const [n,v,w,f,m,...rest]=ids.map((id,i)=>i<3?($(id).disabled?0:+$(id).value):Math.round(+$(id).value*100))
+ if(guestLimit(n))return fail(guestLimit(n))
+ if(v+w>n)return fail('Dietary counts exceed the total. Check whether the groups overlap.')
+ const budget=$('budget').value?rest[3]*($('each').checked?n:1):null, date=$('date').value.trim()||'date to confirm'
+ let prices=menu.map((_,i)=>rest[i]*n+f)
+ if(prices.every(t=>t-f<m)){return fail('No menu meets the food minimum of '+eu(m)+'. Ask about a larger order.')}
+ $('tag').textContent=unknown?n+' unassigned':(n-v-w)+' standard · '+v+' vegetarian · '+w+' vegan'
+ menu.forEach(([name,desc],i)=>{
+ const t=prices[i],b=document.createElement('button');b.className='card';b.disabled=t-f<m;b.setAttribute('aria-pressed',chosen===i)
+ b.innerHTML='<span class=row><b>'+escapeText(name)+'</b><b>'+eu(t)+'</b></span><span>'+escapeText(desc)+'</span><span class=muted>'+eu(rest[i])+' each + '+eu(f)+' delivery · '+(b.disabled?'Below minimum':budget===null?'No budget set':t===budget?'On budget':eu(Math.abs(budget-t))+(t>budget?' over':' left'))+'</span>'
+ b.onclick=()=>{chosen=i;draw()};$('cards').append(b)
+ })
+ if(prices[chosen]-f<m)return fail('The selected menu is below the minimum. Pick another available menu or change the headcount.')
+ const t=prices[chosen],[name,desc]=menu[chosen],split=unknown?'Dietary split pending for all '+n+' guests':(n-v-w)+' standard, '+v+' vegetarian and '+w+' vegan'
+ if(mode!==2&&budget!==null&&t>budget)fail('This menu exceeds the budget by '+eu(t-budget)+'.')
+ showMargin(n,t);live={n,name,total:t};$('pin').disabled=false
+ if(baseline){
+ const delta=t-baseline.total
+ $('compare').hidden=false
+ $('compare').textContent=baseline.n+' guests ('+baseline.name+') → '+n+' guests ('+name+') · '+eu(baseline.total)+' → '+eu(t)+' · '+(delta===0?'No change':eu(Math.abs(delta))+(delta>0?' more':' less'))
+ }
+ $('quote').className=mode?'alt':'';$('kitchen').className=mode===1?'':'alt';$('all').className=mode===2?'':'alt'
+ $('out').value=mode?`PREP DRAFT • Await confirmation\n${date} · ${name}\n${desc}\n\nStandard × ${n-v-w}\nVegetarian × ${v}\nVegan × ${w}\nTotal × ${n}\n\nCheck allergies, cross-contact requirements, delivery address, timing and order acceptance before preparation.`:`Hi there,\n\nThanks for getting in touch! For ${n} people (${date}), our ${name} menu includes ${desc.toLowerCase()}.\n\n${split}.\n${n} × ${eu(rest[chosen])} = ${eu(t-f)}\nDelivery ${eu(f)}\nEstimated total ${eu(t)}${budget!==null&&t>budget?' ('+eu(t-budget)+' over budget)':''}\n\nCould you confirm the exact date, delivery address, time, dietary split and any allergies? We’ll check availability and confirm the final price before booking.\n\nMany thanks`
+ if(mode===2){
+ const options=menu.map(([title,desc],i)=>prices[i]-f<m?'':title+' — '+desc+' · '+eu(prices[i])+(budget!==null&&prices[i]>budget?' (over budget)':'')).filter(Boolean)
+ $('out').value=['Hi there,','Thanks for your enquiry! Here are the options for '+n+' people ('+date+'), including '+eu(f)+' delivery.',options.join('\n'),'Dietary breakdown — '+split+'.','Which menu would suit you best? Could you confirm the delivery date, time, address and any allergies? We’ll confirm availability and the final price before booking.','Many thanks'].join('\n\n')
+ }
+ if(mode===1){
+ if(unknown)$('out').value=$('out').value.replace(/Standard × [^]+?Total ×/,'UNASSIGNED · ask for dietary counts before preparing.\nTotal ×')
+ if(unknown||dietaryAlert||$('internal').value.trim())$('out').value='REVIEW REQUIRED · Confirm dietary and allergy details with the customer.\n'+$('out').value
+ if($('internal').value.trim())$('out').value+='\n\nKitchen notes\n'+$('internal').value.trim()
+ }
+ $('out').readOnly=mode===1;$('editlabel').textContent=mode===1?'Based on the selected menu. Check before preparing.':'Editable email · Prices refresh when details change.'
+ original=$('out').value
+ if(edits.has(original))$('out').value=edits.get(original)
+ $('print').disabled=$('copy').disabled=$('save').disabled=!$('out').value.trim()
+}
+$('internal').oninput=draw; $('parse').onclick=read;$('reset').onclick=()=>{$('email').value=sample;read()}
+$('email').oninput=()=>{dirty=true;draw()}
+document.querySelectorAll('input:not([type=file])').forEach(x=>x.oninput=()=>{if(fields.includes(x.id))$('saved').textContent='';draw()})
+$('all').onclick=()=>{mode=2;draw()};$('quote').onclick=()=>{mode=0;draw()};$('kitchen').onclick=()=>{mode=1;draw()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('status').textContent='Copied'}catch{$('out').select();$('status').textContent='Selected. Copy the highlighted text.'}}
+$('save').onclick=()=>downloadFile(mode===1?'Kitchen-draft.txt':'Lunch-estimate.txt',$('out').value,'text/plain')
+window.onbeforeprint=()=>{$('printout').textContent=$('out').value}
+window.onafterprint=()=>{$('printout').textContent=''}
+$('print').onclick=()=>window.print()
+/*WEEKLY*/
+read()
+</script></html>
