@@ -21,6 +21,9 @@ These are prototypes and portfolio demonstrations. They are not presented as lau
 | [Letterlight](products/letterlight/README.md) | Breaks confusing letters into plain-language points and questions to check. | [index.html](products/letterlight/index.html) |
 | [Pantrywise](products/pantrywise/README.md) | Plans easy dinners from ingredients already at home and builds a small shopping list. | [index.html](products/pantrywise/index.html) |
 | [CalmDay](products/calmday/README.md) | Turns a task brain-dump into a realistic day plan with breathing room. | [index.html](products/calmday/index.html) |
+| [HobbyDoor](products/hobbydoor/README.md) | Turns a shared interest into a low-pressure first social outing. | [index.html](products/hobbydoor/index.html) |
+| [CircleKeeper](products/circlekeeper/README.md) | Helps people keep existing friendships warm with editable check-in and plan drafts. | [index.html](products/circlekeeper/index.html) |
+| [CommonGround](products/commonground/README.md) | Helps community hosts plan human-led peer circles through life changes. | [index.html](products/commonground/index.html) |
 
 ## Try a demo
 
