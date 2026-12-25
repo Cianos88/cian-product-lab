@@ -1,20 +1,31 @@
 # Cian’s Product Lab
 
-A collection of small, working software product prototypes. Each project folder has a plain-English guide, an interactive browser demo and the main code or checks where available.
+A collection of small, working software product prototypes. Each folder contains a plain-English overview, the browser demo, and the main source or checks where available.
 
-These are prototypes, not launched services or paying customer deployments. They use sample data and local browser behaviour. Check each project’s limitations before relying on any calculation or decision.
+These are prototypes and portfolio demonstrations. They are not presented as launched services or paying customer deployments. The examples use sample data and local browser behaviour; check each project’s notes before relying on its calculations or decisions.
 
 ## Projects
 
-- **Vow** — [wedding estimate calculator](products/vow/README.md) for package prices and optional extras.
-- **LunchPilot** — [catering request to quote draft and kitchen summary](products/lunchpilot/README.md).
-- **LocalMerch** — [local merchandise fulfilment pilot and unit economics](products/localmerch/README.md).
-- **ReadCheck** — [media partnership readiness review](products/readcheck/README.md).
-- **FixtureDiff** — [fixture list comparison and change summary](products/fixturediff/README.md).
-- **PriceSlip** — [supplier price comparison](products/priceslip/README.md).
-- **NoticeQueue** — [recurring website and client notice tracker](products/noticequeue/README.md).
-- **TenderGate** — [tender requirements readiness checklist](products/tendergate/README.md).
-- **ApprovalCue** — [creative review, changes and approval queue](products/approvalcue/README.md).
-- **RepairRelay** — [AI-assisted tenant maintenance inbox](products/repairrelay/README.md): turns a tenant repair message into a reviewable work order and reply draft.
+| Project | What it helps with | Open the demo |
+|---|---|---|
+| [Vow](products/vow/README.md) | Wedding venues can show couples an estimate from their package and extras. | [index.html](products/vow/index.html) |
+| [LunchPilot](products/lunchpilot/README.md) | Turns a lunch request into a quote and kitchen-ready summary. | [LunchPilot.html](products/lunchpilot/LunchPilot.html) |
+| [LocalMerch](products/localmerch/README.md) | Models a small local merchandise fulfilment pilot and its unit economics. | [LocalMerch.html](products/localmerch/LocalMerch.html) |
+| [ReadCheck](products/readcheck/README.md) | Checks whether a proposed media or podcast partnership is ready for review. | [ReadCheck.html](products/readcheck/ReadCheck.html) |
+| [FixtureDiff](products/fixturediff/README.md) | Compares fixture lists and prepares a clear change summary. | [FixtureDiff.html](products/fixturediff/FixtureDiff.html) |
+| [PriceSlip](products/priceslip/README.md) | Helps a café compare supplier prices and spot changes. | [PriceSlip.html](products/priceslip/PriceSlip.html) |
+| [NoticeQueue](products/noticequeue/README.md) | Keeps recurring website and client notices in a manageable queue. | [NoticeQueue.html](products/noticequeue/NoticeQueue.html) |
+| [TenderGate](products/tendergate/README.md) | Organises tender requirements into a reviewable readiness checklist. | [TenderGate.html](products/tendergate/TenderGate.html) |
+| [ApprovalCue](products/approvalcue/README.md) | Tracks creative work through client review, changes and approval. | [ApprovalCue.html](products/approvalcue/ApprovalCue.html) |
+| [RepairRelay](products/repairrelay/README.md) | Turns a tenant repair message into a reviewable work order and reply draft. | [index.html](products/repairrelay/index.html) |
+| [Letterlight](products/letterlight/README.md) | Breaks confusing letters into plain-language points and questions to check. | [index.html](products/letterlight/index.html) |
+| [Pantrywise](products/pantrywise/README.md) | Plans easy dinners from ingredients already at home and builds a small shopping list. | [index.html](products/pantrywise/index.html) |
+| [CalmDay](products/calmday/README.md) | Turns a task brain-dump into a realistic day plan with breathing room. | [index.html](products/calmday/index.html) |
 
-Open a project README for its workflow, included files and limitations. The demos are local browser tools; they do not send messages, place orders or connect to live services. Private prospect lists, outreach records and pilot notes are not included.
+## Try a demo
+
+Most demos are single-page browser apps. Download or clone the repository, then open the linked `.html` file in a modern browser. Some projects keep edits in local browser storage. Nothing in this collection sends email or places orders automatically.
+
+## How to read the projects
+
+Each project README explains the problem, the workflow, what is included, and the prototype’s limits. Test files are included where available. The portfolio intentionally leaves out private prospect lists, outreach records, and pilot notes.
