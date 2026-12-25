@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="RepairRelay turns messy tenant repair messages into reviewable maintenance work orders and reply drafts.">
+  <title>RepairRelay · Maintenance inbox</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="RepairRelay home"><span class="brand-mark">R</span><span><b>RepairRelay</b><small>Maintenance, made easier to manage</small></span></a>
+      <div class="top-right"><span class="demo-tag"><i></i> Private demo · sample data</span><button class="avatar" aria-label="Mara's account">M</button></div>
+    </header>
+    <section class="welcome" id="top">
+      <div><p class="eyebrow">MONDAY, 14 SEPTEMBER</p><h1>Good morning, Mara.</h1><p class="sub">A calmer way to keep repair requests moving.</p></div>
+      <button class="primary" id="newRequest">＋ New request</button>
+    </section>
+    <section class="metrics" aria-label="Maintenance overview">
+      <article class="metric"><span>Open requests</span><strong id="openCount">4</strong><small>Across your properties</small></article>
+      <article class="metric"><span>Needs a first reply</span><strong class="orange" id="replyCount">2</strong><small>Waiting for your review</small></article>
+      <article class="metric"><span>Assigned today</span><strong id="assignedCount">1</strong><small>Ready for a contractor</small></article>
+      <article class="metric"><span>Closed this week</span><strong>7</strong><small>From your sample workspace</small></article>
+    </section>
+    <div class="workspace">
+      <section class="panel requests-panel">
+        <div class="panel-head"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Repair requests</h2></div><label class="filter-label">Show <select id="filter" aria-label="Filter repair requests"><option value="all">All requests</option><option value="review">Needs review</option><option value="assigned">Assigned</option><option value="closed">Closed</option></select></label></div>
+        <div class="request-list" id="requestList"></div>
+      </section>
+      <aside class="side-column">
+        <section class="panel intake-panel">
+          <div class="panel-head"><div><p class="eyebrow">INBOX ASSISTANT</p><h2>Turn a message into a task</h2></div><span class="spark">✳</span></div>
+          <p class="muted">Paste a tenant message. ReviewRelay will organise the details for your review.</p>
+          <label for="message">Tenant message</label>
+          <textarea id="message" placeholder="Example: The kitchen tap under the sink is leaking again…"></textarea>
+          <div class="examples"><span>Try an example</span><button data-example="leak">Leaking pipe</button><button data-example="heating">No heating</button><button data-example="safety">Possible gas smell</button></div>
+          <button class="primary full" id="reviewRequest">Review request <span>→</span></button>
+          <p class="tiny">The suggestion is a starting point. You confirm the details and priority.</p>
+        </section>
+        <section class="panel detail-panel" id="detailPanel">
+          <div class="panel-head"><div><p class="eyebrow">READY FOR YOUR REVIEW</p><h2>Suggested work order</h2></div><span class="ai-tag">✳ AI assist</span></div>
+          <div class="empty-detail" id="emptyDetail"><div class="empty-icon">✳</div><b>Your next request will appear here</b><p>Review the extracted details, then edit the reply before sharing it.</p></div>
+          <div id="result" class="result hidden"></div>
+        </section>
+      </aside>
+    </div>
+    <footer><span>REPAIRRELAY · CONCEPT PROTOTYPE</span><span>Human review stays in control</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
