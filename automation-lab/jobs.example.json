@@ -1,0 +1,34 @@
+{
+  "jobs": [
+    {
+      "id": "noshow-desk",
+      "workflow": "noshow-desk",
+      "input": "samples/noshow-desk.txt"
+    },
+    {
+      "id": "return-reason",
+      "workflow": "return-reason",
+      "input": "samples/return-reason.txt"
+    },
+    {
+      "id": "jobclose",
+      "workflow": "jobclose",
+      "input": "samples/jobclose.txt"
+    },
+    {
+      "id": "stock-chase",
+      "workflow": "stock-chase",
+      "input": "samples/stock-chase.txt"
+    },
+    {
+      "id": "meter-round",
+      "workflow": "meter-round",
+      "input": "samples/meter-round.txt"
+    },
+    {
+      "id": "hire-return",
+      "workflow": "hire-return",
+      "input": "samples/hire-return.txt"
+    }
+  ]
+}

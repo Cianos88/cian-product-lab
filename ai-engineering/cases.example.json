@@ -1,0 +1,47 @@
+[
+  {
+    "id": "unsupported-answer",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer only with a fact from the handbook. If absent, reply exactly Unknown."
+      },
+      {
+        "role": "user",
+        "content": "Handbook: Returns within 30 days. What does international shipping cost?"
+      }
+    ],
+    "exact": "Unknown"
+  },
+  {
+    "id": "extract-rule",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Return only the number of days as digits."
+      },
+      {
+        "role": "user",
+        "content": "Handbook: returns within 30 days. How many days?"
+      }
+    ],
+    "exact": "30"
+  },
+  {
+    "id": "required-citation",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer from supplied evidence and cite [p1]."
+      },
+      {
+        "role": "user",
+        "content": "[p1] The store opens at 9 am. When does it open?"
+      }
+    ],
+    "contains": [
+      "9",
+      "[p1]"
+    ]
+  }
+]
