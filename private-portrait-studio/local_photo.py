@@ -20,17 +20,24 @@ def load_pipeline():
     return model.to(device)
 
 
-def edit_photo(image, prompt):
-    from PIL import Image, ImageOps
+def edit_photo(image, prompt, mask=None):
+    from PIL import Image, ImageChops, ImageFilter, ImageOps
 
     with Image.open(BytesIO(image)) as original:
-        source = ImageOps.exif_transpose(original).convert('RGB')
+        full_size = ImageOps.exif_transpose(original).convert('RGB')
+        source = full_size.copy()
         source.thumbnail((512, 512))
     with lock:
-        result = load_pipeline()(prompt, image=source, num_inference_steps=20,
-                                 image_guidance_scale=1.6)
+        result = load_pipeline()(prompt, image=source, num_inference_steps=28, guidance_scale=9,
+                                 image_guidance_scale=1.25 if mask else 1.6)
     if result.nsfw_content_detected and result.nsfw_content_detected[0]:
         raise ValueError('The model did not return an editable image for that request.')
+    edited = result.images[0]
+    if mask:
+        with Image.open(BytesIO(mask)) as brush:
+            region = brush.convert('RGBA').getchannel('A').resize(full_size.size, Image.Resampling.BILINEAR)
+        alpha = ImageChops.darker(region, region.filter(ImageFilter.GaussianBlur(4)))
+        edited = Image.composite(edited.resize(full_size.size, Image.Resampling.LANCZOS), full_size, alpha)
     output = BytesIO()
-    result.images[0].save(output, format='PNG')
+    edited.save(output, format='PNG')
     return 'portrait.png', output.getvalue()

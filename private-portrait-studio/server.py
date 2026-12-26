@@ -60,7 +60,8 @@ def generate(item):
         raise ValueError('Choose a PNG, JPEG or WebP photo.')
     if use_builtin:
         from local_photo import edit_photo
-        return edit_photo(image, prompt)
+        mask = base64.b64decode(item['mask'], validate=True) if item.get('mask') else None
+        return edit_photo(image, prompt, mask)
     boundary = uuid4().hex
     name = boundary + suffix
     header = f'--{boundary}\r\nContent-Disposition: form-data; name="image"; filename="{name}"\r\nContent-Type: application/octet-stream\r\n\r\n'
