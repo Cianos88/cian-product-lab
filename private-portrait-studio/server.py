@@ -1,6 +1,7 @@
 import base64
 import json
 import mimetypes
+import os
 import time
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -38,12 +39,13 @@ def generate(item):
     if mode not in OUTPUTS:
         raise ValueError('Choose Photo or Video.')
     workflow_path = ROOT / f'{mode}-workflow.json'
-    if not workflow_path.exists():
+    use_builtin = mode == 'photo' and os.environ.get('PORTRAIT_PHOTO_MODEL') == 'pix2pix'
+    if not use_builtin and not workflow_path.exists():
         raise ValueError(f'Missing {workflow_path.name}. Install the local workflow before generating.')
-    raw_workflow = workflow_path.read_text()
+    raw_workflow = workflow_path.read_text() if not use_builtin else '\"$IMAGE\" \"$PROMPT\"'
     if '"$IMAGE"' not in raw_workflow or '"$PROMPT"' not in raw_workflow:
         raise ValueError('The workflow needs $IMAGE and $PROMPT inputs.')
-    workflow = json.loads(raw_workflow)
+    workflow = json.loads(raw_workflow) if not use_builtin else None
     prompt = item['prompt'].strip()
     if not 0 < len(prompt) <= 3000:
         raise ValueError('Enter an edit description.')
@@ -56,6 +58,9 @@ def generate(item):
         suffix = '.webp'
     else:
         raise ValueError('Choose a PNG, JPEG or WebP photo.')
+    if use_builtin:
+        from local_photo import edit_photo
+        return edit_photo(image, prompt)
     boundary = uuid4().hex
     name = boundary + suffix
     header = f'--{boundary}\r\nContent-Disposition: form-data; name="image"; filename="{name}"\r\nContent-Type: application/octet-stream\r\n\r\n'
@@ -93,7 +98,7 @@ class Handler(SimpleHTTPRequestHandler):
             status = 200
         except ValueError as error:
             status, payload = 400, str(error).encode()
-        except (OSError, KeyError, TypeError):
+        except (OSError, KeyError, TypeError, ImportError, RuntimeError):
             status, payload = 502, b'Check that local ComfyUI is running and the workflow and model are installed.'
         self.send_response(status)
         self.send_header('Content-Type', (mimetypes.guess_type(filename)[0] or 'application/octet-stream') if status == 200 else 'text/plain; charset=utf-8')
