@@ -40,3 +40,7 @@ Each project README explains the problem, the workflow, what is included, and th
 ## Professional AI tools
 
 [Explore ten prototypes for specific professions](professional-ai/README.md), each with a €25/month pricing hypothesis.
+
+## Hot Take Chat
+
+[Try the local chat app with three humour settings](hot-take-chat/README.md).
