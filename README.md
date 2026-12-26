@@ -45,6 +45,3 @@ Each project README explains the problem, the workflow, what is included, and th
 
 [Try the local chat app with three humour settings](hot-take-chat/README.md).
 
-## Private Portrait Studio
-
-[Open the portrait editor guide](private-portrait-studio/README.md) for lighting controls and silent photo motion exports.
