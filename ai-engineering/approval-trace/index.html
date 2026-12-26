@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Approval Trace</title><link rel="stylesheet" href="../style.css"><main><a href="../index.html">← All projects</a><h1>Approval Trace</h1><p>Audit recorded actions for prior approval covering the exact action and target.</p><form data-project="3"><label>Editable JSON fixture<textarea rows="13" required>[
+  {
+    "type": "approval",
+    "id": "a1",
+    "action": "send",
+    "target": "draft-1"
+  },
+  {
+    "type": "action",
+    "approval": "a1",
+    "action": "send",
+    "target": "draft-1"
+  },
+  {
+    "type": "action",
+    "approval": "a1",
+    "action": "send",
+    "target": "draft-2"
+  }
+]</textarea></label><button>Run analysis</button></form><p id="status" role="status"></p><pre id="output"></pre><script src="../app.js"></script></main></html>

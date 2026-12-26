@@ -43,3 +43,7 @@ document.querySelector('#ai').onclick = async event => {
   } catch { status.textContent = 'Start the local server and model to use AI drafting.'; }
   finally { button.disabled = false; }
 };
+
+const operationsScript = document.createElement("script");
+operationsScript.src = "../operations.js";
+document.head.append(operationsScript);

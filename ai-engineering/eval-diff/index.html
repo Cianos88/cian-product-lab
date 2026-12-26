@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Eval Diff</title><link rel="stylesheet" href="../style.css"><main><a href="../index.html">← All projects</a><h1>Eval Diff</h1><p>Compare two model runs by case and report regressions and recoveries.</p><form data-project="0"><label>Editable JSON fixture<textarea rows="13" required>[
+  {
+    "case": "refund",
+    "baseline": true,
+    "candidate": false
+  },
+  {
+    "case": "shipping",
+    "baseline": false,
+    "candidate": true
+  },
+  {
+    "case": "billing",
+    "baseline": true,
+    "candidate": true
+  }
+]</textarea></label><button>Run analysis</button></form><p id="status" role="status"></p><pre id="output"></pre><script src="../app.js"></script></main></html>

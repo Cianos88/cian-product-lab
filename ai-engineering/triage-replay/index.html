@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Triage Replay</title><link rel="stylesheet" href="../style.css"><main><a href="../index.html">← All projects</a><h1>Triage Replay</h1><p>Replay confidence thresholds and measure automation coverage and errors against human labels.</p><form data-project="8"><label>Editable JSON fixture<textarea rows="13" required>{
+  "threshold": 0.85,
+  "items": [
+    {
+      "confidence": 0.91,
+      "predicted": "billing",
+      "actual": "billing"
+    },
+    {
+      "confidence": 0.88,
+      "predicted": "returns",
+      "actual": "shipping"
+    },
+    {
+      "confidence": 0.65,
+      "predicted": "billing",
+      "actual": "returns"
+    }
+  ]
+}</textarea></label><button>Run analysis</button></form><p id="status" role="status"></p><pre id="output"></pre><script src="../app.js"></script></main></html>

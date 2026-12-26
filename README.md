@@ -49,3 +49,7 @@ Each project README explains the problem, the workflow, what is included, and th
 ## Automation Lab
 
 [Six small business automation prototypes](automation-lab/README.md) with sample workflows and paid pilot plans.
+
+## AI Engineering Lab
+
+[Ten runnable AI engineering demos](ai-engineering/README.md) covering model evaluation, retrieval, human review and operations.

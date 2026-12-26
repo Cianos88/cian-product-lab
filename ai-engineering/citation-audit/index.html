@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Citation Audit</title><link rel="stylesheet" href="../style.css"><main><a href="../index.html">← All projects</a><h1>Citation Audit</h1><p>Measure whether cited passages contain the expected evidence and flag unknown passage IDs.</p><form data-project="1"><label>Editable JSON fixture<textarea rows="13" required>{
+  "passages": {
+    "p1": "Returns are accepted within 30 days.",
+    "p2": "Shipping takes five days."
+  },
+  "claims": [
+    {
+      "claim": "Returns within 30 days",
+      "expected": "30 days",
+      "citations": [
+        "p1"
+      ]
+    },
+    {
+      "claim": "Shipping is free",
+      "expected": "free shipping",
+      "citations": [
+        "p2",
+        "p3"
+      ]
+    }
+  ]
+}</textarea></label><button>Run analysis</button></form><p id="status" role="status"></p><pre id="output"></pre><script src="../app.js"></script></main></html>

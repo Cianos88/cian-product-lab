@@ -8,3 +8,7 @@ Six small business automation prototypes. Open index.html directly for the offli
 - [Stock Chase](stock-chase/README.md)
 - [Meter Round](meter-round/README.md)
 - [Hire Return](hire-return/README.md)
+
+## Operate a review
+
+Import a small .txt file using the sample row format. Scheduled reviews run on the current text while the tab is open. Approval stores the latest approved review in this browser and JSON export lets staff transfer it to another system. Use fictional inputs. Browser storage is persistent. Billing and external integrations remain future work.

@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Model Spend</title><link rel="stylesheet" href="../style.css"><main><a href="../index.html">← All projects</a><h1>Model Spend</h1><p>Estimate token cost and percentile latency from recorded model calls.</p><form data-project="4"><label>Editable JSON fixture<textarea rows="13" required>{
+  "inputPerMillion": 2,
+  "outputPerMillion": 8,
+  "calls": [
+    {
+      "input": 800,
+      "output": 100,
+      "ms": 380
+    },
+    {
+      "input": 3000,
+      "output": 400,
+      "ms": 950
+    },
+    {
+      "input": 600,
+      "output": 280,
+      "ms": 590
+    }
+  ]
+}</textarea></label><button>Run analysis</button></form><p id="status" role="status"></p><pre id="output"></pre><script src="../app.js"></script></main></html>
