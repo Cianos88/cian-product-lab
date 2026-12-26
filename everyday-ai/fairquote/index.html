@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FairQuote</title><link rel="stylesheet" href="../style.css"><body><main><header><a href="../index.html">← All tools</a><b>04 / FairQuote</b></header>
+<h1>Check a written estimate</h1><p>Enter one item per line with its price last. Include a Total line.</p>
+<section><article><strong><label for="input">Your details</label></strong>
+<button id="example">Try an example</button> <button id="voice">Speak</button>
+<textarea id="input" placeholder="Type or paste here…" maxlength="40000"></textarea>
+<label hidden>Import CSV<input id="csv" type="file" accept=".csv"></label>
+<label>Optional photo for AI<input id="photo" type="file" accept="image/png,image/jpeg"></label>
+<button id="local">Use offline tool</button> <button id="ai">Ask local AI</button>
+<p><small>Simple totals only. Enter charges in one currency including any tax as a separate line.</small></p></article>
+<article><strong><label for="output">Your editable result</label></strong>
+<div role="status" id="status">Try the example first. AI requires local setup.</div>
+<textarea id="output" rows="10"></textarea>
+<button id="save">Save text</button> <button id="print">Print</button>
+<span hidden><button id="calendar">Export input dates</button></span>
+</article></section>
+<script>const id=3, nameOfApp="FairQuote", sample="Labour £320\nParts £185\nDisposal £40\nTotal £585"</script>
+<script src="../app.js"></script><script>const paper=document.createElement('div');paper.id='paper';document.body.append(paper);window.onbeforeprint=()=>paper.textContent=output.value</script></main></body></html>

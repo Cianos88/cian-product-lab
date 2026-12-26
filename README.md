@@ -4,6 +4,10 @@ A collection of small, working software product prototypes. Each folder contains
 
 These are prototypes and portfolio demonstrations. They are not presented as launched services or paying customer deployments. The examples use sample data and local browser behaviour; check each project’s notes before relying on its calculations or decisions.
 
+## [Everyday AI — ten practical tools](everyday-ai/README.md)
+
+From checking an estimate to recording family memories, [explore all ten projects](everyday-ai/README.md). Download the suite and open everyday-ai/index.html to try them.
+
 ## Projects
 
 | Project | What it helps with | Open the demo |

@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LifeFolder</title><link rel="stylesheet" href="../style.css"><body><main><header><a href="../index.html">← All tools</a><b>06 / LifeFolder</b></header>
+<h1>Keep track of important dates</h1><p>Enter a document name and expiry date on each line. Use YYYY-MM-DD.</p>
+<section><article><strong><label for="input">Your details</label></strong>
+<button id="example">Try an example</button> <button id="voice">Speak</button>
+<textarea id="input" placeholder="Type or paste here…" maxlength="40000"></textarea>
+<label hidden>Import CSV<input id="csv" type="file" accept=".csv"></label>
+<label>Optional photo for AI<input id="photo" type="file" accept="image/png,image/jpeg"></label>
+<button id="local">Use offline tool</button> <button id="ai">Ask local AI</button>
+<p><small>Session-only register. Export the list or calendar before closing. No document vault.</small></p></article>
+<article><strong><label for="output">Your editable result</label></strong>
+<div role="status" id="status">Try the example first. AI requires local setup.</div>
+<textarea id="output" rows="10"></textarea>
+<button id="save">Save text</button> <button id="print">Print</button>
+<span ><button id="calendar">Export input dates</button></span>
+</article></section>
+<script>const id=5, nameOfApp="LifeFolder", sample="Car insurance 2027-03-18\nBoiler warranty 2027-02-10\nPassport renewal"</script>
+<script src="../app.js"></script><script>const paper=document.createElement('div');paper.id='paper';document.body.append(paper);window.onbeforeprint=()=>paper.textContent=output.value</script></main></body></html>

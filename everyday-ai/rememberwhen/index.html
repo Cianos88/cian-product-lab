@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RememberWhen</title><link rel="stylesheet" href="../style.css"><body><main><header><a href="../index.html">← All tools</a><b>07 / RememberWhen</b></header>
+<h1>Write a family memory</h1><p>Tell a story about a childhood place, the people there and one detail you still remember.</p>
+<section><article><strong><label for="input">Your details</label></strong>
+<button id="example">Try an example</button> <button id="voice">Speak</button>
+<textarea id="input" placeholder="Type or paste here…" maxlength="40000"></textarea>
+<label hidden>Import CSV<input id="csv" type="file" accept=".csv"></label>
+<label>Optional photo for AI<input id="photo" type="file" accept="image/png,image/jpeg"></label>
+<button id="local">Use offline tool</button> <button id="ai">Ask local AI</button>
+<p><small>Text export and printing only. Voice input transcribes without archiving audio.</small></p></article>
+<article><strong><label for="output">Your editable result</label></strong>
+<div role="status" id="status">Try the example first. AI requires local setup.</div>
+<textarea id="output" rows="10"></textarea>
+<button id="save">Save text</button> <button id="print">Print</button>
+<span hidden><button id="calendar">Export input dates</button></span>
+</article></section>
+<script>const id=6, nameOfApp="RememberWhen", sample="Every Sunday we walked to the harbour with Dad. He brought a flask of tea. I can still hear the rigging knocking against the masts."</script>
+<script src="../app.js"></script><script>const paper=document.createElement('div');paper.id='paper';document.body.append(paper);window.onbeforeprint=()=>paper.textContent=output.value</script></main></body></html>
