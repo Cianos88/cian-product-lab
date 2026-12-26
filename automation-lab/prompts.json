@@ -1,0 +1,8 @@
+[
+  "Pick out unconfirmed appointments and draft one concise reminder per appointment.",
+  "Group the returns by SKU and reason and suggest one investigation for each repeated issue.",
+  "Draft a handover that separates completed work, rework and blockers. Use only supplied notes.",
+  "Read each row as SKU, on-hand count and reorder threshold. Prepare a review for products at or below threshold. No purchase orders.",
+  "Read each row as location, previous and current reading. Flag missing or declining readings. Leave interpretation to the operator.",
+  "The first line is the review date. Each next line contains item, due date and status. Draft a follow-up for overdue items still out."
+]

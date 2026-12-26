@@ -45,3 +45,7 @@ Each project README explains the problem, the workflow, what is included, and th
 
 [Try the local chat app with three humour settings](hot-take-chat/README.md).
 
+
+## Automation Lab
+
+[Six small business automation prototypes](automation-lab/README.md) with sample workflows and paid pilot plans.
