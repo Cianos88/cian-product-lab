@@ -36,3 +36,7 @@ Most demos are single-page browser apps. Download or clone the repository, then 
 ## How to read the projects
 
 Each project README explains the problem, the workflow, what is included, and the prototype’s limits. Test files are included where available. The portfolio intentionally leaves out private prospect lists, outreach records, and pilot notes.
+
+## Professional AI tools
+
+[Explore ten prototypes for specific professions](professional-ai/README.md), each with a €25/month pricing hypothesis.
