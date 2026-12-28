@@ -64,4 +64,4 @@ Each project README explains the problem, the workflow, what is included, and th
 
 ## Little Moves Lab
 
-[Three movement games](move-lab/README.md) with original companion art, short daily goals, and progress that carries across breaks.
+[Four movement games](move-lab/README.md) with original companion art, short daily goals, and progress that carries across breaks.

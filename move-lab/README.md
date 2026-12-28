@@ -1,10 +1,12 @@
 # Little Moves Lab
 
-Three movement games designed for days when getting started feels hard. Set a short goal, record movement and unlock changes to an original companion or illustrated scene. A missed day leaves progress intact.
+Four movement games designed for days when getting started feels hard. Set a short goal, record movement and unlock changes to an original companion or illustrated scene. A missed day leaves progress intact.
 
 - [Pocket Sprout](pocket-sprout/README.md) — A pocket pet that gets new leaves, colours and flowers as you meet your movement goal.
 - [Window Garden](window-garden/README.md) — Turn small movement sessions into seedlings and flowers in a garden you can build one day at a time.
 - [Glow Trail](glow-trail/README.md) — Take movement breaks with a small firefly companion and light a trail of lanterns over time.
+
+- [Ember Steps](ember-steps/README.md) — a cumulative step counter that evolves an egg into a fire-breathing dragon.
 
 ## Open the games
 

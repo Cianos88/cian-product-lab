@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16111c">
+  <title>Ember Steps</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="dragon.js" defer></script>
+  <script src="steps.js" defer></script>
+</head>
+<body>
+<main>
+  <nav><a href="../index.html">← Little Moves Lab</a></nav>
+  <header>
+    <p class="kicker">The Ashwing Chronicle</p>
+    <h1>Ember Steps</h1>
+    <p>Every 1,000 steps changes your dragon. Take an egg all the way to a fire-breathing Ashwing at 10,000.</p>
+  </header>
+  <div class="grid">
+    <section class="scene" aria-labelledby="stage">
+      <canvas id="dragon" width="1000" height="640" role="img"></canvas>
+      <div class="scene-caption"><p class="kicker">Evolution <span id="level">0</span> / 10</p>
+      <h2 id="stage">Ember Egg</h2><p id="description"></p></div>
+    </section>
+    <section class="panel" aria-labelledby="journey">
+      <h2 id="journey">Your journey</h2>
+      <div class="total"><strong id="steps">0</strong><span> / 10,000 steps</span></div>
+      <progress id="progress" max="10000" value="0" aria-label="Steps toward final evolution"></progress>
+      <p id="next"></p>
+      <div class="controls">
+        <h3>Count as you walk</h3>
+        <p>Uses your phone’s motion sensor while this page is visible.</p>
+        <button id="sensor" type="button">Start motion counting</button>
+        <p id="sensor-status" role="status">Motion counting is off.</p>
+        <form id="manual">
+          <h3>Add steps from elsewhere</h3>
+          <label for="entry">Steps you haven’t logged yet</label>
+          <div class="input-row">
+            <input id="entry" type="number" inputmode="numeric" min="1" max="100000" required>
+            <button type="submit">Add steps</button>
+          </div>
+        </form>
+        <p id="notice" role="status"></p>
+        <button type="button" class="secondary" id="breath" hidden>Breathe fire</button>
+        <details><summary>How counting works</summary>
+          <p>Steps accumulate across days in this browser. Live counting estimates steps from phone motion and pauses when you leave the page. It can miss or overcount steps. Use the manual field for steps from a watch or another app. To avoid duplicates, add only steps that aren’t already logged.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+  <section class="panel evolution"><h2>Evolution path</h2><ol id="milestones"></ol></section>
+</main>
+</body>
+</html>
