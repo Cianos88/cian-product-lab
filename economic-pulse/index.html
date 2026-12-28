@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small business-facing dashboard for tracking UK economic indicators from the World Bank.">
+  <title>UK Economic Pulse | Cian's Product Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Project navigation">
+      <a class="brand" href="../README.md"><span class="brand-mark">S</span><span>Signal<span class="brand-light">desk</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="side-link active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+      <a class="side-link" href="#history"><span class="nav-icon">↗</span> Indicator history</a>
+      <div class="side-bottom"><div class="source-card"><div class="source-dot"></div><div><strong>Public data</strong><small>World Bank API</small></div></div><a class="side-link" href="README.md"><span class="nav-icon">ⓘ</span> About this demo</a></div>
+    </aside>
+    <main id="overview" class="main">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> UK overview</div><div class="top-right"><span class="live-pill"><i></i> LIVE DATA</span><button class="refresh" id="refresh" type="button" aria-label="Refresh data">↻ <span>Refresh</span></button></div></header>
+      <section class="intro"><div><p class="eyebrow">UK ECONOMIC MONITOR</p><h1>Economic pulse<span class="accent">.</span></h1><p class="intro-copy">A clear view of the signals behind the UK business environment.</p></div><div class="updated-box"><span class="update-icon">◷</span><div><small>DATA STATUS</small><strong id="updated">Connecting to source…</strong></div></div></section>
+      <section class="metric-grid" aria-label="Latest indicators">
+        <button class="metric-card selected" data-key="gdp" type="button"><div class="metric-top"><span class="metric-name">GDP growth</span><span class="metric-icon violet">↗</span></div><div class="metric-value" id="gdp-value">—</div><div class="metric-foot"><span class="delta" id="gdp-delta">Loading</span><span class="period" id="gdp-period">annual</span></div><div class="sparkline" id="gdp-spark"></div></button>
+        <button class="metric-card" data-key="inflation" type="button"><div class="metric-top"><span class="metric-name">Inflation</span><span class="metric-icon coral">◉</span></div><div class="metric-value" id="inflation-value">—</div><div class="metric-foot"><span class="delta" id="inflation-delta">Loading</span><span class="period" id="inflation-period">annual</span></div><div class="sparkline" id="inflation-spark"></div></button>
+        <button class="metric-card" data-key="unemployment" type="button"><div class="metric-top"><span class="metric-name">Unemployment</span><span class="metric-icon teal">◎</span></div><div class="metric-value" id="unemployment-value">—</div><div class="metric-foot"><span class="delta" id="unemployment-delta">Loading</span><span class="period" id="unemployment-period">annual</span></div><div class="sparkline" id="unemployment-spark"></div></button>
+      </section>
+      <section class="content-grid">
+        <article class="panel chart-panel"><div class="panel-heading"><div><p class="eyebrow">TREND</p><h2 id="chart-title">GDP growth</h2></div><label class="range-label">Period <select id="range" aria-label="Chart period"><option value="10">10 years</option><option value="5">5 years</option></select></label></div><div class="chart-legend"><span class="legend-line"></span><span id="chart-unit">Annual change (%)</span></div><div id="chart" class="chart" role="img" aria-label="Loading indicator chart"></div><div class="chart-footer"><span id="chart-source">Source: World Bank</span><span>Annual observations</span></div></article>
+        <article class="panel insight-panel"><div class="panel-heading"><div><p class="eyebrow">IN PLAIN ENGLISH</p><h2>What changed</h2></div><span class="insight-mark">✳</span></div><div class="insight-number" id="insight-number">—</div><p class="insight-copy" id="insight-copy">Waiting for the latest available observations.</p><div class="insight-rule"></div><p class="insight-note"><strong>How to read this</strong><br>Compare the latest annual figure with the previous year. This describes movement; it does not explain the cause or predict what happens next.</p></article>
+      </section>
+      <section id="history" class="panel table-panel"><div class="panel-heading table-heading"><div><p class="eyebrow">REFERENCE</p><h2>Recent observations</h2></div><span class="table-caption">Latest available years</span></div><div class="table-wrap"><table><thead><tr><th scope="col">Year</th><th scope="col">GDP growth</th><th scope="col">Inflation</th><th scope="col">Unemployment</th></tr></thead><tbody id="data-rows"><tr><td colspan="4" class="loading-row">Loading public data…</td></tr></tbody></table></div></section>
+      <footer><span>Built as a business-facing data product prototype.</span><a href="README.md">Data notes &amp; limitations ↗</a></footer>
+    </main>
+  </div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="app.js"></script>
+</body></html>
