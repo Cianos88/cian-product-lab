@@ -12,7 +12,7 @@ From checking an estimate to recording family memories, [explore all ten project
 
 | Project | What it helps with | Open the demo |
 |---|---|---|
-| [Vow](products/vow/README.md) | Wedding venues can show couples an estimate from their package and extras. | [index.html](products/vow/index.html) |
+| [UK Economic Pulse](economic-pulse/README.md) | Tracks UK GDP growth, inflation and unemployment with plain-English year-on-year comparisons. | [index.html](economic-pulse/index.html) |\n| [Vow](products/vow/README.md) | Wedding venues can show couples an estimate from their package and extras. | [index.html](products/vow/index.html) |
 | [LunchPilot](products/lunchpilot/README.md) | Turns a lunch request into a quote and kitchen-ready summary. | [LunchPilot.html](products/lunchpilot/LunchPilot.html) |
 | [LocalMerch](products/localmerch/README.md) | Models a small local merchandise fulfilment pilot and its unit economics. | [LocalMerch.html](products/localmerch/LocalMerch.html) |
 | [ReadCheck](products/readcheck/README.md) | Checks whether a proposed media or podcast partnership is ready for review. | [ReadCheck.html](products/readcheck/ReadCheck.html) |
