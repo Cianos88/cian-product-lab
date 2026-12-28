@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glow Trail</title><link rel="stylesheet" href="../style.css"></head>
+<body data-game="glow-trail"><main>
+<nav><a href="../index.html">← Little Moves Lab</a></nav>
+<header><h1>Glow Trail</h1><p>Take movement breaks with a small firefly companion and light a trail of lanterns over time.</p></header>
+<div class="studio">
+<section class="panel" aria-label="Game scene">
+<canvas width="760" height="420" role="img"></canvas>
+<h2 id="stage"></h2>
+<p id="next"></p>
+<div class="metrics"><span id="today"></span><span id="days"></span><span id="lifetime"></span></div>
+<progress aria-label="Minutes toward today’s movement goal"></progress>
+<label for="choice" id="choice-label"></label><select id="choice"></select>
+<p class="hint" id="prompt"></p>
+</section>
+<section class="panel"><h2>Today’s movement</h2>
+<label for="goal">Daily goal in minutes</label>
+<input id="goal" type="number" min="1" max="60" step="1" value="5" required aria-describedby="goal-hint">
+<p class="hint" id="goal-hint"></p>
+<div id="clock" aria-label="Elapsed time">0:00</div>
+<div class="actions">
+<button type="button" id="timer">Start timer</button>
+<button type="button" id="finish" class="secondary">Log timer</button>
+<button type="button" id="clear-timer" class="secondary">Clear</button>
+</div>
+<form id="log"><p class="hint">Already moved? Add those minutes here.</p>
+<div class="entry"><label>Minutes moved<input id="manual-minutes" type="number" min="0.1" max="120" step="0.1" required></label>
+<button>Log minutes</button></div></form>
+<output id="status" aria-live="polite"></output>
+<details><summary>Recent days</summary><p id="empty">Your recent movement will appear here.</p><ul id="history"></ul></details>
+<details><summary>How progress works</summary><p id="reward"></p><p>Days don’t have to be consecutive. Your progress is saved in this browser.</p></details>
+</section></div></main>
+<script src="../games.js"></script><script src="../art.js"></script><script src="../app.js"></script>
+</body></html>

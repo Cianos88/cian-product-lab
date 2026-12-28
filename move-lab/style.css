@@ -1,0 +1,34 @@
+:root{color-scheme:light;--text:#25362e;--muted:#4b6255;--paper:#edf0e3;--white:#fcfaf0;--line:#c8d2bf;--forest:#275742}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,100%);margin:auto;padding:28px 22px 65px}
+a{color:var(--forest);text-underline-offset:4px}nav{padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:750}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.04;margin:.25em 0}
+h1{font-size:clamp(44px,7vw,87px);letter-spacing:-.05em}
+h2{font-size:32px}h3{font-size:23px}
+p{margin:.65em 0 1em;max-width:65ch}
+header{margin:28px 0}
+header p,.hint,.quiet{color:var(--muted)}
+.hero,.studio{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:start}
+.hero{align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:22px}
+.panel,.cards a{border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--white)}
+.cards a{text-decoration:none;color:var(--text);display:block}.cards a:hover{background:#e2eee3;border-color:var(--forest)}
+canvas{display:block;width:100%;height:auto;border-radius:13px;background:#d8dfc7}
+.hero canvas{margin-top:0}
+.metrics,.actions,.entry{display:flex;align-items:start;gap:9px;flex-wrap:wrap}
+.metrics{color:var(--forest);font-weight:750;margin:12px 0}
+.metrics span:not(:first-child)::before{content:'·';margin-right:8px;color:#526357}
+progress{width:100%;height:13px;accent-color:var(--forest)}
+label{display:block;font-weight:650;margin:.4em 0}
+input,select{display:block;width:100%;padding:8px;border:1px solid #7d9786;border-radius:8px;background:#fffdf6;color:var(--text);font:inherit;margin-top:4px}
+button{border:1px solid var(--forest);border-radius:100px;padding:7px 12px;color:#fff;background:var(--forest);font:inherit;cursor:pointer}
+button.secondary{color:var(--forest);background:transparent}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b36136;outline-offset:3px}
+#clock{font-size:1.85rem;font-weight:800;font-variant-numeric:tabular-nums;margin:10px 0}
+output{display:block;color:var(--forest);margin-top:10px;min-height:1.5em}
+.entry{align-items:end}.entry label{flex:1;margin:0}
+details{margin-top:12px}summary{cursor:pointer;color:var(--forest);font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:750px){.hero,.studio{grid-template-columns:1fr}main{padding:18px 14px 48px}}

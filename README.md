@@ -61,3 +61,7 @@ Each project README explains the problem, the workflow, what is included, and th
 ## Bright Mornings
 
 [Three cheerful morning card and email demos](morning-lab/README.md) with personalised dog photos, editable email drafts and optional local AI captions.
+
+## Little Moves Lab
+
+[Three movement games](move-lab/README.md) with original companion art, short daily goals, and progress that carries across breaks.
