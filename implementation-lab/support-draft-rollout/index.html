@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Draft Rollout</title><link rel="stylesheet" href="../style.css"></head><body><main>
+<a href="../index.html">AI Implementation Lab</a>
+<h1>Support Draft Rollout</h1>
+<p>Measure the cost of human-reviewed AI replies, including the extra handling time when drafts need a rewrite.</p>
+<form><h2>Pilot assumptions</h2><p>The starting figures are fictional. Replace them with your own measurements.</p>
+<div class="fields"><label>Tickets per month<input name="volume" type="number" value="2400" required min="0" step="1"></label><label>Manual minutes per item<input name="beforeMinutes" type="number" value="9" required min="0" step=".1"></label><label>Base AI handling and review minutes per item<input name="reviewMinutes" type="number" value="3.5" required min="0" step=".1"></label><label>Drafts needing a rewrite or escalation (%)<input name="exceptionRate" type="number" value="25" required min="0" max="100" step=".1"></label><label>Extra minutes per exception<input name="exceptionMinutes" type="number" value="5" required min="0" step=".1"></label><label>Loaded staff cost per hour (£)<input name="hourlyRate" type="number" value="31" required min="0" step=".01"></label><label>AI usage cost per item (£)<input name="unitCost" type="number" value="0.1" required min="0" step=".0001"></label><label>Fixed monthly AI and operating cost (£)<input name="monthlyCost" type="number" value="570" required min="0" step=".01"></label><label>One-time implementation cost (£)<input name="setupCost" type="number" value="6500" required min="0" step=".01"></label><label>Replies passing human QA (%)<input name="pilotQuality" type="number" value="96" required min="0" max="100" step=".1"></label><label>Required quality threshold (%)<input name="qualityFloor" type="number" value="95" required min="0" max="100" step=".1"></label></div>
+<button type="submit">Calculate</button> <button type="reset">Reset example</button></form>
+<section id="output" aria-label="Pilot economics">
+<h2>Pilot economics</h2><div class="metrics">
+<div class="metric">Monthly staff hours saved<strong data-result="hours"></strong></div><div class="metric">Monthly net value<strong data-result="net"></strong></div><div class="metric">First-year net value<strong data-result="firstYear"></strong></div><div class="metric">Payback from launch<strong data-result="payback"></strong></div><div class="metric">Operating break-even volume<strong data-result="breakEven"></strong></div><div class="metric">Minutes per item<strong data-result="timing"></strong></div>
+</div>
+<p><strong data-result="gate"></strong> · <span data-result="quality"></span></p>
+<p data-result="stress"></p>
+<p>Staff hours are valued at your loaded hourly cost. Cash savings depend on whether the business can avoid or redeploy that spend.</p>
+</section>
+<details><summary>How to run the pilot</summary><p>Run approved help-centre articles through a retrieval and drafting workflow. Agents review every draft. Track the normal review time and the extra time needed for rewrites, escalations or cases handed back to the manual queue.</p><p>Use matched sets of support tickets by queue and complexity. Measure total handling time and quality with the same rubric. Include escalations and policy errors in the review.</p></details>
+</main><script src="../model.js"></script><script src="../app.js"></script></body></html>

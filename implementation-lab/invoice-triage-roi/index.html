@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Triage ROI</title><link rel="stylesheet" href="../style.css"></head><body><main>
+<a href="../index.html">AI Implementation Lab</a>
+<h1>Invoice Triage ROI</h1>
+<p>Estimate whether AI extraction and exception routing can cut the cost of processing supplier invoices.</p>
+<form><h2>Pilot assumptions</h2><p>The starting figures are fictional. Replace them with your own measurements.</p>
+<div class="fields"><label>Invoices per month<input name="volume" type="number" value="1800" required min="0" step="1"></label><label>Manual minutes per item<input name="beforeMinutes" type="number" value="8" required min="0" step=".1"></label><label>Base AI handling and review minutes per item<input name="reviewMinutes" type="number" value="2" required min="0" step=".1"></label><label>Invoices needing manual correction (%)<input name="exceptionRate" type="number" value="18" required min="0" max="100" step=".1"></label><label>Extra minutes per exception<input name="exceptionMinutes" type="number" value="7" required min="0" step=".1"></label><label>Loaded staff cost per hour (£)<input name="hourlyRate" type="number" value="28" required min="0" step=".01"></label><label>AI usage cost per item (£)<input name="unitCost" type="number" value="0.08" required min="0" step=".0001"></label><label>Fixed monthly AI and operating cost (£)<input name="monthlyCost" type="number" value="265" required min="0" step=".01"></label><label>One-time implementation cost (£)<input name="setupCost" type="number" value="4500" required min="0" step=".01"></label><label>Critical fields correct on audited invoices (%)<input name="pilotQuality" type="number" value="97" required min="0" max="100" step=".1"></label><label>Required quality threshold (%)<input name="qualityFloor" type="number" value="98" required min="0" max="100" step=".1"></label></div>
+<button type="submit">Calculate</button> <button type="reset">Reset example</button></form>
+<section id="output" aria-label="Pilot economics">
+<h2>Pilot economics</h2><div class="metrics">
+<div class="metric">Monthly staff hours saved<strong data-result="hours"></strong></div><div class="metric">Monthly net value<strong data-result="net"></strong></div><div class="metric">First-year net value<strong data-result="firstYear"></strong></div><div class="metric">Payback from launch<strong data-result="payback"></strong></div><div class="metric">Operating break-even volume<strong data-result="breakEven"></strong></div><div class="metric">Minutes per item<strong data-result="timing"></strong></div>
+</div>
+<p><strong data-result="gate"></strong> · <span data-result="quality"></span></p>
+<p data-result="stress"></p>
+<p>Staff hours are valued at your loaded hourly cost. Cash savings depend on whether the business can avoid or redeploy that spend.</p>
+</section>
+<details><summary>How to run the pilot</summary><p>AI extracts invoice number, supplier, total and purchase order, then flags mismatches for an accounts payable reviewer. The team samples both routine and exception invoices, comparing fields and handling times against the current manual process.</p><p>Run 150 invoices in shadow mode, stratified by supplier and layout. Compare critical-field accuracy and record all correction time. Keep approval and payment separate from the pilot.</p></details>
+</main><script src="../model.js"></script><script src="../app.js"></script></body></html>

@@ -53,3 +53,7 @@ Each project README explains the problem, the workflow, what is included, and th
 ## AI Engineering Lab
 
 [Ten runnable AI engineering demos](ai-engineering/README.md) covering model evaluation, retrieval, human review and operations.
+
+## AI Implementation Lab
+
+[Three AI pilot calculators](implementation-lab/README.md) for invoice triage, support drafts and internal knowledge search. Compare time saved against operating costs and pilot quality.

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Search Pilot</title><link rel="stylesheet" href="../style.css"></head><body><main>
+<a href="../index.html">AI Implementation Lab</a>
+<h1>Knowledge Search Pilot</h1>
+<p>Compare the cost of manual document search with an AI assistant that cites sources and sends unresolved questions back to staff.</p>
+<form><h2>Pilot assumptions</h2><p>The starting figures are fictional. Replace them with your own measurements.</p>
+<div class="fields"><label>Lookups per month<input name="volume" type="number" value="900" required min="0" step="1"></label><label>Manual minutes per item<input name="beforeMinutes" type="number" value="12" required min="0" step=".1"></label><label>Base AI handling and review minutes per item<input name="reviewMinutes" type="number" value="4" required min="0" step=".1"></label><label>Lookups needing a manual search (%)<input name="exceptionRate" type="number" value="30" required min="0" max="100" step=".1"></label><label>Extra minutes per exception<input name="exceptionMinutes" type="number" value="9" required min="0" step=".1"></label><label>Loaded staff cost per hour (£)<input name="hourlyRate" type="number" value="38" required min="0" step=".01"></label><label>AI usage cost per item (£)<input name="unitCost" type="number" value="0.12" required min="0" step=".0001"></label><label>Fixed monthly AI and operating cost (£)<input name="monthlyCost" type="number" value="480" required min="0" step=".01"></label><label>One-time implementation cost (£)<input name="setupCost" type="number" value="7800" required min="0" step=".01"></label><label>Answers accepted with supporting evidence (%)<input name="pilotQuality" type="number" value="89" required min="0" max="100" step=".1"></label><label>Required quality threshold (%)<input name="qualityFloor" type="number" value="95" required min="0" max="100" step=".1"></label></div>
+<button type="submit">Calculate</button> <button type="reset">Reset example</button></form>
+<section id="output" aria-label="Pilot economics">
+<h2>Pilot economics</h2><div class="metrics">
+<div class="metric">Monthly staff hours saved<strong data-result="hours"></strong></div><div class="metric">Monthly net value<strong data-result="net"></strong></div><div class="metric">First-year net value<strong data-result="firstYear"></strong></div><div class="metric">Payback from launch<strong data-result="payback"></strong></div><div class="metric">Operating break-even volume<strong data-result="breakEven"></strong></div><div class="metric">Minutes per item<strong data-result="timing"></strong></div>
+</div>
+<p><strong data-result="gate"></strong> · <span data-result="quality"></span></p>
+<p data-result="stress"></p>
+<p>Staff hours are valued at your loaded hourly cost. Cash savings depend on whether the business can avoid or redeploy that spend.</p>
+</section>
+<details><summary>How to run the pilot</summary><p>Use the same staff questions to compare manual lookup with AI search over approved internal documents. Include the time to verify citations and the additional search effort when employees cannot use the answer.</p><p>Build 50 representative examples. Start with an approved document collection, then measure answer quality and time side by side. Audit permissions before expanding the document set.</p></details>
+</main><script src="../model.js"></script><script src="../app.js"></script></body></html>

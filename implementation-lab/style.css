@@ -1,0 +1,17 @@
+*{box-sizing:border-box}
+body{margin:0;background:#101525;color:#e7edf9;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:38px 22px 70px}
+a{color:#9bd9cf;text-underline-offset:4px}
+h1{font-size:clamp(36px,6vw,68px);line-height:1.03;margin:.3em 0}
+h2{margin:.1em 0 .65em}
+p{max-width:68ch}
+section,form,details{background:#192239;border:1px solid #364360;border-radius:16px;padding:22px;margin-top:18px}
+.fields,.metrics,.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+label,.metric,.cards a{display:block;padding:13px;background:#10192a;border-radius:10px}
+input{display:block;width:100%;margin-top:5px;border:1px solid #6c7e9e;border-radius:6px;padding:8px;background:#131b2b;color:inherit;font:inherit}
+button{font:inherit;padding:8px 16px;border-radius:7px;margin-top:14px;background:#a0dccc;color:#0d2031;border:0;cursor:pointer}
+.metric strong,.cards strong{display:block;font-size:1.28rem}
+.cards a{text-decoration:none;color:#e7edf9}
+.cards a:hover{outline:2px solid #a0dccc}
+#output[data-quality="hold"] [data-result="gate"]{color:#ffc08f}
+#output[data-quality="pass"] [data-result="gate"]{color:#a0dccc}
