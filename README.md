@@ -2,7 +2,7 @@
 
 A collection of small, working software product prototypes. Each folder contains a plain-English overview, the browser demo, and the main source or checks where available.
 
-These are prototypes and portfolio demonstrations. They are not presented as launched services or paying customer deployments. The examples use sample data and local browser behaviour; check each project’s notes before relying on its calculations or decisions.
+These are prototypes and portfolio demonstrations. They are not presented as launched services or paying customer deployments. Some examples use sample data and local browser behaviour, while others retrieve public data. Check each project’s notes before relying on its calculations or decisions.
 
 ## [Everyday AI — ten practical tools](everyday-ai/README.md)
 
