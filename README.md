@@ -57,3 +57,7 @@ Each project README explains the problem, the workflow, what is included, and th
 ## AI Implementation Lab
 
 [Three AI pilot calculators](implementation-lab/README.md) for invoice triage, support drafts and internal knowledge search. Compare time saved against operating costs and pilot quality.
+
+## Bright Mornings
+
+[Three cheerful morning card and email demos](morning-lab/README.md) with personalised dog photos, editable email drafts and optional local AI captions.

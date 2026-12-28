@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Me &amp; the Dog</title><link rel="stylesheet" href="../style.css"></head>
+<body data-edition="from-me-and-the-dog"><main>
+<nav><a href="../index.html">← Bright Mornings</a></nav>
+<div class="intro"><p class="eyebrow">€10/month suggested price</p>
+<h1>From Me &amp; the Dog</h1><p>A dog card you can send to someone you miss, with a short note in your own words.</p></div>
+<div class="studio">
+<section class="panel" aria-label="Card preview">
+<canvas width="1000" height="900" role="img" aria-label="Morning card"></canvas>
+<div class="actions"><button type="button" id="png">Download card</button>
+<button type="button" class="secondary" id="eml">Save email draft</button></div>
+<details><summary>Read the email</summary><pre id="email-preview"></pre></details>
+</section>
+<section class="panel"><h2>Make the morning card</h2>
+<form><div class="pair"><label>Dog name <input name="dog" maxlength="42" value="Scout"></label>
+<label>Edition date <input type="date" min="2025-01-01" max="2099-12-31" name="date" required></label></div>
+<label>Tone <select name="tone"><option value="mix">Daily mix</option><option value="humour">Humour</option><option value="encouragement">Encouragement</option><option value="gratitude">Gratitude</option></select></label>
+<label>Your dog photo <input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label>
+<div class="pair"><label>To <input name="recipient" maxlength="40" value="Sam"></label>
+<label>From <input name="sender" maxlength="40" value="Alex"></label></div>
+<label>Your note <textarea name="note" maxlength="400">I saw a dog trying to carry a stick twice its size and thought of our walk last Sunday. Hope today has a little moment like that.</textarea></label>
+<div class="actions"><button type="submit">Refresh card</button>
+<button type="button" class="secondary" id="ai">Draft with local AI</button></div>
+<output aria-live="polite"></output>
+</form><p><a href="../README.md">Local AI and email setup</a></p></section>
+</div><footer>Sample Bichon photo by <a href="https://commons.wikimedia.org/wiki/File:Bichon_fris%C3%A9_blanc.jpg">AnGomPe</a>, CC0. Illustrative subscription price.</footer>
+</main><script src="../cards.js"></script><script src="../app.js"></script></body></html>
