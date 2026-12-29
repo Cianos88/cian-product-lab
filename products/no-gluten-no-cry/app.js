@@ -64,7 +64,9 @@ function amount(quantity,unit) {
   return nf.format(quantity)+(unit==='each'?'':' '+unit);
 }
 function euro(value) { return new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(Math.round(value*10)/10); }
-function estimateCost(recipe,people=1) { return Object.entries(recipe.ingredients).reduce((sum,[index,quantity])=>sum+quantity*catalog.ingredients[Number(index)].price.unitRate,0)*people; }
+function packageCost(quantity,item) { const size=item.price.packageSize; const price=item.price.packagePrice; return size>0&&price>0?Math.ceil(quantity/size)*price:quantity*item.price.unitRate; }
+function estimateCost(recipe,people=1) { return Object.entries(recipe.ingredients).reduce((sum,[index,quantity])=>sum+packageCost(quantity*people,catalog.ingredients[Number(index)]),0); }
+function shoppingCost() { return totals().reduce((sum,[index,quantity])=>sum+packageCost(quantity,catalog.ingredients[index]),0); }
 function recipeList(recipe,people) {
   return Object.entries(recipe.ingredients).map(([index,count])=>{
     const item=catalog.ingredients[Number(index)];
@@ -75,7 +77,7 @@ function openRecipe(recipe) {
   $('recipe-name').textContent=recipe.name;
   $('recipe-photo').className='recipe-photo recipe-photo-large '+recipe.imageClass;
   $('recipe-photo').setAttribute('aria-label','Finished '+recipe.name);
-  $('recipe-cost').textContent='Approx. total ingredient cost: '+euro(estimateCost(recipe,active.prefs.people))+' for all listed ingredients for '+active.prefs.people+(active.prefs.people===1?' person':' people')+' using everyday-value estimates.';
+  $('recipe-cost').textContent='Estimated cost to buy all required ingredient packs: '+euro(estimateCost(recipe,active.prefs.people))+' for '+active.prefs.people+(active.prefs.people===1?' person':' people')+'. This assumes you need to buy each pack from scratch; some ingredients will be left over.';
   const sourceBox=$('recipe-source');sourceBox.replaceChildren();
   if(recipe.sources?.length){
     sourceBox.append(label('Original gluten-free adaptation, inspired by: ','span'));
@@ -129,12 +131,12 @@ function render() {
       const r=byId.get(id),btn=label('','button');
       btn.type='button';btn.className='meal';
       const photo=label('','span');photo.className='recipe-photo '+r.imageClass;photo.setAttribute('aria-label','Finished '+r.name);
-      btn.append(photo,label(meals[i]+' · '+r.minutes+' min','small'),label(r.name,'span'),label(euro(estimateCost(r,active.prefs.people))+' total ingredients · '+active.prefs.people+(active.prefs.people===1?' person':' people'),'small'));
+      btn.append(photo,label(meals[i]+' · '+r.minutes+' min','small'),label(r.name,'span'),label(euro(estimateCost(r,active.prefs.people))+' estimated pack total · '+active.prefs.people+(active.prefs.people===1?' person':' people'),'small'));
       btn.onclick=()=>openRecipe(r);day.append(btn);
     }
     return day;
   }));
-  $('servings').textContent='For '+active.prefs.people+(active.prefs.people===1?' person':' people')+' · shopping list for '+active.prefs.store+'. Recipe totals add the cost of every listed ingredient at the quantities shown, scaled for the selected people. Totals are rounded to €0.10 and use everyday-value price estimates, not per-serving labels. They value ingredient quantities used, not whole checkout packs, so buying packs can cost more and leave leftovers. Prices checked 29 Dec 2026; some items are estimates and M&S Ireland is not covered.';
+  $('servings').textContent='For '+active.prefs.people+(active.prefs.people===1?' person':' people')+' · shopping list for '+active.prefs.store+'. Estimated basket cost: '+euro(shoppingCost())+' for the full packs needed across this week, assuming none of the ingredients are already in your cupboard. Prices are rounded to €0.10 and are typical Irish supermarket shelf-price estimates, not live store quotes; offers, brands and pack sizes vary.';
   $('groceries').replaceChildren(...groceryGroups().map(([aisle,items])=>{
     const group=label('','section');group.className='aisle';group.append(label(aisle,'h3'));
     for(const {index,item,quantity} of items) {
@@ -183,7 +185,7 @@ $('copy').onclick=async()=>{
 
 async function start() {
   try{
-    const res=await fetch('catalog.json?v=20261229-6');if(!res.ok)throw new Error();
+    const res=await fetch('catalog.json?v=20261229-7');if(!res.ok)throw new Error();
     catalog=await res.json();byId=new Map(catalog.recipes.map(r=>[r.id,r]));
     if(saved.prefs){
       $('people').value=Number.isInteger(saved.prefs.people)&&saved.prefs.people>=1&&saved.prefs.people<=8?saved.prefs.people:1;
