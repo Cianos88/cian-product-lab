@@ -65,7 +65,7 @@ function amount(quantity,unit) {
 }
 function euro(value) { return new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(Math.round(value*10)/10); }
 function packageCost(quantity,item) { const size=item.price.packageSize; const price=item.price.packagePrice; return size>0&&price>0?Math.ceil(quantity/size)*price:quantity*item.price.unitRate; }
-function estimateCost(recipe,people=1) { return Object.entries(recipe.ingredients).reduce((sum,[index,quantity])=>sum+packageCost(quantity*people,catalog.ingredients[Number(index)]),0); }
+function estimateCost(recipe,people=1) { return Object.entries(recipe.ingredients).reduce((sum,[index,quantity])=>{const item=catalog.ingredients[Number(index)],size=item.price.packageSize,price=item.price.packagePrice;return sum+(size>0&&price>0?quantity*people*price/size:quantity*people*item.price.unitRate);},0); }
 function shoppingCost() { return totals().reduce((sum,[index,quantity])=>sum+packageCost(quantity,catalog.ingredients[index]),0); }
 function recipeList(recipe,people) {
   return Object.entries(recipe.ingredients).map(([index,count])=>{
@@ -77,7 +77,7 @@ function openRecipe(recipe) {
   $('recipe-name').textContent=recipe.name;
   $('recipe-photo').className='recipe-photo recipe-photo-large '+recipe.imageClass;
   $('recipe-photo').setAttribute('aria-label','Finished '+recipe.name);
-  $('recipe-cost').textContent='Estimated cost to buy all required ingredient packs: '+euro(estimateCost(recipe,active.prefs.people))+' for '+active.prefs.people+(active.prefs.people===1?' person':' people')+'. This assumes you need to buy each pack from scratch; some ingredients will be left over.';
+  $('recipe-cost').textContent='Approx. total cost of the ingredient amounts used: '+euro(estimateCost(recipe,active.prefs.people))+' for '+active.prefs.people+(active.prefs.people===1?' person':' people')+'. The shopping section estimates full packs for the whole week.';
   const sourceBox=$('recipe-source');sourceBox.replaceChildren();
   if(recipe.sources?.length){
     sourceBox.append(label('Original gluten-free adaptation, inspired by: ','span'));
@@ -136,14 +136,14 @@ function render() {
     }
     return day;
   }));
-  $('servings').textContent='For '+active.prefs.people+(active.prefs.people===1?' person':' people')+' · shopping list for '+active.prefs.store+'. Estimated basket cost: '+euro(shoppingCost())+' for the full packs needed across this week, assuming none of the ingredients are already in your cupboard. Prices are rounded to €0.10 and are typical Irish supermarket shelf-price estimates, not live store quotes; offers, brands and pack sizes vary.';
+  $('servings').textContent='For '+active.prefs.people+(active.prefs.people===1?' person':' people')+' · shopping list for '+active.prefs.store+'. Estimated checkout for the full packs needed across this week: '+euro(shoppingCost())+'. Shared ingredients are counted once; this assumes you have none in your cupboard. The store setting organises the list, while prices are typical Irish shelf-price estimates, not live quotes for that shop; offers, brands and pack sizes vary.';
   $('groceries').replaceChildren(...groceryGroups().map(([aisle,items])=>{
     const group=label('','section');group.className='aisle';group.append(label(aisle,'h3'));
     for(const {index,item,quantity} of items) {
       const row=label('','label'),check=document.createElement('input');
       check.type='checkbox';check.checked=active.checked.includes(index);
       check.onchange=()=>{active.checked=active.checked.filter(x=>x!==index);if(check.checked)active.checked.push(index);write();};
-      row.append(check,label(amount(quantity,item.unit)+' '+item.name+(item.check?' · check gluten-free label':''),'span'));
+      const packCount=Math.max(1,Math.ceil(quantity/item.price.packageSize));const packText=' · buy '+packCount+' × '+amount(item.price.packageSize,item.unit)+' '+item.name+' ('+euro(packCount*item.price.packagePrice)+')';row.append(check,label(amount(quantity,item.unit)+' '+item.name+packText+(item.check?' · check gluten-free label':''),'span'));
       group.append(row);
     }
     return group;
@@ -185,7 +185,7 @@ $('copy').onclick=async()=>{
 
 async function start() {
   try{
-    const res=await fetch('catalog.json?v=20261229-7');if(!res.ok)throw new Error();
+    const res=await fetch('catalog.json?v=20261229-8');if(!res.ok)throw new Error();
     catalog=await res.json();byId=new Map(catalog.recipes.map(r=>[r.id,r]));
     if(saved.prefs){
       $('people').value=Number.isInteger(saved.prefs.people)&&saved.prefs.people>=1&&saved.prefs.people<=8?saved.prefs.people:1;
