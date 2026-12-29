@@ -37,7 +37,7 @@
       "check": false
     },
     {
-      "name": "Greek yoghurt",
+      "name": "Plain Greek yoghurt",
       "unit": "g",
       "aisle": "Chilled",
       "check": false
@@ -136,7 +136,7 @@
       "name": "Rice (dry)",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": false
+      "check": true
     },
     {
       "name": "Chicken breast",
