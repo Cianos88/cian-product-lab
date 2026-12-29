@@ -21,3 +21,22 @@ details{margin-top:10px}summary{font-weight:650;color:var(--rose);cursor:pointer
 dialog{max-width:min(90vw,620px);border:1px solid var(--line);border-radius:20px;padding:20px;background:#fff9fc;color:var(--ink)}dialog::backdrop{background:#44243d99}
 footer{font-size:.9rem;color:var(--muted)}[hidden]{display:none!important}
 @media(max-width:590px){main{padding:15px 12px 36px}.hero{grid-template-columns:1fr .68fr;gap:1px}.hero p:last-child{font-size:.94rem}.panel{padding:15px}.fields{grid-template-columns:1fr 1fr}.fields label:last-child{grid-column:1/-1}}
+
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#f5d5e2;color:#702344;font-size:.78rem;font-weight:700}
+.intro-note{max-width:74ch}.care-note{padding:10px 12px;border-left:4px solid #a34372;background:#fff0f5;border-radius:7px;color:#593447;font-size:.92rem}
+.market-note{font-size:.88rem;padding:9px 11px;background:#fff1f6;border-radius:9px}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0 20px}
+.guide-card{background:#fff9fc;border:1px solid var(--line);border-radius:15px;padding:14px}
+.guide-card h3{font-size:20px;margin:0 0 9px}
+.guide-card strong{font-size:.9rem;color:var(--rose)}
+.guide-card p{font-size:.9rem;margin:.55em 0 0}
+.drinks-title{margin-top:24px;padding-top:17px;border-top:1px solid var(--line)}
+.safety-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;margin:15px 0}
+.safety-grid article{padding:14px;border-radius:14px;background:var(--blush)}
+.safety-grid h3{font-size:20px;margin:0 0 7px}
+.safety-grid p{font-size:.91rem;margin:0}
+.source-list{padding-left:20px}
+.source-list li{margin:8px 0}
+#status,#shop-status{min-height:1.3em}
+dialog{max-height:88vh;overflow:auto}
+@media(max-width:590px){.badge{margin-top:5px}.fields{grid-template-columns:1fr}.fields label:last-child{grid-column:auto}.guide-grid{grid-template-columns:1fr}}
