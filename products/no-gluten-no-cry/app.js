@@ -75,7 +75,7 @@ function openRecipe(recipe) {
   $('recipe-name').textContent=recipe.name;
   $('recipe-photo').className='recipe-photo recipe-photo-large '+recipe.imageClass;
   $('recipe-photo').setAttribute('aria-label','Finished '+recipe.name);
-  $('recipe-cost').textContent='Approx. '+euro(estimateCost(recipe))+' per serving · '+euro(estimateCost(recipe,active.prefs.people))+' for '+active.prefs.people+(active.prefs.people===1?' person':' people')+' at the lowest observed / estimated Irish prices.';
+  $('recipe-cost').textContent='Approx. total ingredient cost: '+euro(estimateCost(recipe,active.prefs.people))+' for all listed ingredients for '+active.prefs.people+(active.prefs.people===1?' person':' people')+' using everyday-value estimates.';
   const sourceBox=$('recipe-source');sourceBox.replaceChildren();
   if(recipe.sources?.length){
     sourceBox.append(label('Original gluten-free adaptation, inspired by: ','span'));
@@ -129,12 +129,12 @@ function render() {
       const r=byId.get(id),btn=label('','button');
       btn.type='button';btn.className='meal';
       const photo=label('','span');photo.className='recipe-photo '+r.imageClass;photo.setAttribute('aria-label','Finished '+r.name);
-      btn.append(photo,label(meals[i]+' · '+r.minutes+' min','small'),label(r.name,'span'),label(euro(estimateCost(r))+' approx. / serving','small'));
+      btn.append(photo,label(meals[i]+' · '+r.minutes+' min','small'),label(r.name,'span'),label(euro(estimateCost(r,active.prefs.people))+' total ingredients · '+active.prefs.people+(active.prefs.people===1?' person':' people'),'small'));
       btn.onclick=()=>openRecipe(r);day.append(btn);
     }
     return day;
   }));
-  $('servings').textContent='For '+active.prefs.people+(active.prefs.people===1?' person':' people')+' · shopping list for '+active.prefs.store+'. Meal costs are per serving, based on the lowest comparable prices observed across Irish chains plus estimates for gaps.';
+  $('servings').textContent='For '+active.prefs.people+(active.prefs.people===1?' person':' people')+' · shopping list for '+active.prefs.store+'. Recipe totals add the cost of every listed ingredient at the quantities shown, scaled for the selected people. Totals are rounded to €0.10 and use everyday-value price estimates, not per-serving labels. They value ingredient quantities used, not whole checkout packs, so buying packs can cost more and leave leftovers. Prices checked 29 Dec 2026; some items are estimates and M&S Ireland is not covered.';
   $('groceries').replaceChildren(...groceryGroups().map(([aisle,items])=>{
     const group=label('','section');group.className='aisle';group.append(label(aisle,'h3'));
     for(const {index,item,quantity} of items) {
@@ -183,7 +183,7 @@ $('copy').onclick=async()=>{
 
 async function start() {
   try{
-    const res=await fetch('catalog.json?v=20261229-5');if(!res.ok)throw new Error();
+    const res=await fetch('catalog.json?v=20261229-6');if(!res.ok)throw new Error();
     catalog=await res.json();byId=new Map(catalog.recipes.map(r=>[r.id,r]));
     if(saved.prefs){
       $('people').value=Number.isInteger(saved.prefs.people)&&saved.prefs.people>=1&&saved.prefs.people<=8?saved.prefs.people:1;
