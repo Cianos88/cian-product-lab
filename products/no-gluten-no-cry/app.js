@@ -183,7 +183,7 @@ $('copy').onclick=async()=>{
 
 async function start() {
   try{
-    const res=await fetch('catalog.json?v=20261229-3');if(!res.ok)throw new Error();
+    const res=await fetch('catalog.json?v=20261229-4');if(!res.ok)throw new Error();
     catalog=await res.json();byId=new Map(catalog.recipes.map(r=>[r.id,r]));
     if(saved.prefs){
       $('people').value=Number.isInteger(saved.prefs.people)&&saved.prefs.people>=1&&saved.prefs.people<=8?saved.prefs.people:1;
@@ -201,6 +201,7 @@ async function start() {
 
 function paintPip() {
   const ctx=$('pip').getContext('2d');
+  if(!ctx)return;
   function oval(x,y,rx,ry,colour){ctx.fillStyle=colour;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();}
   const soft=ctx.createRadialGradient(200,160,24,200,160,176);
   soft.addColorStop(0,'#fff9ef');soft.addColorStop(1,'#f3bfd7');
