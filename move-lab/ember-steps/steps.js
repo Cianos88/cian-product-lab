@@ -29,6 +29,7 @@ let sanctuary = {days:{}};
 let partyDates = [];
 let lastArchived = '';
 const nativeStore = window.webkit?.messageHandlers?.sanctuaryStore;
+const android = window.EmberAndroid;
 let saved = true;
 let counting = false;
 let armed = false;
@@ -40,7 +41,7 @@ let sensorTimeout = 0;
 let breathUntil = 0;
 
 try {
-  const raw = window.emberNativeState ?? localStorage.getItem(sanctuaryKey);
+  const raw = android?.getState() ?? window.emberNativeState ?? localStorage.getItem(sanctuaryKey);
   sanctuary = decodeState(raw);
   if (!raw) {
     const previous = Number(localStorage.getItem(legacyKey) || '0');
@@ -170,8 +171,11 @@ function addSteps(amount,manual=false) {
   refreshDate();
   const before=levelFor(today);
   const priorParty=partyDates.at(-1);
-  sanctuary.days[today]=Math.min(Number.MAX_SAFE_INTEGER,(sanctuary.days[today]||0)+amount);
-  persist();
+  if (android) sanctuary = decodeState(android.addSteps(today, amount));
+  else {
+    sanctuary.days[today]=Math.min(Number.MAX_SAFE_INTEGER,(sanctuary.days[today]||0)+amount);
+    persist();
+  }
   const after=levelFor(today);
   if(after===10&&before<10&&viewedDate===today) breathUntil=performance.now()+4200;
   render();
@@ -222,6 +226,10 @@ function stopMotion(message) {
 }
 
 motionButton.onclick = async () => {
+  if (android) {
+    if (android.active()) android.stop(); else android.start();
+    return;
+  }
   if (counting) return stopMotion('Motion counting is off.');
   if (!motionSupported) {
     motionStatus.textContent = 'Phone motion needs a compatible browser on HTTPS. Manual logging works here.';
@@ -313,7 +321,7 @@ render();
 setInterval(refreshDate,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden) refreshDate();});
 
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+if (!android && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register('./worker.js').catch(()=>{});
 }
 const install = document.querySelector('#install');
@@ -325,3 +333,31 @@ window.addEventListener('beforeinstallprompt',event=>{
     await event.prompt();
   };
 });
+
+if (android) {
+  document.querySelector('#tracker-hint').textContent =
+    'Start a walk session to count steps with the phone’s step detector, even with the screen locked.';
+  document.querySelector('#install-help').hidden = true;
+  document.querySelector('#browser-help').textContent =
+    'Android counts steps after you start a session. Stop counting from this screen or from the walk notification if notifications are enabled. Only add steps that weren’t already logged.';
+  let previousState = android.getState();
+  setInterval(() => {
+    const next = android.getState();
+    if (next !== previousState) {
+      previousState = next;
+      const before = levelFor(today);
+      sanctuary = decodeState(next);
+      render();
+      const after = levelFor(today);
+      if (after > before) {
+        notice.textContent = 'Unlocked ' + stages[after][0] + '!';
+        if (after === 10 && viewedDate === today) {
+          breathUntil = performance.now() + 4200;
+          if (!animation) animate(performance.now());
+        }
+      }
+    }
+    motionButton.textContent = android.active() ? 'Stop counting' : 'Start step counting';
+    motionStatus.textContent = android.status();
+  }, 750);
+}

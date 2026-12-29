@@ -15,6 +15,16 @@ The browser demo works with manual step entry. On a compatible phone browser ove
 
 To install it on a phone, host this folder over HTTPS and open the page in a supported browser. Use **Install** or **Add to Home Screen** from the browser menu. The web app caches its files for offline play and manual logging. Sensor permission and behaviour depend on the device and browser.
 
+## Android app
+
+[Download the signed APK](https://cianos88.github.io/MyCV/ember-steps/Ember-Steps.apk) on Android 11 or later. Open the download and follow Android’s install prompts. This is a direct APK distribution. Open Ember Steps and grant Physical activity permission to start a walk. Android’s step detector records steps during a running foreground service, including when you lock the screen. Stop from the app or the notification if notifications are enabled. Recording stops when Android or the user stops the service. No network permissions, accounts, or location access are used. Manual entry remains available.
+
+The source is in [android](android/). Build with Android platform 35, build-tools 35, JDK 17 and a signing keystore with an `ember` key. Set the environment values in the build script and run `bash android/build.sh ./dist` on macOS. The signing key and password stay outside the repository.
+
+## iPhone app
+
+Open the [mobile version](https://cianos88.github.io/MyCV/ember-steps/) in Safari. From Share, choose Add to Home Screen and enable Open as Web App if offered. The Home Screen web app supports the daily sanctuary, festival, offline play after caching and manual step entry. Browser motion tracking only works while the page is visible and sensor access is available.
+
 ## Mac app
 
 The native shell loads the game offline and saves its own archive locally. Enter counts from your phone or watch. From this folder, run `bash mac/build.sh ./dist` on macOS with the Command Line Tools installed. The script creates an app bundle and a ZIP for the Mac architecture used to build it. Local builds are ad hoc signed, without Apple notarization.

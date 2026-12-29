@@ -35,7 +35,7 @@
       <button type="button" class="secondary" id="breath" hidden>Breathe fire</button>
       <div class="controls" id="controls-today">
         <h3>Count as you walk</h3>
-        <p>Uses your phone’s motion sensor while this page is visible.</p>
+        <p id="tracker-hint">Uses your phone’s motion sensor while this page is visible.</p>
         <button id="sensor" type="button">Start motion counting</button>
         <p id="sensor-status" role="status">Motion counting is off.</p>
         <form id="manual">
@@ -49,7 +49,7 @@
         <p id="notice" role="status"></p>
 
         <details><summary>How counting works</summary>
-          <p>Live counting estimates steps from phone motion and stops when the page is hidden. It can miss or overcount steps. Add steps from a phone or watch only if they aren’t already counted here.</p>
+          <p id="browser-help">Live counting estimates steps from phone motion and stops when the page is hidden. It can miss or overcount steps. Add steps from a phone or watch only if they aren’t already counted here.</p>
         </details>
       </div>
     </section>
@@ -76,7 +76,7 @@
     <p id="party-summary"></p>
   </dialog>
   <section class="panel evolution"><h2>Evolution path</h2><ol id="milestones"></ol></section>
-  <footer>
+  <footer id="install-help">
     <button class="secondary" id="install" type="button" hidden>Install Ember Steps</button>
     <details><summary>Use as an app</summary><p>On a supported phone browser, open a secure hosted copy and use Add to Home Screen or Install from the browser menu. Manual step logging works offline once the app is installed and cached.</p></details>
   </footer>
