@@ -19,7 +19,7 @@ ingredients = [
  ('Gluten-free curry powder*','g','Cupboard'),('Olive oil','ml','Cupboard'),
  ('Avocado','each','Produce'),('Plain tofu','g','Protein'),('Ground cumin*','g','Cupboard'),
  ('Chia seeds','g','Cupboard'),('Sweet potato','g','Produce'),
- ('Gluten-free pasta* (dry)','g','Cupboard'),('Plain passata','ml','Cupboard')
+ ('Gluten-free pasta (dry)*','g','Cupboard'),('Plain passata','ml','Cupboard')
 ]
 B,L,D='Breakfast','Lunch','Dinner'
 V,F,M='vegetarian','fish','meat'

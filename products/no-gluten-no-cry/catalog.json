@@ -235,10 +235,10 @@
       "check": false
     },
     {
-      "name": "Gluten-free pasta* (dry)",
+      "name": "Gluten-free pasta (dry)",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": false
+      "check": true
     },
     {
       "name": "Plain passata",
