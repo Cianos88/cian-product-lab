@@ -185,7 +185,7 @@ $('copy').onclick=async()=>{
 
 async function start() {
   try{
-    const res=await fetch('catalog.json?v=20261229-8');if(!res.ok)throw new Error();
+    const res=await fetch('catalog.json?v=20261229-9');if(!res.ok)throw new Error();
     catalog=await res.json();byId=new Map(catalog.recipes.map(r=>[r.id,r]));
     if(saved.prefs){
       $('people').value=Number.isInteger(saved.prefs.people)&&saved.prefs.people>=1&&saved.prefs.people<=8?saved.prefs.people:1;
