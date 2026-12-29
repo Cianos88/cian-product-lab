@@ -131,7 +131,7 @@ function render() {
       const r=byId.get(id),btn=label('','button');
       btn.type='button';btn.className='meal';
       const photo=label('','span');photo.className='recipe-photo '+r.imageClass;photo.setAttribute('aria-label','Finished '+r.name);
-      btn.append(photo,label(meals[i]+' · '+r.minutes+' min','small'),label(r.name,'span'),label(euro(estimateCost(r,active.prefs.people))+' estimated pack total · '+active.prefs.people+(active.prefs.people===1?' person':' people'),'small'));
+      btn.append(photo,label(meals[i]+' · '+r.minutes+' min','small'),label(r.name,'span'),label(euro(estimateCost(r,active.prefs.people))+' total ingredient cost · '+active.prefs.people+(active.prefs.people===1?' person':' people'),'small'));
       btn.onclick=()=>openRecipe(r);day.append(btn);
     }
     return day;
@@ -185,7 +185,7 @@ $('copy').onclick=async()=>{
 
 async function start() {
   try{
-    const res=await fetch('catalog.json?v=20261229-9');if(!res.ok)throw new Error();
+    const res=await fetch('catalog.json?v=20261229-11');if(!res.ok)throw new Error();
     catalog=await res.json();byId=new Map(catalog.recipes.map(r=>[r.id,r]));
     if(saved.prefs){
       $('people').value=Number.isInteger(saved.prefs.people)&&saved.prefs.people>=1&&saved.prefs.people<=8?saved.prefs.people:1;
