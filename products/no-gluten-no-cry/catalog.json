@@ -7,7 +7,10 @@
       "check": false,
       "price": {
         "unitRate": 0.25,
-        "unit": "each"
+        "unit": "each",
+        "packageSize": 6,
+        "packagePrice": 2.79,
+        "packageUnit": "each"
       }
     },
     {
@@ -17,7 +20,10 @@
       "check": false,
       "price": {
         "unitRate": 0.00165,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 1000,
+        "packagePrice": 2.49,
+        "packageUnit": "g"
       }
     },
     {
@@ -27,7 +33,10 @@
       "check": false,
       "price": {
         "unitRate": 0.4,
-        "unit": "each"
+        "unit": "each",
+        "packageSize": 6,
+        "packagePrice": 2.99,
+        "packageUnit": "each"
       }
     },
     {
@@ -37,7 +46,10 @@
       "check": false,
       "price": {
         "unitRate": 0.0065,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 100,
+        "packagePrice": 1.99,
+        "packageUnit": "g"
       }
     },
     {
@@ -47,7 +59,10 @@
       "check": false,
       "price": {
         "unitRate": 0.0035,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 250,
+        "packagePrice": 1.99,
+        "packageUnit": "g"
       }
     },
     {
@@ -57,7 +72,10 @@
       "check": false,
       "price": {
         "unitRate": 0.007,
-        "unit": "ml"
+        "unit": "ml",
+        "packageSize": 500,
+        "packagePrice": 6.49,
+        "packageUnit": "ml"
       }
     },
     {
@@ -67,7 +85,10 @@
       "check": false,
       "price": {
         "unitRate": 0.0022,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 500,
+        "packagePrice": 2.69,
+        "packageUnit": "g"
       }
     },
     {
@@ -77,7 +98,10 @@
       "check": false,
       "price": {
         "unitRate": 0.008,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 250,
+        "packagePrice": 3.49,
+        "packageUnit": "g"
       }
     },
     {
@@ -87,7 +111,10 @@
       "check": true,
       "price": {
         "unitRate": 0.014,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 200,
+        "packagePrice": 3.49,
+        "packageUnit": "g"
       }
     },
     {
@@ -97,7 +124,10 @@
       "check": true,
       "price": {
         "unitRate": 0.014,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 200,
+        "packagePrice": 4.99,
+        "packageUnit": "g"
       }
     },
     {
@@ -107,7 +137,10 @@
       "check": false,
       "price": {
         "unitRate": 0.28,
-        "unit": "each"
+        "unit": "each",
+        "packageSize": 5,
+        "packagePrice": 2.49,
+        "packageUnit": "each"
       }
     },
     {
@@ -117,7 +150,10 @@
       "check": false,
       "price": {
         "unitRate": 0.25,
-        "unit": "each"
+        "unit": "each",
+        "packageSize": 6,
+        "packagePrice": 2.99,
+        "packageUnit": "each"
       }
     },
     {
@@ -127,7 +163,10 @@
       "check": true,
       "price": {
         "unitRate": 0.0045,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 340,
+        "packagePrice": 2.79,
+        "packageUnit": "g"
       }
     },
     {
@@ -137,7 +176,10 @@
       "check": true,
       "price": {
         "unitRate": 0.06,
-        "unit": "each"
+        "unit": "each",
+        "packageSize": 12,
+        "packagePrice": 1.79,
+        "packageUnit": "each"
       }
     },
     {
@@ -147,7 +189,10 @@
       "check": true,
       "price": {
         "unitRate": 0.039,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 100,
+        "packagePrice": 4.49,
+        "packageUnit": "g"
       }
     },
     {
@@ -157,7 +202,10 @@
       "check": false,
       "price": {
         "unitRate": 0.45,
-        "unit": "each"
+        "unit": "each",
+        "packageSize": 1,
+        "packagePrice": 0.79,
+        "packageUnit": "each"
       }
     },
     {
@@ -167,7 +215,10 @@
       "check": true,
       "price": {
         "unitRate": 0.2,
-        "unit": "slices"
+        "unit": "slices",
+        "packageSize": 12,
+        "packagePrice": 3.49,
+        "packageUnit": "slices"
       }
     },
     {
@@ -177,7 +228,10 @@
       "check": false,
       "price": {
         "unitRate": 0.65,
-        "unit": "each"
+        "unit": "each",
+        "packageSize": 1,
+        "packagePrice": 1.29,
+        "packageUnit": "each"
       }
     },
     {
@@ -187,7 +241,10 @@
       "check": false,
       "price": {
         "unitRate": 0.005,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 300,
+        "packagePrice": 2.79,
+        "packageUnit": "g"
       }
     },
     {
@@ -197,7 +254,10 @@
       "check": false,
       "price": {
         "unitRate": 0.05,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 20,
+        "packagePrice": 1.79,
+        "packageUnit": "g"
       }
     },
     {
@@ -207,7 +267,10 @@
       "check": false,
       "price": {
         "unitRate": 0.0011,
-        "unit": "ml"
+        "unit": "ml",
+        "packageSize": 1000,
+        "packagePrice": 1.69,
+        "packageUnit": "ml"
       }
     },
     {
@@ -217,7 +280,10 @@
       "check": true,
       "price": {
         "unitRate": 0.02,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 40,
+        "packagePrice": 2.29,
+        "packageUnit": "g"
       }
     },
     {
@@ -227,7 +293,10 @@
       "check": true,
       "price": {
         "unitRate": 0.0015,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 1000,
+        "packagePrice": 2.49,
+        "packageUnit": "g"
       }
     },
     {
@@ -237,7 +306,10 @@
       "check": false,
       "price": {
         "unitRate": 0.01,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 500,
+        "packagePrice": 6.49,
+        "packageUnit": "g"
       }
     },
     {
@@ -247,7 +319,10 @@
       "check": false,
       "price": {
         "unitRate": 0.0011,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 1000,
+        "packagePrice": 1.79,
+        "packageUnit": "g"
       }
     },
     {
@@ -257,7 +332,10 @@
       "check": false,
       "price": {
         "unitRate": 0.3,
-        "unit": "each"
+        "unit": "each",
+        "packageSize": 3,
+        "packagePrice": 1.79,
+        "packageUnit": "each"
       }
     },
     {
@@ -267,7 +345,10 @@
       "check": false,
       "price": {
         "unitRate": 0.65,
-        "unit": "each"
+        "unit": "each",
+        "packageSize": 1,
+        "packagePrice": 1.29,
+        "packageUnit": "each"
       }
     },
     {
@@ -277,7 +358,10 @@
       "check": true,
       "price": {
         "unitRate": 0.012,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 300,
+        "packagePrice": 4.49,
+        "packageUnit": "g"
       }
     },
     {
@@ -287,7 +371,10 @@
       "check": true,
       "price": {
         "unitRate": 0.003,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 240,
+        "packagePrice": 1.09,
+        "packageUnit": "g"
       }
     },
     {
@@ -297,7 +384,10 @@
       "check": true,
       "price": {
         "unitRate": 0.025,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 40,
+        "packagePrice": 2.29,
+        "packageUnit": "g"
       }
     },
     {
@@ -307,7 +397,10 @@
       "check": false,
       "price": {
         "unitRate": 0.009,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 200,
+        "packagePrice": 2.99,
+        "packageUnit": "g"
       }
     },
     {
@@ -317,7 +410,10 @@
       "check": true,
       "price": {
         "unitRate": 0.014,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 102,
+        "packagePrice": 1.79,
+        "packageUnit": "g"
       }
     },
     {
@@ -327,7 +423,10 @@
       "check": true,
       "price": {
         "unitRate": 0.003,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 150,
+        "packagePrice": 0.99,
+        "packageUnit": "g"
       }
     },
     {
@@ -337,7 +436,10 @@
       "check": true,
       "price": {
         "unitRate": 0.005,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 500,
+        "packagePrice": 3.79,
+        "packageUnit": "g"
       }
     },
     {
@@ -347,7 +449,10 @@
       "check": false,
       "price": {
         "unitRate": 0.0035,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 250,
+        "packagePrice": 1.49,
+        "packageUnit": "g"
       }
     },
     {
@@ -357,7 +462,10 @@
       "check": false,
       "price": {
         "unitRate": 0.004,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 150,
+        "packagePrice": 1.29,
+        "packageUnit": "g"
       }
     },
     {
@@ -367,7 +475,10 @@
       "check": false,
       "price": {
         "unitRate": 0.0057,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 400,
+        "packagePrice": 4.99,
+        "packageUnit": "g"
       }
     },
     {
@@ -377,7 +488,10 @@
       "check": true,
       "price": {
         "unitRate": 0.15,
-        "unit": "each"
+        "unit": "each",
+        "packageSize": 10,
+        "packagePrice": 2.29,
+        "packageUnit": "each"
       }
     },
     {
@@ -387,7 +501,10 @@
       "check": true,
       "price": {
         "unitRate": 0.0035,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 500,
+        "packagePrice": 2.49,
+        "packageUnit": "g"
       }
     },
     {
@@ -397,7 +514,10 @@
       "check": true,
       "price": {
         "unitRate": 0.0017,
-        "unit": "ml"
+        "unit": "ml",
+        "packageSize": 500,
+        "packagePrice": 1.69,
+        "packageUnit": "ml"
       }
     },
     {
@@ -407,7 +527,10 @@
       "check": true,
       "price": {
         "unitRate": 0.003,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 240,
+        "packagePrice": 1.09,
+        "packageUnit": "g"
       }
     },
     {
@@ -417,7 +540,10 @@
       "check": false,
       "price": {
         "unitRate": 0.0104,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 350,
+        "packagePrice": 4.99,
+        "packageUnit": "g"
       }
     },
     {
@@ -427,7 +553,10 @@
       "check": false,
       "price": {
         "unitRate": 0.012,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 400,
+        "packagePrice": 5.49,
+        "packageUnit": "g"
       }
     },
     {
@@ -437,7 +566,10 @@
       "check": false,
       "price": {
         "unitRate": 0.6,
-        "unit": "each"
+        "unit": "each",
+        "packageSize": 3,
+        "packagePrice": 2.99,
+        "packageUnit": "each"
       }
     },
     {
@@ -447,7 +579,10 @@
       "check": true,
       "price": {
         "unitRate": 0.015,
-        "unit": "ml"
+        "unit": "ml",
+        "packageSize": 150,
+        "packagePrice": 3.99,
+        "packageUnit": "ml"
       }
     },
     {
@@ -457,7 +592,10 @@
       "check": true,
       "price": {
         "unitRate": 0.0035,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 900,
+        "packagePrice": 2.79,
+        "packageUnit": "g"
       }
     },
     {
@@ -467,7 +605,10 @@
       "check": false,
       "price": {
         "unitRate": 0.02,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 250,
+        "packagePrice": 5.99,
+        "packageUnit": "g"
       }
     },
     {
@@ -477,7 +618,10 @@
       "check": true,
       "price": {
         "unitRate": 0.0025,
-        "unit": "ml"
+        "unit": "ml",
+        "packageSize": 400,
+        "packagePrice": 1.49,
+        "packageUnit": "ml"
       }
     },
     {
@@ -487,7 +631,10 @@
       "check": true,
       "price": {
         "unitRate": 0.02,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 50,
+        "packagePrice": 2.29,
+        "packageUnit": "g"
       }
     },
     {
@@ -497,7 +644,10 @@
       "check": true,
       "price": {
         "unitRate": 0.003,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 240,
+        "packagePrice": 1.09,
+        "packageUnit": "g"
       }
     },
     {
@@ -507,7 +657,10 @@
       "check": false,
       "price": {
         "unitRate": 0.0016,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 500,
+        "packagePrice": 2.49,
+        "packageUnit": "g"
       }
     },
     {
@@ -517,7 +670,10 @@
       "check": false,
       "price": {
         "unitRate": 0.003,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 650,
+        "packagePrice": 2.99,
+        "packageUnit": "g"
       }
     },
     {
@@ -527,7 +683,10 @@
       "check": true,
       "price": {
         "unitRate": 0.00218,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 500,
+        "packagePrice": 1.09,
+        "packageUnit": "g"
       }
     },
     {
@@ -537,7 +696,10 @@
       "check": false,
       "price": {
         "unitRate": 0.05,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 20,
+        "packagePrice": 1.79,
+        "packageUnit": "g"
       }
     },
     {
@@ -547,7 +709,10 @@
       "check": true,
       "price": {
         "unitRate": 0.0008,
-        "unit": "ml"
+        "unit": "ml",
+        "packageSize": 1000,
+        "packagePrice": 2.49,
+        "packageUnit": "ml"
       }
     },
     {
@@ -557,7 +722,10 @@
       "check": false,
       "price": {
         "unitRate": 0.8,
-        "unit": "each"
+        "unit": "each",
+        "packageSize": 1,
+        "packagePrice": 1.49,
+        "packageUnit": "each"
       }
     },
     {
@@ -567,7 +735,10 @@
       "check": true,
       "price": {
         "unitRate": 0.003,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 240,
+        "packagePrice": 1.09,
+        "packageUnit": "g"
       }
     },
     {
@@ -577,7 +748,10 @@
       "check": true,
       "price": {
         "unitRate": 0.007,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 200,
+        "packagePrice": 2.29,
+        "packageUnit": "g"
       }
     },
     {
@@ -587,7 +761,10 @@
       "check": true,
       "price": {
         "unitRate": 0.005,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 500,
+        "packagePrice": 2.99,
+        "packageUnit": "g"
       }
     },
     {
@@ -597,7 +774,10 @@
       "check": true,
       "price": {
         "unitRate": 0.015,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 100,
+        "packagePrice": 2.79,
+        "packageUnit": "g"
       }
     },
     {
@@ -607,7 +787,10 @@
       "check": true,
       "price": {
         "unitRate": 0.007,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 200,
+        "packagePrice": 3.49,
+        "packageUnit": "g"
       }
     },
     {
@@ -617,7 +800,10 @@
       "check": false,
       "price": {
         "unitRate": 0.0035,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 350,
+        "packagePrice": 1.79,
+        "packageUnit": "g"
       }
     },
     {
@@ -627,7 +813,10 @@
       "check": false,
       "price": {
         "unitRate": 0.005,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 200,
+        "packagePrice": 2.29,
+        "packageUnit": "g"
       }
     },
     {
@@ -637,7 +826,10 @@
       "check": false,
       "price": {
         "unitRate": 0.05,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 20,
+        "packagePrice": 1.79,
+        "packageUnit": "g"
       }
     },
     {
@@ -647,7 +839,10 @@
       "check": true,
       "price": {
         "unitRate": 0.00123,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 400,
+        "packagePrice": 0.99,
+        "packageUnit": "g"
       }
     },
     {
@@ -657,7 +852,10 @@
       "check": true,
       "price": {
         "unitRate": 0.004,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 1000,
+        "packagePrice": 4.49,
+        "packageUnit": "g"
       }
     },
     {
@@ -667,7 +865,10 @@
       "check": true,
       "price": {
         "unitRate": 0.0018,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 500,
+        "packagePrice": 1.79,
+        "packageUnit": "g"
       }
     },
     {
@@ -677,7 +878,10 @@
       "check": true,
       "price": {
         "unitRate": 0.009,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 160,
+        "packagePrice": 1.99,
+        "packageUnit": "g"
       }
     },
     {
@@ -687,7 +891,10 @@
       "check": true,
       "price": {
         "unitRate": 0.0025,
-        "unit": "g"
+        "unit": "g",
+        "packageSize": 500,
+        "packagePrice": 3.49,
+        "packageUnit": "g"
       }
     }
   ],
