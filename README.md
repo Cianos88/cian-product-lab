@@ -65,3 +65,7 @@ Each project README explains the problem, the workflow, what is included, and th
 ## Little Moves Lab
 
 [Four movement games](move-lab/README.md) with original companion art, short daily goals, and progress that carries across breaks.
+
+## No Gluten No Cry
+
+[Gluten-free meal planning and shopping for Android and web](products/no-gluten-no-cry/README.md), with a fixed coeliac-conscious recipe library and optional AI planning.

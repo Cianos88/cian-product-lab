@@ -1,0 +1,643 @@
+{
+  "ingredients": [
+    {
+      "name": "Greek yoghurt",
+      "unit": "g",
+      "aisle": "Chilled",
+      "check": false
+    },
+    {
+      "name": "Banana",
+      "unit": "each",
+      "aisle": "Produce",
+      "check": false
+    },
+    {
+      "name": "Berries",
+      "unit": "g",
+      "aisle": "Produce",
+      "check": false
+    },
+    {
+      "name": "Walnuts",
+      "unit": "g",
+      "aisle": "Cupboard",
+      "check": false
+    },
+    {
+      "name": "Eggs",
+      "unit": "each",
+      "aisle": "Chilled",
+      "check": false
+    },
+    {
+      "name": "Gluten-free bread",
+      "unit": "slices",
+      "aisle": "Cupboard",
+      "check": true
+    },
+    {
+      "name": "Tomato",
+      "unit": "each",
+      "aisle": "Produce",
+      "check": false
+    },
+    {
+      "name": "Spinach",
+      "unit": "g",
+      "aisle": "Produce",
+      "check": false
+    },
+    {
+      "name": "Mushrooms",
+      "unit": "g",
+      "aisle": "Produce",
+      "check": false
+    },
+    {
+      "name": "Apple",
+      "unit": "each",
+      "aisle": "Produce",
+      "check": false
+    },
+    {
+      "name": "Tinned chickpeas (drained)",
+      "unit": "g",
+      "aisle": "Cupboard",
+      "check": false
+    },
+    {
+      "name": "Rice (dry)",
+      "unit": "g",
+      "aisle": "Cupboard",
+      "check": false
+    },
+    {
+      "name": "Potato",
+      "unit": "g",
+      "aisle": "Produce",
+      "check": false
+    },
+    {
+      "name": "Carrots",
+      "unit": "g",
+      "aisle": "Produce",
+      "check": false
+    },
+    {
+      "name": "Broccoli",
+      "unit": "g",
+      "aisle": "Produce",
+      "check": false
+    },
+    {
+      "name": "Lemon",
+      "unit": "each",
+      "aisle": "Produce",
+      "check": false
+    },
+    {
+      "name": "Plain chicken",
+      "unit": "g",
+      "aisle": "Protein",
+      "check": false
+    },
+    {
+      "name": "Plain salmon",
+      "unit": "g",
+      "aisle": "Protein",
+      "check": false
+    },
+    {
+      "name": "Peas",
+      "unit": "g",
+      "aisle": "Frozen",
+      "check": false
+    },
+    {
+      "name": "Plain beef mince",
+      "unit": "g",
+      "aisle": "Protein",
+      "check": false
+    },
+    {
+      "name": "Tinned kidney beans (drained)",
+      "unit": "g",
+      "aisle": "Cupboard",
+      "check": false
+    },
+    {
+      "name": "Plain chopped tomatoes",
+      "unit": "g",
+      "aisle": "Cupboard",
+      "check": false
+    },
+    {
+      "name": "Onion",
+      "unit": "each",
+      "aisle": "Produce",
+      "check": false
+    },
+    {
+      "name": "Cucumber",
+      "unit": "each",
+      "aisle": "Produce",
+      "check": false
+    },
+    {
+      "name": "Plain tinned tuna (drained)",
+      "unit": "g",
+      "aisle": "Protein",
+      "check": false
+    },
+    {
+      "name": "Tinned white beans (drained)",
+      "unit": "g",
+      "aisle": "Cupboard",
+      "check": false
+    },
+    {
+      "name": "Plain turkey strips",
+      "unit": "g",
+      "aisle": "Protein",
+      "check": false
+    },
+    {
+      "name": "Bell pepper",
+      "unit": "each",
+      "aisle": "Produce",
+      "check": false
+    },
+    {
+      "name": "Gluten-free tamari",
+      "unit": "ml",
+      "aisle": "Cupboard",
+      "check": true
+    },
+    {
+      "name": "Feta",
+      "unit": "g",
+      "aisle": "Chilled",
+      "check": false
+    },
+    {
+      "name": "Plain cod",
+      "unit": "g",
+      "aisle": "Protein",
+      "check": false
+    },
+    {
+      "name": "Coconut milk",
+      "unit": "ml",
+      "aisle": "Cupboard",
+      "check": false
+    },
+    {
+      "name": "Gluten-free curry powder",
+      "unit": "g",
+      "aisle": "Cupboard",
+      "check": true
+    },
+    {
+      "name": "Olive oil",
+      "unit": "ml",
+      "aisle": "Cupboard",
+      "check": false
+    },
+    {
+      "name": "Avocado",
+      "unit": "each",
+      "aisle": "Produce",
+      "check": false
+    },
+    {
+      "name": "Plain tofu",
+      "unit": "g",
+      "aisle": "Protein",
+      "check": false
+    },
+    {
+      "name": "Ground cumin",
+      "unit": "g",
+      "aisle": "Cupboard",
+      "check": true
+    },
+    {
+      "name": "Chia seeds",
+      "unit": "g",
+      "aisle": "Cupboard",
+      "check": false
+    },
+    {
+      "name": "Sweet potato",
+      "unit": "g",
+      "aisle": "Produce",
+      "check": false
+    },
+    {
+      "name": "Gluten-free pasta* (dry)",
+      "unit": "g",
+      "aisle": "Cupboard",
+      "check": false
+    },
+    {
+      "name": "Plain passata",
+      "unit": "ml",
+      "aisle": "Cupboard",
+      "check": false
+    }
+  ],
+  "recipes": [
+    {
+      "id": "berry",
+      "name": "Berry yoghurt bowl",
+      "meal": "Breakfast",
+      "diet": "vegetarian",
+      "dairy": true,
+      "minutes": 5,
+      "ingredients": {
+        "0": 170,
+        "1": 1,
+        "2": 80,
+        "3": 15
+      },
+      "method": "Spoon yoghurt into a bowl. Top with sliced banana, berries and chopped walnuts."
+    },
+    {
+      "id": "eggs",
+      "name": "Tomato and eggs on toast",
+      "meal": "Breakfast",
+      "diet": "vegetarian",
+      "dairy": false,
+      "minutes": 12,
+      "ingredients": {
+        "4": 2,
+        "5": 2,
+        "6": 1,
+        "33": 5
+      },
+      "method": "Toast the gluten-free bread in a separate toaster or toaster bag. Scramble the eggs in oil and serve with sliced tomato."
+    },
+    {
+      "id": "omelette",
+      "name": "Mushroom and spinach omelette",
+      "meal": "Breakfast",
+      "diet": "vegetarian",
+      "dairy": false,
+      "minutes": 15,
+      "ingredients": {
+        "4": 2,
+        "8": 80,
+        "7": 40,
+        "33": 5
+      },
+      "method": "Soften mushrooms in oil, wilt the spinach, add beaten eggs and cook until set."
+    },
+    {
+      "id": "apple",
+      "name": "Apple, walnut and chia yoghurt",
+      "meal": "Breakfast",
+      "diet": "vegetarian",
+      "dairy": true,
+      "minutes": 5,
+      "ingredients": {
+        "0": 180,
+        "9": 1,
+        "3": 15,
+        "37": 10
+      },
+      "method": "Chop the apple and walnuts, then fold into the yoghurt with chia seeds."
+    },
+    {
+      "id": "avocado",
+      "name": "Avocado and egg toast",
+      "meal": "Breakfast",
+      "diet": "vegetarian",
+      "dairy": false,
+      "minutes": 12,
+      "ingredients": {
+        "34": 0.5,
+        "4": 2,
+        "5": 2,
+        "15": 0.25
+      },
+      "method": "Mash avocado with lemon. Spread on gluten-free toast and top with cooked eggs."
+    },
+    {
+      "id": "hash",
+      "name": "Crispy potato and pepper hash",
+      "meal": "Breakfast",
+      "diet": "vegetarian",
+      "dairy": false,
+      "minutes": 25,
+      "ingredients": {
+        "12": 180,
+        "27": 0.5,
+        "4": 2,
+        "33": 8
+      },
+      "method": "Dice and parboil the potato. Fry it with chopped pepper in oil, then add eggs and cook until set."
+    },
+    {
+      "id": "banana",
+      "name": "Banana chia breakfast pot",
+      "meal": "Breakfast",
+      "diet": "vegetarian",
+      "dairy": false,
+      "minutes": 8,
+      "ingredients": {
+        "1": 1,
+        "37": 24,
+        "31": 120,
+        "2": 50
+      },
+      "method": "Stir chia with coconut milk and refrigerate until thickened. Top with banana and berries."
+    },
+    {
+      "id": "tuna",
+      "name": "Lemon tuna and white bean salad",
+      "meal": "Lunch",
+      "diet": "fish",
+      "dairy": false,
+      "minutes": 10,
+      "ingredients": {
+        "24": 95,
+        "25": 100,
+        "23": 0.5,
+        "6": 1,
+        "15": 0.5,
+        "33": 5
+      },
+      "method": "Drain tuna and beans. Toss with chopped cucumber and tomato, lemon juice and olive oil."
+    },
+    {
+      "id": "jacket",
+      "name": "Bean and tomato jacket potato",
+      "meal": "Lunch",
+      "diet": "vegetarian",
+      "dairy": false,
+      "minutes": 35,
+      "ingredients": {
+        "12": 280,
+        "25": 110,
+        "21": 120,
+        "7": 30,
+        "33": 5
+      },
+      "method": "Bake or microwave the potato until tender. Simmer beans and tomatoes, stir in spinach, then spoon over the potato."
+    },
+    {
+      "id": "chickpea",
+      "name": "Chickpea, cucumber and feta salad",
+      "meal": "Lunch",
+      "diet": "vegetarian",
+      "dairy": true,
+      "minutes": 10,
+      "ingredients": {
+        "10": 125,
+        "23": 0.5,
+        "29": 40,
+        "6": 1,
+        "15": 0.5,
+        "33": 5
+      },
+      "method": "Drain chickpeas. Toss with diced cucumber, tomato, feta and lemon dressing."
+    },
+    {
+      "id": "ricebowl",
+      "name": "Roast carrot and chickpea rice bowl",
+      "meal": "Lunch",
+      "diet": "vegetarian",
+      "dairy": false,
+      "minutes": 28,
+      "ingredients": {
+        "13": 130,
+        "10": 115,
+        "11": 65,
+        "36": 2,
+        "33": 8,
+        "15": 0.25
+      },
+      "method": "Cook rice. Roast carrots and chickpeas with cumin and oil. Finish with lemon."
+    },
+    {
+      "id": "avobean",
+      "name": "Avocado and white bean toast",
+      "meal": "Lunch",
+      "diet": "vegetarian",
+      "dairy": false,
+      "minutes": 12,
+      "ingredients": {
+        "25": 100,
+        "34": 0.5,
+        "5": 2,
+        "15": 0.25,
+        "6": 1
+      },
+      "method": "Lightly mash white beans with avocado and lemon. Pile onto gluten-free toast with tomato."
+    },
+    {
+      "id": "salmonpot",
+      "name": "Warm salmon and potato salad",
+      "meal": "Lunch",
+      "diet": "fish",
+      "dairy": false,
+      "minutes": 28,
+      "ingredients": {
+        "17": 120,
+        "12": 200,
+        "18": 70,
+        "15": 0.5,
+        "33": 5
+      },
+      "method": "Boil potatoes and peas. Cook the salmon through, flake it into the vegetables and dress with lemon and oil."
+    },
+    {
+      "id": "tofulunch",
+      "name": "Crisp tofu and cucumber rice bowl",
+      "meal": "Lunch",
+      "diet": "vegetarian",
+      "dairy": false,
+      "minutes": 22,
+      "ingredients": {
+        "35": 125,
+        "23": 0.5,
+        "11": 65,
+        "28": 10,
+        "33": 5
+      },
+      "method": "Cook rice. Cube and fry tofu until golden. Serve with cucumber and gluten-free tamari."
+    },
+    {
+      "id": "tray",
+      "name": "Lemon chicken traybake",
+      "meal": "Dinner",
+      "diet": "meat",
+      "dairy": false,
+      "minutes": 40,
+      "ingredients": {
+        "16": 170,
+        "12": 210,
+        "13": 120,
+        "14": 110,
+        "15": 0.5,
+        "33": 10
+      },
+      "method": "Roast chopped potatoes and carrots with oil. Add plain chicken and broccoli and cook the chicken through. Finish with lemon."
+    },
+    {
+      "id": "chilli",
+      "name": "Beef and kidney bean chilli",
+      "meal": "Dinner",
+      "diet": "meat",
+      "dairy": false,
+      "minutes": 35,
+      "ingredients": {
+        "19": 130,
+        "20": 95,
+        "21": 160,
+        "22": 0.5,
+        "11": 65,
+        "36": 2,
+        "33": 5
+      },
+      "method": "Soften onion and brown mince. Simmer with cumin, beans and tomatoes until fully cooked. Serve over freshly cooked rice."
+    },
+    {
+      "id": "salmon",
+      "name": "Salmon with potatoes and peas",
+      "meal": "Dinner",
+      "diet": "fish",
+      "dairy": false,
+      "minutes": 30,
+      "ingredients": {
+        "17": 150,
+        "12": 210,
+        "18": 100,
+        "15": 0.5,
+        "33": 6
+      },
+      "method": "Roast the salmon and potatoes separately until cooked through. Boil the peas and add a squeeze of lemon."
+    },
+    {
+      "id": "curry",
+      "name": "Chickpea and spinach curry",
+      "meal": "Dinner",
+      "diet": "vegetarian",
+      "dairy": false,
+      "minutes": 30,
+      "ingredients": {
+        "10": 140,
+        "7": 65,
+        "21": 120,
+        "31": 90,
+        "22": 0.5,
+        "32": 4,
+        "11": 65,
+        "33": 5
+      },
+      "method": "Soften onion with curry powder. Add chickpeas, tomatoes and coconut milk and simmer. Stir in spinach and serve with rice."
+    },
+    {
+      "id": "turkey",
+      "name": "Turkey and pepper rice stir-fry",
+      "meal": "Dinner",
+      "diet": "meat",
+      "dairy": false,
+      "minutes": 25,
+      "ingredients": {
+        "26": 160,
+        "27": 1,
+        "14": 90,
+        "11": 65,
+        "28": 12,
+        "33": 8
+      },
+      "method": "Cook rice. Stir-fry the turkey until cooked through, then add vegetables and gluten-free tamari."
+    },
+    {
+      "id": "cod",
+      "name": "Lemon cod, wedges and broccoli",
+      "meal": "Dinner",
+      "diet": "fish",
+      "dairy": false,
+      "minutes": 35,
+      "ingredients": {
+        "30": 155,
+        "12": 235,
+        "14": 120,
+        "15": 0.5,
+        "33": 9
+      },
+      "method": "Roast potato wedges. Add plain cod and broccoli for the final part of cooking, until the fish is cooked through. Add lemon."
+    },
+    {
+      "id": "beanchilli",
+      "name": "Smoky two-bean chilli",
+      "meal": "Dinner",
+      "diet": "vegetarian",
+      "dairy": false,
+      "minutes": 30,
+      "ingredients": {
+        "20": 110,
+        "25": 90,
+        "21": 170,
+        "22": 0.5,
+        "36": 2,
+        "11": 65,
+        "33": 5
+      },
+      "method": "Soften onion and cumin in oil, add beans and tomatoes, and simmer. Serve with freshly cooked rice."
+    },
+    {
+      "id": "tofu",
+      "name": "Glazed tofu and broccoli rice",
+      "meal": "Dinner",
+      "diet": "vegetarian",
+      "dairy": false,
+      "minutes": 25,
+      "ingredients": {
+        "35": 180,
+        "14": 150,
+        "27": 0.5,
+        "11": 65,
+        "28": 12,
+        "33": 7
+      },
+      "method": "Cook rice. Fry tofu until golden, add chopped broccoli and pepper, and finish with gluten-free tamari."
+    },
+    {
+      "id": "sweet",
+      "name": "Sweet potato and chickpea tray",
+      "meal": "Dinner",
+      "diet": "vegetarian",
+      "dairy": false,
+      "minutes": 35,
+      "ingredients": {
+        "38": 220,
+        "10": 130,
+        "7": 45,
+        "36": 2,
+        "33": 10,
+        "15": 0.5
+      },
+      "method": "Roast diced sweet potato and chickpeas with cumin and oil. Fold in spinach and finish with lemon."
+    },
+    {
+      "id": "pasta",
+      "name": "Tomato, spinach and white bean pasta",
+      "meal": "Dinner",
+      "diet": "vegetarian",
+      "dairy": false,
+      "minutes": 23,
+      "ingredients": {
+        "39": 80,
+        "25": 110,
+        "40": 150,
+        "7": 45,
+        "33": 6
+      },
+      "method": "Cook gluten-free pasta in fresh water using a clean colander. Warm passata and beans, wilt the spinach and toss through."
+    }
+  ]
+}

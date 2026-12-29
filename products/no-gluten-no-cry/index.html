@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbe6ee">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'">
+<title>No Gluten No Cry</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<header class="hero">
+<div><p class="eyebrow">Seven days, sorted</p><h1>No Gluten<br>No Cry</h1><p>Plan your gluten-free week and shop it in one go. Meet Pip, your little meal-planning squirrel.</p></div>
+<canvas id="pip" width="420" height="340" role="img" aria-label="Pip, a pink-cheeked squirrel holding a strawberry"></canvas>
+</header>
+<nav aria-label="Sections"><a href="#plan">Meal plan</a><a href="#shopping">Shopping</a><a href="#checks">Coeliac checks</a></nav>
+<section id="plan" class="panel">
+<h2>Your week</h2>
+<form id="preferences">
+<div class="fields">
+<label>People <input id="people" type="number" min="1" max="8" value="1" required></label>
+<label>Food preference <select id="diet"><option value="any">Everything</option><option value="pescatarian">Pescatarian</option><option value="vegetarian">Vegetarian</option></select></label>
+<label>Cooking pace <select id="speed"><option value="simple">Any time</option><option value="quick">Up to 30 minutes</option></select></label>
+</div>
+<label class="check-line"><input id="dairy" type="checkbox"> Skip dairy</label>
+<div class="actions"><button type="submit">Make my week</button><button id="ai" class="secondary" type="button">Plan with AI</button></div>
+</form>
+<details id="ai-settings">
+<summary>AI connection</summary>
+<p>The planner works offline. Connect your optional AI server to have it arrange meals from the recipe library. Only your food preferences and recipe options are sent.</p>
+<label>Planner endpoint <input id="endpoint" type="url" placeholder="https://your-server.example/plan" autocomplete="off"></label>
+<label>Server access token <input id="token" type="password" autocomplete="off"></label>
+</details>
+<p id="status" role="status"></p>
+<div id="week" class="week"></div>
+</section>
+<section id="shopping" class="panel">
+<div class="section-title"><h2>Shopping list</h2><button type="button" class="secondary" id="copy">Copy list</button></div>
+<p id="servings"></p><p id="shop-status" role="status"></p>
+<div id="groceries" class="groceries"></div>
+</section>
+<section id="checks" class="panel">
+<h2>Coeliac checks</h2>
+<ul><li>Check packaged ingredients every time. Choose gluten-free bread, pasta, tamari and spice mixes marked for review. Check plain packaged items too, including beans, sauces, nuts and seeds.</li>
+<li>Choose plain meat and fish. Avoid bulk bins and shared scoops when cross-contact is unclear.</li>
+<li>Use clean surfaces and utensils, fresh cooking water, and a separate toaster or toaster bag. Keep spreads free of shared crumbs.</li>
+<li>This recipe library is oat-free. The vegetarian option assumes vegetarian-labelled feta where used.</li></ul>
+<p><a href="https://www2.hse.ie/conditions/coeliac-disease/treatment/">HSE guidance</a> · <a href="https://coeliac.ie/treatment-after-diagnosis/ingredients/">Coeliac Society of Ireland</a></p>
+</section>
+<footer>Made for easier gluten-free weeks. Check your own ingredients and kitchen setup.</footer>
+</main>
+<dialog id="recipe"><div class="section-title"><h2 id="recipe-name"></h2><form method="dialog"><button class="secondary">Close</button></form></div><p id="recipe-method"></p><ul id="recipe-ingredients"></ul></dialog>
+</body></html>
