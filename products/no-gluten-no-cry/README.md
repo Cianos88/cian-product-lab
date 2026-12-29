@@ -1,6 +1,6 @@
 # No Gluten No Cry
 
-A seven-day Irish meal planner for people with coeliac disease or gluten sensitivity, with Pip the squirrel. It builds a week from 34 recipes, scales the shopping list by household size and lets you choose an Irish supermarket.
+A seven-day Irish meal planner for people with coeliac disease or gluten sensitivity, with Pip the squirrel. It builds a week from 37 recipes, scales the shopping list by household size and lets you choose an Irish supermarket.
 
 ## Try the browser app
 
@@ -17,16 +17,22 @@ Then open http://127.0.0.1:8791/products/no-gluten-no-cry/ if serving from the r
 - 10 breakfast, 12 lunch and 12 dinner ideas, scaled per person.
 - Coeliac and gluten-sensitivity profiles, vegetarian, pescatarian and vegan options, dairy exclusion and a 30-minute cooking filter.
 - Irish store selection: Aldi Ireland, Lidl Ireland, Dunnes Stores, Marks & Spencer Ireland, Tesco Ireland and SuperValu Ireland.
-- A consolidated shopping checklist, with packaged products clearly flagged for a current gluten-free label check.
+- A consolidated shopping checklist and approximate cost per serving, calculated from low observed Irish prices plus estimates for gaps.
 - Snack and drink ideas with flexible timing cues, plus coeliac kitchen and cross-contact reminders.
 - An optional AI planner that selects only from the fixed recipe library when a user-configured server is available.
 
-The recipe library is oat-free by default. The app does not certify store brands, show live prices, diagnose a condition or guarantee that a meal is safe in a particular kitchen. Packaged ingredients, shared equipment and cross-contact need checking each time.
+The recipe library is oat-free by default. Approximate prices were checked on 29 Dec 2026 against Irish price-comparison listings; M&S Ireland is not covered, some ingredient costs are estimates and prices change. The app does not certify store brands, diagnose a condition or guarantee that a meal is safe in a particular kitchen. Packaged ingredients, shared equipment and cross-contact need checking each time.
 
 ## Source-informed approach
 
 Recipe ideas and guidance were developed using these sources:
 
+- [Irish grocery price tracker](https://item.ie/grocery)
+- [Gluten-free pasta prices in Ireland](https://item.ie/c/gluten-free-pasta)
+- [The Happy Pear: chocolate banana bread inspiration](https://thehappypear.ie/plant-based-and-vegan-recipes/chocolate-banana-bread/)
+- [Jamie Oliver: Bolognese inspiration](https://www.jamieoliver.com/recipes/a-better-bolognese/)
+- [Neven Maguire: ragù alla Bolognese inspiration](https://www.rte.ie/lifestyle/recipes/2017/1109/918660-neven-maguires-ragu-alla-bolognese/)
+- [Gordon Ramsay: mushroom risotto inspiration, adapted here with rice](https://www.gordonramsay.com/gr/recipes/barleyrisotto/)
 - [Coeliac Society of Ireland: ingredients and oats](https://coeliac.ie/treatment-after-diagnosis/ingredients/)
 - [Coeliac Society of Ireland: avoiding cross-contamination at home](https://coeliac.ie/avoiding-gluten-cross-contamination-when-preparing-food-at-home/)
 - [Coeliac Society of Ireland: labelling](https://coeliac.ie/labelling/)

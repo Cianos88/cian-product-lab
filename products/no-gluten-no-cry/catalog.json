@@ -4,385 +4,691 @@
       "name": "Eggs",
       "unit": "each",
       "aisle": "Chilled",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.3,
+        "unit": "each"
+      }
     },
     {
       "name": "Potato",
       "unit": "g",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.00049,
+        "unit": "g"
+      }
     },
     {
       "name": "Tomato",
       "unit": "each",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.3,
+        "unit": "each"
+      }
     },
     {
       "name": "Spinach",
       "unit": "g",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.0048,
+        "unit": "g"
+      }
     },
     {
       "name": "Mushrooms",
       "unit": "g",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.00263,
+        "unit": "g"
+      }
     },
     {
       "name": "Olive oil",
       "unit": "ml",
       "aisle": "Cupboard",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.006,
+        "unit": "ml"
+      }
     },
     {
       "name": "Plain Greek yoghurt",
       "unit": "g",
       "aisle": "Chilled",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.00169,
+        "unit": "g"
+      }
     },
     {
       "name": "Berries",
       "unit": "g",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.007,
+        "unit": "g"
+      }
     },
     {
       "name": "Chia seeds",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.01,
+        "unit": "g"
+      }
     },
     {
       "name": "Walnuts",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.012,
+        "unit": "g"
+      }
     },
     {
       "name": "Banana",
       "unit": "each",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.28,
+        "unit": "each"
+      }
     },
     {
       "name": "Apple",
       "unit": "each",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.35,
+        "unit": "each"
+      }
     },
     {
       "name": "Peanut butter",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.004,
+        "unit": "g"
+      }
     },
     {
       "name": "Plain rice cakes",
       "unit": "each",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.05,
+        "unit": "each"
+      }
     },
     {
       "name": "Smoked salmon",
       "unit": "g",
       "aisle": "Protein",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.03,
+        "unit": "g"
+      }
     },
     {
       "name": "Lemon",
       "unit": "each",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.4,
+        "unit": "each"
+      }
     },
     {
       "name": "Gluten-free bread",
       "unit": "slices",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.17,
+        "unit": "slices"
+      }
     },
     {
       "name": "Cucumber",
       "unit": "each",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.6,
+        "unit": "each"
+      }
     },
     {
       "name": "Cottage cheese",
       "unit": "g",
       "aisle": "Chilled",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.0035,
+        "unit": "g"
+      }
     },
     {
       "name": "Fresh dill",
       "unit": "g",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.025,
+        "unit": "g"
+      }
     },
     {
       "name": "Milk",
       "unit": "ml",
       "aisle": "Chilled",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.00108,
+        "unit": "ml"
+      }
     },
     {
       "name": "Ground cinnamon",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.015,
+        "unit": "g"
+      }
     },
     {
       "name": "Rice (dry)",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.00148,
+        "unit": "g"
+      }
     },
     {
       "name": "Chicken breast",
       "unit": "g",
       "aisle": "Protein",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.00938,
+        "unit": "g"
+      }
     },
     {
       "name": "Carrots",
       "unit": "g",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.00049,
+        "unit": "g"
+      }
     },
     {
       "name": "Red onion",
       "unit": "each",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.2,
+        "unit": "each"
+      }
     },
     {
       "name": "Courgette",
       "unit": "each",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.45,
+        "unit": "each"
+      }
     },
     {
       "name": "Quinoa (dry)",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.008,
+        "unit": "g"
+      }
     },
     {
       "name": "Tinned chickpeas (drained)",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.0023,
+        "unit": "g"
+      }
     },
     {
       "name": "Ground cumin",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.016,
+        "unit": "g"
+      }
     },
     {
       "name": "Feta",
       "unit": "g",
       "aisle": "Chilled",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.008,
+        "unit": "g"
+      }
     },
     {
       "name": "Plain tinned tuna (drained)",
       "unit": "g",
       "aisle": "Protein",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.01,
+        "unit": "g"
+      }
     },
     {
       "name": "Sweetcorn (drained)",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.0025,
+        "unit": "g"
+      }
     },
     {
       "name": "Mayonnaise",
       "unit": "g",
       "aisle": "Chilled",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.004,
+        "unit": "g"
+      }
     },
     {
       "name": "Lettuce",
       "unit": "g",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.002,
+        "unit": "g"
+      }
     },
     {
       "name": "Leek",
       "unit": "g",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.0028,
+        "unit": "g"
+      }
     },
     {
       "name": "Cheddar",
       "unit": "g",
       "aisle": "Chilled",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.00562,
+        "unit": "g"
+      }
     },
     {
       "name": "Gluten-free vegetable stock cube",
       "unit": "each",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.12,
+        "unit": "each"
+      }
     },
     {
       "name": "Red lentils (dry)",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.0024,
+        "unit": "g"
+      }
     },
     {
       "name": "Passata",
       "unit": "ml",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.00125,
+        "unit": "ml"
+      }
     },
     {
       "name": "Tinned kidney beans (drained)",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.0023,
+        "unit": "g"
+      }
     },
     {
       "name": "Lean beef mince",
       "unit": "g",
       "aisle": "Protein",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.00589,
+        "unit": "g"
+      }
     },
     {
       "name": "Turkey mince",
       "unit": "g",
       "aisle": "Protein",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.009,
+        "unit": "g"
+      }
     },
     {
       "name": "Bell pepper",
       "unit": "each",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.45,
+        "unit": "each"
+      }
     },
     {
       "name": "Gluten-free tamari",
       "unit": "ml",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.012,
+        "unit": "ml"
+      }
     },
     {
       "name": "Peas",
       "unit": "g",
       "aisle": "Frozen",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.0028,
+        "unit": "g"
+      }
     },
     {
       "name": "Plain cod",
       "unit": "g",
       "aisle": "Protein",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.016,
+        "unit": "g"
+      }
     },
     {
       "name": "Coconut milk",
       "unit": "ml",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.0015,
+        "unit": "ml"
+      }
     },
     {
       "name": "Gluten-free curry powder",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.018,
+        "unit": "g"
+      }
     },
     {
       "name": "Tinned white beans (drained)",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.0023,
+        "unit": "g"
+      }
     },
     {
       "name": "Sweet potato",
       "unit": "g",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.0014,
+        "unit": "g"
+      }
     },
     {
       "name": "Cauliflower",
       "unit": "g",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.0025,
+        "unit": "g"
+      }
     },
     {
       "name": "Gluten-free pasta (dry)",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.00198,
+        "unit": "g"
+      }
     },
     {
       "name": "Fresh basil",
       "unit": "g",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.02,
+        "unit": "g"
+      }
     },
     {
       "name": "Unsweetened calcium-fortified soy drink",
       "unit": "ml",
       "aisle": "Chilled",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.00125,
+        "unit": "ml"
+      }
     },
     {
       "name": "Avocado",
       "unit": "each",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.7,
+        "unit": "each"
+      }
     },
     {
       "name": "Black beans (drained)",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.0023,
+        "unit": "g"
+      }
     },
     {
       "name": "Plain hummus",
       "unit": "g",
       "aisle": "Chilled",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.006,
+        "unit": "g"
+      }
     },
     {
       "name": "Plain popcorn kernels",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.004,
+        "unit": "g"
+      }
     },
     {
       "name": "Dark chocolate",
       "unit": "g",
       "aisle": "Cupboard",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.012,
+        "unit": "g"
+      }
     },
     {
       "name": "Tofu",
       "unit": "g",
       "aisle": "Chilled",
-      "check": true
+      "check": true,
+      "price": {
+        "unitRate": 0.005,
+        "unit": "g"
+      }
     },
     {
       "name": "Broccoli",
       "unit": "g",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.003,
+        "unit": "g"
+      }
     },
     {
       "name": "Green beans",
       "unit": "g",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.004,
+        "unit": "g"
+      }
     },
     {
       "name": "Fresh parsley",
       "unit": "g",
       "aisle": "Produce",
-      "check": false
+      "check": false,
+      "price": {
+        "unitRate": 0.018,
+        "unit": "g"
+      }
+    },
+    {
+      "name": "Tinned chopped tomatoes",
+      "unit": "g",
+      "aisle": "Cupboard",
+      "check": true,
+      "price": {
+        "unitRate": 0.00113,
+        "unit": "g"
+      }
+    },
+    {
+      "name": "Gluten-free plain flour",
+      "unit": "g",
+      "aisle": "Cupboard",
+      "check": true,
+      "price": {
+        "unitRate": 0.004,
+        "unit": "g"
+      }
+    },
+    {
+      "name": "Brown sugar",
+      "unit": "g",
+      "aisle": "Cupboard",
+      "check": true,
+      "price": {
+        "unitRate": 0.0025,
+        "unit": "g"
+      }
+    },
+    {
+      "name": "Gluten-free baking powder",
+      "unit": "g",
+      "aisle": "Cupboard",
+      "check": true,
+      "price": {
+        "unitRate": 0.0015,
+        "unit": "g"
+      }
+    },
+    {
+      "name": "Arborio rice (dry)",
+      "unit": "g",
+      "aisle": "Cupboard",
+      "check": true,
+      "price": {
+        "unitRate": 0.0025,
+        "unit": "g"
+      }
     }
   ],
   "recipes": [
@@ -399,7 +705,8 @@
         "8": 10,
         "9": 10
       },
-      "method": "Spoon the yoghurt into a bowl. Add berries, chia and chopped walnuts. Check the chia and nut pack for gluten cross-contact advice."
+      "method": "Spoon the yoghurt into a bowl. Add berries, chia and chopped walnuts. Check the chia and nut pack for gluten cross-contact advice.",
+      "imageClass": "photo-ba1"
     },
     {
       "id": "potato-skillet",
@@ -415,7 +722,8 @@
         "4": 60,
         "5": 5
       },
-      "method": "Cook diced potato with a splash of water until tender. Add mushrooms, tomato and oil, then fold in spinach until wilted."
+      "method": "Cook diced potato with a splash of water until tender. Add mushrooms, tomato and oil, then fold in spinach until wilted.",
+      "imageClass": "photo-ba2"
     },
     {
       "id": "salmon-toast",
@@ -431,7 +739,8 @@
         "17": 0.5,
         "18": 30
       },
-      "method": "Toast the bread using a clean toaster or toaster bag. Top with cottage cheese, cucumber, lemon and smoked salmon. Check the salmon and bread labels."
+      "method": "Toast the bread using a clean toaster or toaster bag. Top with cottage cheese, cucumber, lemon and smoked salmon. Check the salmon and bread labels.",
+      "imageClass": "photo-ba3"
     },
     {
       "id": "banana-ricecake",
@@ -445,7 +754,8 @@
         "12": 15,
         "13": 2
       },
-      "method": "Spread peanut butter on rice cakes and add sliced banana. Check both packaged products and use a clean knife."
+      "method": "Spread peanut butter on rice cakes and add sliced banana. Check both packaged products and use a clean knife.",
+      "imageClass": "photo-ba4"
     },
     {
       "id": "mushroom-omelette",
@@ -461,7 +771,8 @@
         "5": 5,
         "36": 20
       },
-      "method": "Cook the mushrooms in oil, add spinach, then pour in beaten eggs. Finish with cheddar and cook until the centre is set."
+      "method": "Cook the mushrooms in oil, add spinach, then pour in beaten eggs. Finish with cheddar and cook until the centre is set.",
+      "imageClass": "photo-ba5"
     },
     {
       "id": "apple-rice",
@@ -476,7 +787,8 @@
         "22": 45,
         "54": 180
       },
-      "method": "Simmer rice in the soy drink with water, stirring often, until soft. Top with chopped apple and cinnamon. Check the drink and spice labels."
+      "method": "Simmer rice in the soy drink with water, stirring often, until soft. Top with chopped apple and cinnamon. Check the drink and spice labels.",
+      "imageClass": "photo-ba6"
     },
     {
       "id": "sweet-hash",
@@ -492,7 +804,8 @@
         "50": 150,
         "56": 70
       },
-      "method": "Dice and roast or pan-cook the sweet potato until tender. Add pepper, tomato and rinsed beans; heat through. Check the bean label."
+      "method": "Dice and roast or pan-cook the sweet potato until tender. Add pepper, tomato and rinsed beans; heat through. Check the bean label.",
+      "imageClass": "photo-bb1"
     },
     {
       "id": "avocado-toast",
@@ -508,7 +821,8 @@
         "16": 2,
         "55": 0.5
       },
-      "method": "Mash avocado with lemon, spread on toast and add tomato and chia. Check bread and seed packaging; toast with clean equipment."
+      "method": "Mash avocado with lemon, spread on toast and add tomato and chia. Check bread and seed packaging; toast with clean equipment.",
+      "imageClass": "photo-bb2"
     },
     {
       "id": "chicken-quinoa",
@@ -526,7 +840,8 @@
         "26": 0.5,
         "27": 50
       },
-      "method": "Rinse quinoa if the pack instructs. Roast chopped vegetables with oil until tender and cook the chicken through. Serve together with lemon."
+      "method": "Rinse quinoa if the pack instructs. Roast chopped vegetables with oil until tender and cook the chicken through. Serve together with lemon.",
+      "imageClass": "photo-la1"
     },
     {
       "id": "tuna-potato",
@@ -542,7 +857,8 @@
         "33": 12,
         "34": 20
       },
-      "method": "Bake or microwave the potato until soft. Mix drained tuna and sweetcorn with mayonnaise and serve with lettuce. Check tins and mayonnaise labels."
+      "method": "Bake or microwave the potato until soft. Mix drained tuna and sweetcorn with mayonnaise and serve with lettuce. Check tins and mayonnaise labels.",
+      "imageClass": "photo-la2"
     },
     {
       "id": "chickpea-salad",
@@ -560,7 +876,8 @@
         "30": 30,
         "34": 20
       },
-      "method": "Rinse and drain the chickpeas. Combine with chopped vegetables and feta; dress with lemon and oil. Check the chickpea label."
+      "method": "Rinse and drain the chickpeas. Combine with chopped vegetables and feta; dress with lemon and oil. Check the chickpea label.",
+      "imageClass": "photo-la3"
     },
     {
       "id": "leek-soup",
@@ -576,7 +893,8 @@
         "37": 0.5,
         "49": 90
       },
-      "method": "Soften sliced leek in oil. Add diced potato, beans, water and stock made with a labelled gluten-free cube. Simmer until soft; blend or leave chunky."
+      "method": "Soften sliced leek in oil. Add diced potato, beans, water and stock made with a labelled gluten-free cube. Simmer until soft; blend or leave chunky.",
+      "imageClass": "photo-la4"
     },
     {
       "id": "lentil-soup",
@@ -593,7 +911,8 @@
         "38": 55,
         "39": 130
       },
-      "method": "Soften onion and carrot in oil. Add rinsed lentils, passata, water and labelled gluten-free stock. Simmer until the lentils are soft."
+      "method": "Soften onion and carrot in oil. Add rinsed lentils, passata, water and labelled gluten-free stock. Simmer until the lentils are soft.",
+      "imageClass": "photo-la5"
     },
     {
       "id": "egg-box",
@@ -610,7 +929,8 @@
         "33": 10,
         "34": 30
       },
-      "method": "Boil and cool the eggs, then serve with chopped salad and rice cakes. Mix the egg with mayonnaise if you like; check packaged labels."
+      "method": "Boil and cool the eggs, then serve with chopped salad and rice cakes. Mix the egg with mayonnaise if you like; check packaged labels.",
+      "imageClass": "photo-la6"
     },
     {
       "id": "salmon-potato",
@@ -627,7 +947,8 @@
         "17": 0.5,
         "19": 4
       },
-      "method": "Boil potatoes until tender. Serve with cucumber, dill and a lemon-yoghurt spoon. Check smoked salmon packaging and keep it chilled."
+      "method": "Boil potatoes until tender. Serve with cucumber, dill and a lemon-yoghurt spoon. Check smoked salmon packaging and keep it chilled.",
+      "imageClass": "photo-lb1"
     },
     {
       "id": "bean-rice",
@@ -644,7 +965,8 @@
         "25": 0.25,
         "49": 110
       },
-      "method": "Cook rice. Soften onion, add tomato and rinsed beans, then fold in spinach until wilted. Serve over rice."
+      "method": "Cook rice. Soften onion, add tomato and rinsed beans, then fold in spinach until wilted. Serve over rice.",
+      "imageClass": "photo-lb2"
     },
     {
       "id": "sweet-quinoa",
@@ -662,7 +984,8 @@
         "29": 1,
         "50": 130
       },
-      "method": "Cook quinoa as directed. Roast sweet potato and chickpeas with oil and cumin; serve with spinach and lemon. Check packaged grains and spices."
+      "method": "Cook quinoa as directed. Roast sweet potato and chickpeas with oil and cumin; serve with spinach and lemon. Check packaged grains and spices.",
+      "imageClass": "photo-lb3"
     },
     {
       "id": "hummus-jacket",
@@ -679,7 +1002,8 @@
         "43": 0.5,
         "57": 50
       },
-      "method": "Bake or microwave the potato. Roast carrot and pepper until tender, then top with hummus and serve with lettuce. Check the hummus label."
+      "method": "Bake or microwave the potato. Roast carrot and pepper until tender, then top with hummus and serve with lettuce. Check the hummus label.",
+      "imageClass": "photo-lb4"
     },
     {
       "id": "tofu-rice",
@@ -696,7 +1020,8 @@
         "60": 100,
         "62": 80
       },
-      "method": "Cook rice. Brown tofu in oil, add sliced vegetables and cook until tender. Finish with labelled gluten-free tamari and serve over rice."
+      "method": "Cook rice. Brown tofu in oil, add sliced vegetables and cook until tender. Finish with labelled gluten-free tamari and serve over rice.",
+      "imageClass": "photo-lb5"
     },
     {
       "id": "chicken-tray",
@@ -713,7 +1038,8 @@
         "24": 100,
         "25": 0.5
       },
-      "method": "Roast chopped potato, carrot and onion with oil at 200°C until nearly tender. Add chicken and lemon; cook until chicken is fully cooked through."
+      "method": "Roast chopped potato, carrot and onion with oil at 200°C until nearly tender. Add chicken and lemon; cook until chicken is fully cooked through.",
+      "imageClass": "photo-da1"
     },
     {
       "id": "salmon-mash",
@@ -730,7 +1056,8 @@
         "20": 25,
         "45": 80
       },
-      "method": "Boil potatoes and peas separately. Mash the potatoes with milk. Warm the salmon gently and serve with dill and lemon. Check the salmon label."
+      "method": "Boil potatoes and peas separately. Mash the potatoes with milk. Warm the salmon gently and serve with dill and lemon. Check the salmon label.",
+      "imageClass": "photo-da2"
     },
     {
       "id": "beef-chilli",
@@ -749,7 +1076,8 @@
         "41": 100,
         "43": 0.5
       },
-      "method": "Cook rice. Brown beef and onion, add pepper, cumin, passata and rinsed beans. Simmer until the beef is cooked through and the sauce thickens."
+      "method": "Cook rice. Brown beef and onion, add pepper, cumin, passata and rinsed beans. Simmer until the beef is cooked through and the sauce thickens.",
+      "imageClass": "photo-da3"
     },
     {
       "id": "turkey-stirfry",
@@ -766,7 +1094,8 @@
         "44": 8,
         "45": 50
       },
-      "method": "Cook rice. Brown turkey mince fully, add sliced pepper and peas, then finish with labelled gluten-free tamari. Keep utensils and sauces separate."
+      "method": "Cook rice. Brown turkey mince fully, add sliced pepper and peas, then finish with labelled gluten-free tamari. Keep utensils and sauces separate.",
+      "imageClass": "photo-da4"
     },
     {
       "id": "cod-stew",
@@ -783,7 +1112,8 @@
         "39": 100,
         "46": 120
       },
-      "method": "Soften onion, add potato, passata, water and labelled gluten-free stock. Simmer until the potato is nearly soft, then add cod and cook until it flakes."
+      "method": "Soften onion, add potato, passata, water and labelled gluten-free stock. Simmer until the potato is nearly soft, then add cod and cook until it flakes.",
+      "imageClass": "photo-da5"
     },
     {
       "id": "chickpea-curry",
@@ -801,7 +1131,8 @@
         "48": 2,
         "51": 100
       },
-      "method": "Cook rice. Soften cauliflower in oil, stir in labelled gluten-free curry powder, then add rinsed chickpeas and coconut milk. Simmer and fold in spinach."
+      "method": "Cook rice. Soften cauliflower in oil, stir in labelled gluten-free curry powder, then add rinsed chickpeas and coconut milk. Simmer and fold in spinach.",
+      "imageClass": "photo-da6"
     },
     {
       "id": "lentil-cottage",
@@ -819,7 +1150,8 @@
         "39": 90,
         "45": 40
       },
-      "method": "Simmer lentils, carrot, onion and passata with water until soft. Top with cooked mashed potato and bake until hot through and lightly golden."
+      "method": "Simmer lentils, carrot, onion and passata with water until soft. Top with cooked mashed potato and bake until hot through and lightly golden.",
+      "imageClass": "photo-db1"
     },
     {
       "id": "pasta-bean",
@@ -836,7 +1168,8 @@
         "52": 70,
         "53": 5
       },
-      "method": "Cook labelled gluten-free pasta in fresh water. Warm passata and rinsed beans, fold in spinach, then combine and finish with basil."
+      "method": "Cook labelled gluten-free pasta in fresh water. Warm passata and rinsed beans, fold in spinach, then combine and finish with basil.",
+      "imageClass": "photo-db2"
     },
     {
       "id": "tofu-broccoli",
@@ -852,7 +1185,8 @@
         "60": 120,
         "61": 100
       },
-      "method": "Cook rice. Brown tofu, add broccoli with a splash of water and cover until tender. Finish with labelled gluten-free tamari."
+      "method": "Cook rice. Brown tofu, add broccoli with a splash of water and cover until tender. Finish with labelled gluten-free tamari.",
+      "imageClass": "photo-db3"
     },
     {
       "id": "whitebean-stew",
@@ -870,7 +1204,8 @@
         "39": 130,
         "49": 120
       },
-      "method": "Cook rice. Simmer chopped courgette and carrot with passata and water until tender. Add rinsed beans and spinach and heat through."
+      "method": "Cook rice. Simmer chopped courgette and carrot with passata and water until tender. Add rinsed beans and spinach and heat through.",
+      "imageClass": "photo-db4"
     },
     {
       "id": "quinoa-apple",
@@ -886,7 +1221,8 @@
         "27": 45,
         "54": 150
       },
-      "method": "Rinse quinoa if the pack instructs. Simmer with soy drink and water until soft; top with apple, cinnamon and walnuts. Check the grain and drink labels."
+      "method": "Rinse quinoa if the pack instructs. Simmer with soy drink and water until soft; top with apple, cinnamon and walnuts. Check the grain and drink labels.",
+      "imageClass": "photo-bb3"
     },
     {
       "id": "chia-berry",
@@ -901,7 +1237,8 @@
         "10": 0.5,
         "47": 70
       },
-      "method": "Stir chia into coconut milk and leave to thicken, or chill overnight. Add berries and banana. Check packaged seeds and coconut milk."
+      "method": "Stir chia into coconut milk and leave to thicken, or chill overnight. Add berries and banana. Check packaged seeds and coconut milk.",
+      "imageClass": "photo-bb4"
     },
     {
       "id": "sweetpotato-beans",
@@ -917,7 +1254,8 @@
         "49": 100,
         "50": 180
       },
-      "method": "Bake or microwave the sweet potato until soft. Warm rinsed beans with passata and spinach; spoon over the potato. Check the bean and passata labels."
+      "method": "Bake or microwave the sweet potato until soft. Warm rinsed beans with passata and spinach; spoon over the potato. Check the bean and passata labels.",
+      "imageClass": "photo-lb6"
     },
     {
       "id": "blackbean-chilli",
@@ -935,7 +1273,8 @@
         "50": 100,
         "56": 100
       },
-      "method": "Cook rice. Simmer diced sweet potato, pepper, passata, cumin and rinsed beans with water until tender. Check packaged beans and spice."
+      "method": "Cook rice. Simmer diced sweet potato, pepper, passata, cumin and rinsed beans with water until tender. Check packaged beans and spice.",
+      "imageClass": "photo-db5"
     },
     {
       "id": "quinoa-veg",
@@ -952,7 +1291,92 @@
         "28": 100,
         "51": 120
       },
-      "method": "Rinse quinoa if the pack instructs and cook. Roast cauliflower and chickpeas with oil until tender; serve with spinach and lemon. Check grains and packaged legumes."
+      "method": "Rinse quinoa if the pack instructs and cook. Roast cauliflower and chickpeas with oil until tender; serve with spinach and lemon. Check grains and packaged legumes.",
+      "imageClass": "photo-db6"
+    },
+    {
+      "id": "banana-bread",
+      "name": "Banana bread · inspired by The Happy Pear",
+      "meal": "Breakfast",
+      "diet": "vegetarian",
+      "dairy": false,
+      "minutes": 45,
+      "ingredients": {
+        "0": 0.25,
+        "5": 4,
+        "9": 8,
+        "10": 0.3,
+        "21": 0.5,
+        "54": 10,
+        "59": 5,
+        "65": 40,
+        "66": 12,
+        "67": 1
+      },
+      "method": "Mash the banana and whisk it with egg, oil and milk. Fold in the flour, sugar, cinnamon, baking powder, walnuts and chocolate. Bake in a lined small loaf tin at 180°C until risen and a skewer comes out clean, about 35–40 minutes. Cool before slicing.",
+      "sources": [
+        {
+          "label": "The Happy Pear — Chocolate Banana Bread (inspiration)",
+          "url": "https://thehappypear.ie/plant-based-and-vegan-recipes/chocolate-banana-bread/"
+        }
+      ],
+      "imageClass": "photo-bb5"
+    },
+    {
+      "id": "spaghetti-bolognese",
+      "name": "Gluten-free spaghetti Bolognese · inspired by Jamie Oliver & Neven Maguire",
+      "meal": "Dinner",
+      "diet": "",
+      "dairy": false,
+      "minutes": 35,
+      "ingredients": {
+        "5": 4,
+        "24": 50,
+        "25": 0.25,
+        "37": 0.25,
+        "41": 100,
+        "52": 75,
+        "53": 2,
+        "64": 200
+      },
+      "method": "Soften the onion and carrot in olive oil. Add the mince and brown it well, breaking it up as it cooks. Stir in the chopped tomatoes and gluten-free stock, then simmer for 20 minutes until rich. Cook the gluten-free spaghetti in a separate pan, drain and serve with the sauce and basil. Use clean pans and a fresh colander for coeliac-safe preparation.",
+      "sources": [
+        {
+          "label": "Jamie Oliver — A better Bolognese (inspiration)",
+          "url": "https://www.jamieoliver.com/recipes/a-better-bolognese/"
+        },
+        {
+          "label": "Neven Maguire — Ragù alla Bolognese (inspiration)",
+          "url": "https://www.rte.ie/lifestyle/recipes/2017/1109/918660-neven-maguires-ragu-alla-bolognese/"
+        }
+      ],
+      "imageClass": "photo-dc1"
+    },
+    {
+      "id": "mushroom-risotto",
+      "name": "Mushroom & lemon rice risotto · inspired by Gordon Ramsay",
+      "meal": "Dinner",
+      "diet": "vegetarian",
+      "dairy": true,
+      "minutes": 35,
+      "ingredients": {
+        "4": 100,
+        "5": 5,
+        "15": 0.25,
+        "35": 25,
+        "36": 15,
+        "37": 0.5,
+        "63": 3,
+        "68": 80
+      },
+      "method": "Cook the leek and mushrooms in olive oil until soft. Stir in the rice until glossy. Add hot gluten-free stock a ladle at a time, stirring often, until the rice is tender and creamy, about 20 minutes. Finish with cheddar, lemon zest and parsley. Check the stock label and keep utensils free from gluten cross-contact.",
+      "sources": [
+        {
+          "label": "Gordon Ramsay — Mushroom barley risotto (inspiration; app version uses rice)",
+          "url": "https://www.gordonramsay.com/gr/recipes/barleyrisotto/"
+        }
+      ],
+      "imageClass": "photo-risotto"
     }
   ],
   "snacks": [
@@ -1072,5 +1496,11 @@
       "name": "Coeliac UK — Gluten-free basics",
       "url": "https://www.coeliac.org.uk/living-with-coeliac-disease/food-and-drink/cooking-at-home/back-to-basics/"
     }
-  ]
+  ],
+  "pricing": {
+    "checkedOn": "2026-12-29",
+    "basis": "Lowest comparable published prices observed across Aldi, Lidl, Dunnes Stores, Tesco and SuperValu, with estimates for ingredients without a directly comparable listing. M&S Ireland is not covered by this tracker; mixed-store totals may require more than one shop.",
+    "source": "https://item.ie/grocery",
+    "glutenFreePastaSource": "https://item.ie/c/gluten-free-pasta"
+  }
 }

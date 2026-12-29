@@ -63,7 +63,7 @@ const nf=new Intl.NumberFormat('en-IE',{maximumFractionDigits:1});
 function amount(quantity,unit) {
   return nf.format(quantity)+(unit==='each'?'':' '+unit);
 }
-function recipeList(recipe,people) {
+function euro(value) { return new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(value); }\nfunction estimateCost(recipe,people=1) { return Object.entries(recipe.ingredients).reduce((sum,[index,quantity])=>sum+quantity*catalog.ingredients[Number(index)].price.unitRate,0)*people; }\nfunction recipeList(recipe,people) {
   return Object.entries(recipe.ingredients).map(([index,count])=>{
     const item=catalog.ingredients[Number(index)];
     return amount(count*people,item.unit)+' '+item.name+(item.check?' · check current gluten-free label':'');
@@ -71,6 +71,14 @@ function recipeList(recipe,people) {
 }
 function openRecipe(recipe) {
   $('recipe-name').textContent=recipe.name;
+  $('recipe-photo').className='recipe-photo recipe-photo-large '+recipe.imageClass;
+  $('recipe-photo').setAttribute('aria-label','Finished '+recipe.name);
+  $('recipe-cost').textContent='Approx. '+euro(estimateCost(recipe))+' per serving · '+euro(estimateCost(recipe,active.prefs.people))+' for '+active.prefs.people+(active.prefs.people===1?' person':' people')+' at the lowest observed / estimated Irish prices.';
+  const sourceBox=$('recipe-source');sourceBox.replaceChildren();
+  if(recipe.sources?.length){
+    sourceBox.append(label('Original gluten-free adaptation, inspired by: ','span'));
+    recipe.sources.forEach((source,i)=>{if(i)sourceBox.append(document.createTextNode(' · '));const link=label(source.label,'a');link.href=source.url;link.target='_blank';link.rel='noopener';sourceBox.append(link);});
+  }
   $('recipe-method').textContent=recipe.minutes+' min · '+recipe.method;
   $('recipe-ingredients').replaceChildren(...recipeList(recipe,active.prefs.people).map(x=>label(x,'li')));
   $('recipe-profile-note').textContent=active.prefs.profile==='coeliac'
@@ -118,12 +126,12 @@ function render() {
     for(const [i,id] of row.entries()) {
       const r=byId.get(id),btn=label('','button');
       btn.type='button';btn.className='meal';
-      btn.append(label(meals[i]+' · '+r.minutes+' min','small'),label(r.name,'span'));
+      const photo=label('','span');photo.className='recipe-photo '+r.imageClass;photo.setAttribute('aria-label','Finished '+r.name);\n      btn.append(photo,label(meals[i]+' · '+r.minutes+' min','small'),label(r.name,'span'),label(euro(estimateCost(r))+' approx. / serving','small'));
       btn.onclick=()=>openRecipe(r);day.append(btn);
     }
     return day;
   }));
-  $('servings').textContent='For '+active.prefs.people+(active.prefs.people===1?' person':' people')+' · shopping at '+active.prefs.store+'. Prices are not live in this planner; check the retailer’s current pack and label.';
+  $('servings').textContent='For '+active.prefs.people+(active.prefs.people===1?' person':' people')+' · shopping list for '+active.prefs.store+'. Meal costs are per serving, based on the lowest comparable prices observed across Irish chains plus estimates for gaps.';
   $('groceries').replaceChildren(...groceryGroups().map(([aisle,items])=>{
     const group=label('','section');group.className='aisle';group.append(label(aisle,'h3'));
     for(const {index,item,quantity} of items) {
