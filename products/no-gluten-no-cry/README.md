@@ -1,28 +1,42 @@
 # No Gluten No Cry
 
-A pink seven-day meal planner with Pip, a strawberry-loving squirrel. Set the number of people, choose a food preference and cooking pace, and get 21 meals with recipe details and one combined shopping checklist.
+A seven-day Irish meal planner for people with coeliac disease or gluten sensitivity, with Pip the squirrel. It builds a week from 34 recipes, scales the shopping list by household size and lets you choose an Irish supermarket.
 
-## Try it
+## Try the browser app
 
-- [Browser demo](https://cianos88.github.io/MyCV/no-gluten-no-cry/)
-- [Signed Android APK](https://cianos88.github.io/MyCV/no-gluten-no-cry/No-Gluten-No-Cry.apk) for Android 11 or later
+Open the [live app](https://cianos88.github.io/MyCV/no-gluten-no-cry/). It also runs locally from this folder with:
 
-The Android app includes the full recipe library and works offline. The browser version can run locally from this folder with `python3 -m http.server 8791 --bind 127.0.0.1`. Plans and shopping ticks stay on the device. Opening a new plan starts a new checklist.
+```sh
+python3 -m http.server 8791 --bind 127.0.0.1
+```
 
-## Recipe and shopping logic
+Then open http://127.0.0.1:8791/products/no-gluten-no-cry/ if serving from the repository root, or http://127.0.0.1:8791/ if serving from this folder.
 
-The fixed, oat-free library uses plain ingredients and flags processed products such as gluten-free bread, pasta and tamari for label review. Every recipe has a per-person ingredient list, a method and an estimated cooking time. The grocery list aggregates recipe quantities by ingredient and aisle. Canned ingredient weights are drained weights. “Skip dairy” filters recipes with dairy ingredients. This app does not certify packaged products or eliminate cross-contact risks in a kitchen.
+## What's included
 
-See [HSE coeliac guidance](https://www2.hse.ie/conditions/coeliac-disease/treatment/) and [Coeliac Society of Ireland ingredient guidance](https://coeliac.ie/treatment-after-diagnosis/ingredients/). Check labels and prepare food using coeliac precautions.
+- 10 breakfast, 12 lunch and 12 dinner ideas, scaled per person.
+- Coeliac and gluten-sensitivity profiles, vegetarian, pescatarian and vegan options, dairy exclusion and a 30-minute cooking filter.
+- Irish store selection: Aldi Ireland, Lidl Ireland, Dunnes Stores, Marks & Spencer Ireland, Tesco Ireland and SuperValu Ireland.
+- A consolidated shopping checklist, with packaged products clearly flagged for a current gluten-free label check.
+- Snack and drink ideas with flexible timing cues, plus coeliac kitchen and cross-contact reminders.
+- An optional AI planner that selects only from the fixed recipe library when a user-configured server is available.
 
-## Optional AI planning
+The recipe library is oat-free by default. The app does not certify store brands, show live prices, diagnose a condition or guarantee that a meal is safe in a particular kitchen. Packaged ingredients, shared equipment and cross-contact need checking each time.
 
-Provide `OPENAI_API_KEY` in the **server** environment and run `python3 server.py`. Open http://127.0.0.1:8790 and choose **Plan with AI**. Requests use the OpenAI Responses API. `OPENAI_MODEL` defaults to `gpt-5-mini`.
+## Source-informed approach
 
-To connect the APK to that planner, put the loopback Python server behind your HTTPS reverse proxy and set `NGNC_TOKEN` to a strong random token. In **AI connection**, enter the HTTPS URL ending in `/plan` and your server token. The phone sends food preferences to your server. The server sends only its eligible recipe IDs, names and times to the model. Both the server and client validate all returned IDs against the allowed options. The model cannot write ingredient lists or add recipes. The OpenAI key stays on the server, and requests are billable to its owner. No live AI service is bundled with the download.
+Recipe ideas and guidance were developed using these sources:
 
-The app origin is allowed by default. To connect a separate web-hosted demo, add its origin to the server’s comma-separated `NGNC_ORIGINS` setting. Keep tokens out of git. Add rate limits at your HTTPS proxy before offering access beyond your own devices.
+- [Coeliac Society of Ireland: ingredients and oats](https://coeliac.ie/treatment-after-diagnosis/ingredients/)
+- [Coeliac Society of Ireland: avoiding cross-contamination at home](https://coeliac.ie/avoiding-gluten-cross-contamination-when-preparing-food-at-home/)
+- [Coeliac Society of Ireland: labelling](https://coeliac.ie/labelling/)
+- [Coeliac Society of Ireland: Food List](https://coeliac.ie/about-the-food-list/)
+- [FSAI: gluten-free declarations](https://www.fsai.ie/business-advice/labelling/gluten-free-declarations)
+- [HSE: treatment after coeliac diagnosis](https://www2.hse.ie/conditions/coeliac-disease/treatment/)
+- [HSE: how to eat well](https://www2.hse.ie/living-well/healthy-eating/how-to-eat-well/)
+- [Coeliac UK: cross-contamination at home](https://www.coeliac.org.uk/living-with-coeliac-disease/food-and-drink/cooking-at-home/cross-contamination/)
+- [Coeliac UK: fibre on a gluten-free diet](https://www.coeliac.org.uk/living-with-coeliac-disease/health-and-wellbeing/keeping-healthy/keeping-a-balanced-diet/fibre/)
+- [Coeliac UK: oats](https://www.coeliac.org.uk/living-with-coeliac-disease/food-and-drink/food-and-drink-information/oats/)
+- [Coeliac UK: gluten-free basics](https://www.coeliac.org.uk/living-with-coeliac-disease/food-and-drink/cooking-at-home/back-to-basics/)
 
-## Build the Android APK
-
-Use JDK 17, Android platform 35, Android build-tools 35 and a signing keystore with an `ngnc` key. Set the four environment variables at the top of [android/build.sh](android/build.sh). From this folder run `bash android/build.sh ./dist` on macOS. The Android shell uses local WebView assets and only needs internet for optional AI calls and external references.
+The wording is a summary of general guidance. Check the linked sources and current packaging for product-specific decisions. This project is a planning prototype, not medical advice.
