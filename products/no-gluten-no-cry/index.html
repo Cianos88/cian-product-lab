@@ -4,49 +4,69 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fbe6ee">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'">
-<title>No Gluten No Cry</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+<title>No Gluten No Cry — Irish gluten-free meal planner</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
 </head>
 <body>
 <main>
 <header class="hero">
-<div><p class="eyebrow">Seven days, sorted</p><h1>No Gluten<br>No Cry</h1><p>Plan your gluten-free week and shop it in one go. Meet Pip, your little meal-planning squirrel.</p></div>
+<div><p class="eyebrow">A calmer gluten-free week</p><h1>No Gluten<br>No Cry</h1><p>Practical Irish meal planning for people with coeliac disease or gluten sensitivity. Recipes avoid gluten ingredients; packaged foods and kitchen handling still need your attention.</p></div>
 <canvas id="pip" width="420" height="340" role="img" aria-label="Pip, a pink-cheeked squirrel holding a strawberry"></canvas>
 </header>
-<nav aria-label="Sections"><a href="#plan">Meal plan</a><a href="#shopping">Shopping</a><a href="#checks">Coeliac checks</a></nav>
+<nav aria-label="Sections"><a href="#plan">Meal plan</a><a href="#shopping">Shopping</a><a href="#snacks">Snacks & drinks</a><a href="#checks">Coeliac checks</a></nav>
 <section id="plan" class="panel">
-<h2>Your week</h2>
+<div class="section-title"><div><p class="eyebrow">YOUR WEEK</p><h2>Build a meal plan</h2></div><span class="badge">Irish supermarket options</span></div>
+<p class="intro-note">Choose a profile and preferences. Both profiles use the same gluten-free ingredient library; the coeliac setting gives stricter cross-contact reminders.</p>
 <form id="preferences">
 <div class="fields">
-<label>People <input id="people" type="number" min="1" max="8" value="1" required></label>
-<label>Food preference <select id="diet"><option value="any">Everything</option><option value="pescatarian">Pescatarian</option><option value="vegetarian">Vegetarian</option></select></label>
-<label>Cooking pace <select id="speed"><option value="simple">Any time</option><option value="quick">Up to 30 minutes</option></select></label>
+<label>People<input id="people" type="number" min="1" max="8" value="1" required></label>
+<label>Dietary profile<select id="profile"><option value="coeliac">Coeliac disease — strict gluten-free handling</option><option value="sensitivity">Gluten sensitivity / intolerance</option></select></label>
+<label>Food preference<select id="diet"><option value="any">No preference</option><option value="pescatarian">Pescatarian</option><option value="vegetarian">Vegetarian</option><option value="vegan">Vegan</option></select></label>
+<label>Cooking pace<select id="speed"><option value="simple">Any cooking time</option><option value="quick">30 minutes or less</option></select></label>
+<label>Where will you shop?<select id="store"><option>Aldi Ireland</option><option>Lidl Ireland</option><option>Dunnes Stores</option><option>Marks & Spencer Ireland</option><option>Tesco Ireland</option><option>SuperValu Ireland</option></select></label>
 </div>
-<label class="check-line"><input id="dairy" type="checkbox"> Skip dairy</label>
+<label class="check-line"><input id="dairy" type="checkbox"> Exclude dairy</label>
+<p id="profile-note" class="care-note" role="status">Coeliac mode: recipes stay gluten-free; check packaged labels and prevent cross-contact at every step.</p>
 <div class="actions"><button type="submit">Make my week</button><button id="ai" class="secondary" type="button">Plan with AI</button></div>
 </form>
-<details id="ai-settings">
-<summary>AI connection</summary>
-<p>The planner works offline. Connect your optional AI server to have it arrange meals from the recipe library. Only your food preferences and recipe options are sent.</p>
-<label>Planner endpoint <input id="endpoint" type="url" placeholder="https://your-server.example/plan" autocomplete="off"></label>
-<label>Server access token <input id="token" type="password" autocomplete="off"></label>
-</details>
-<p id="status" role="status"></p>
-<div id="week" class="week"></div>
+<details id="ai-settings"><summary>AI connection</summary><p>The optional planner can only arrange meals from this fixed recipe library. It cannot add ingredients or change recipe details.</p>
+<label>Planner endpoint<input id="endpoint" type="url" placeholder="https://your-server.example/plan" autocomplete="off"></label>
+<label>Server access token<input id="token" type="password" autocomplete="off"></label></details>
+<p id="status" role="status"></p><div id="week" class="week"></div>
 </section>
 <section id="shopping" class="panel">
-<div class="section-title"><h2>Shopping list</h2><button type="button" class="secondary" id="copy">Copy list</button></div>
-<p id="servings"></p><p id="shop-status" role="status"></p>
-<div id="groceries" class="groceries"></div>
+<div class="section-title"><div><p class="eyebrow">SHOPPING</p><h2>Your list</h2></div><button type="button" class="secondary" id="copy">Copy list</button></div>
+<p id="servings"></p><p class="market-note">Prices and product ranges change. This planner does not show live prices or certify a retailer’s own-brand products. Check the current pack label at your chosen store.</p>
+<p id="shop-status" role="status"></p><div id="groceries" class="groceries"></div>
+</section>
+<section id="snacks" class="panel">
+<div class="section-title"><div><p class="eyebrow">BETWEEN MEALS</p><h2>Snack ideas</h2></div></div>
+<p>There’s no fixed snack schedule here. Use these when you’re hungry, facing a long gap, travelling, or want something small around activity.</p>
+<div id="snack-list" class="guide-grid"></div>
+<div class="section-title drinks-title"><div><p class="eyebrow">SIP THROUGH THE DAY</p><h2>Drink ideas</h2></div></div>
+<p>Water is an easy default. Check flavoured, powdered and alcoholic drinks individually; suitability can depend on the exact product.</p>
+<div id="drink-list" class="guide-grid"></div>
 </section>
 <section id="checks" class="panel">
-<h2>Coeliac checks</h2>
-<ul><li>Check packaged ingredients every time. Choose gluten-free bread, pasta, tamari and spice mixes marked for review. Check plain packaged items too, including beans, sauces, nuts and seeds.</li>
-<li>Choose plain meat and fish. Avoid bulk bins and shared scoops when cross-contact is unclear.</li>
-<li>Use clean surfaces and utensils, fresh cooking water, and a separate toaster or toaster bag. Keep spreads free of shared crumbs.</li>
-<li>This recipe library is oat-free. The vegetarian option assumes vegetarian-labelled feta where used.</li></ul>
-<p><a href="https://www2.hse.ie/conditions/coeliac-disease/treatment/">HSE guidance</a> · <a href="https://coeliac.ie/treatment-after-diagnosis/ingredients/">Coeliac Society of Ireland</a></p>
+<p class="eyebrow">SAFETY FIRST</p><h2>Coeliac kitchen checks</h2>
+<p>This app is a planning aid, not a product certification tool or medical advice. Coeliac disease needs strict gluten avoidance. Naturally gluten-free ingredients can still pick up gluten through processing, storage or preparation.</p>
+<div class="safety-grid">
+<article><h3>Read the pack</h3><p>For packaged foods, check the current ingredient list and gluten-free statement. Pay particular attention to bread, pasta, stock, seasoning, sauces, nuts, seeds, tins and ready-to-eat snacks. “Wheat-free” alone does not mean gluten-free.</p></article>
+<article><h3>Handle food separately</h3><p>Clean worktops, pans, utensils and colanders. Keep gluten-free food separate; use a dedicated toaster or toaster bag and clean spreads/knives. Avoid shared frying oil and crumb-contaminated surfaces.</p></article>
+<article><h3>Oats are optional here</h3><p>The recipes are oat-free by default. If you choose oats, use products labelled gluten-free and follow your own clinician’s advice; some people with coeliac disease do not tolerate oats.</p></article>
+<article><h3>Eating out</h3><p>Tell the staff you have coeliac disease, ask about preparation and cross-contact, and check current product or venue guidance. Don’t rely on a dish being marked gluten-free without asking how it is handled.</p></article>
+</div>
+<h3>Sources used</h3>
+<ul class="source-list">
+<li><a href="https://coeliac.ie/treatment-after-diagnosis/ingredients/" target="_blank" rel="noopener">Coeliac Society of Ireland: ingredients and oats</a></li>
+<li><a href="https://coeliac.ie/avoiding-gluten-cross-contamination-when-preparing-food-at-home/" target="_blank" rel="noopener">Coeliac Society of Ireland: cross-contamination at home</a></li>
+<li><a href="https://coeliac.ie/labelling/" target="_blank" rel="noopener">Coeliac Society of Ireland: labelling</a> · <a href="https://coeliac.ie/about-the-food-list/" target="_blank" rel="noopener">Food List</a></li>
+<li><a href="https://www.fsai.ie/business-advice/labelling/gluten-free-declarations" target="_blank" rel="noopener">FSAI: gluten-free declarations</a></li>
+<li><a href="https://www2.hse.ie/conditions/coeliac-disease/treatment/" target="_blank" rel="noopener">HSE: treatment after diagnosis</a> · <a href="https://www2.hse.ie/living-well/healthy-eating/how-to-eat-well/" target="_blank" rel="noopener">HSE: how to eat well</a></li>
+<li><a href="https://www.coeliac.org.uk/living-with-coeliac-disease/food-and-drink/cooking-at-home/cross-contamination/" target="_blank" rel="noopener">Coeliac UK: kitchen cross-contamination</a> · <a href="https://www.coeliac.org.uk/living-with-coeliac-disease/health-and-wellbeing/keeping-healthy/keeping-a-balanced-diet/fibre/" target="_blank" rel="noopener">fibre on a gluten-free diet</a></li>
+<li><a href="https://www.coeliac.org.uk/living-with-coeliac-disease/food-and-drink/food-and-drink-information/oats/" target="_blank" rel="noopener">Coeliac UK: oats</a> · <a href="https://www.coeliac.org.uk/living-with-coeliac-disease/food-and-drink/cooking-at-home/back-to-basics/" target="_blank" rel="noopener">gluten-free basics</a></li>
+</ul>
 </section>
-<footer>Made for easier gluten-free weeks. Check your own ingredients and kitchen setup.</footer>
+<footer>Made for easier gluten-free weeks. Always check current packaging and your own kitchen setup.</footer>
 </main>
-<dialog id="recipe"><div class="section-title"><h2 id="recipe-name"></h2><form method="dialog"><button class="secondary">Close</button></form></div><p id="recipe-method"></p><ul id="recipe-ingredients"></ul></dialog>
+<dialog id="recipe"><div class="section-title"><h2 id="recipe-name"></h2><form method="dialog"><button class="secondary">Close</button></form></div><p id="recipe-method"></p><ul id="recipe-ingredients"></ul><p id="recipe-profile-note" class="care-note"></p></dialog>
 </body></html>
