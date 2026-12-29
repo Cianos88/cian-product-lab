@@ -6,7 +6,7 @@
       "aisle": "Chilled",
       "check": false,
       "price": {
-        "unitRate": 0.3,
+        "unitRate": 0.25,
         "unit": "each"
       }
     },
@@ -16,7 +16,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.00049,
+        "unitRate": 0.00165,
         "unit": "g"
       }
     },
@@ -26,7 +26,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.3,
+        "unitRate": 0.4,
         "unit": "each"
       }
     },
@@ -36,7 +36,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.0048,
+        "unitRate": 0.0065,
         "unit": "g"
       }
     },
@@ -46,7 +46,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.00263,
+        "unitRate": 0.0035,
         "unit": "g"
       }
     },
@@ -56,7 +56,7 @@
       "aisle": "Cupboard",
       "check": false,
       "price": {
-        "unitRate": 0.006,
+        "unitRate": 0.007,
         "unit": "ml"
       }
     },
@@ -66,7 +66,7 @@
       "aisle": "Chilled",
       "check": false,
       "price": {
-        "unitRate": 0.00169,
+        "unitRate": 0.0022,
         "unit": "g"
       }
     },
@@ -76,7 +76,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.007,
+        "unitRate": 0.008,
         "unit": "g"
       }
     },
@@ -86,7 +86,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.01,
+        "unitRate": 0.014,
         "unit": "g"
       }
     },
@@ -96,7 +96,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.012,
+        "unitRate": 0.014,
         "unit": "g"
       }
     },
@@ -116,7 +116,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.35,
+        "unitRate": 0.25,
         "unit": "each"
       }
     },
@@ -126,7 +126,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.004,
+        "unitRate": 0.0045,
         "unit": "g"
       }
     },
@@ -136,7 +136,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.05,
+        "unitRate": 0.06,
         "unit": "each"
       }
     },
@@ -146,7 +146,7 @@
       "aisle": "Protein",
       "check": true,
       "price": {
-        "unitRate": 0.03,
+        "unitRate": 0.039,
         "unit": "g"
       }
     },
@@ -156,7 +156,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.4,
+        "unitRate": 0.45,
         "unit": "each"
       }
     },
@@ -166,7 +166,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.17,
+        "unitRate": 0.2,
         "unit": "slices"
       }
     },
@@ -176,7 +176,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.6,
+        "unitRate": 0.65,
         "unit": "each"
       }
     },
@@ -186,7 +186,7 @@
       "aisle": "Chilled",
       "check": false,
       "price": {
-        "unitRate": 0.0035,
+        "unitRate": 0.005,
         "unit": "g"
       }
     },
@@ -196,7 +196,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.025,
+        "unitRate": 0.05,
         "unit": "g"
       }
     },
@@ -206,7 +206,7 @@
       "aisle": "Chilled",
       "check": false,
       "price": {
-        "unitRate": 0.00108,
+        "unitRate": 0.0011,
         "unit": "ml"
       }
     },
@@ -216,7 +216,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.015,
+        "unitRate": 0.02,
         "unit": "g"
       }
     },
@@ -226,7 +226,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.00148,
+        "unitRate": 0.0015,
         "unit": "g"
       }
     },
@@ -236,7 +236,7 @@
       "aisle": "Protein",
       "check": false,
       "price": {
-        "unitRate": 0.00938,
+        "unitRate": 0.01,
         "unit": "g"
       }
     },
@@ -246,7 +246,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.00049,
+        "unitRate": 0.0011,
         "unit": "g"
       }
     },
@@ -256,7 +256,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.2,
+        "unitRate": 0.3,
         "unit": "each"
       }
     },
@@ -266,7 +266,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.45,
+        "unitRate": 0.65,
         "unit": "each"
       }
     },
@@ -276,7 +276,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.008,
+        "unitRate": 0.012,
         "unit": "g"
       }
     },
@@ -286,7 +286,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.0023,
+        "unitRate": 0.003,
         "unit": "g"
       }
     },
@@ -296,7 +296,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.016,
+        "unitRate": 0.025,
         "unit": "g"
       }
     },
@@ -306,7 +306,7 @@
       "aisle": "Chilled",
       "check": false,
       "price": {
-        "unitRate": 0.008,
+        "unitRate": 0.009,
         "unit": "g"
       }
     },
@@ -316,7 +316,7 @@
       "aisle": "Protein",
       "check": true,
       "price": {
-        "unitRate": 0.01,
+        "unitRate": 0.014,
         "unit": "g"
       }
     },
@@ -326,7 +326,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.0025,
+        "unitRate": 0.003,
         "unit": "g"
       }
     },
@@ -336,7 +336,7 @@
       "aisle": "Chilled",
       "check": true,
       "price": {
-        "unitRate": 0.004,
+        "unitRate": 0.005,
         "unit": "g"
       }
     },
@@ -346,7 +346,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.002,
+        "unitRate": 0.0035,
         "unit": "g"
       }
     },
@@ -356,7 +356,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.0028,
+        "unitRate": 0.004,
         "unit": "g"
       }
     },
@@ -366,7 +366,7 @@
       "aisle": "Chilled",
       "check": false,
       "price": {
-        "unitRate": 0.00562,
+        "unitRate": 0.0057,
         "unit": "g"
       }
     },
@@ -376,7 +376,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.12,
+        "unitRate": 0.15,
         "unit": "each"
       }
     },
@@ -386,7 +386,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.0024,
+        "unitRate": 0.0035,
         "unit": "g"
       }
     },
@@ -396,7 +396,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.00125,
+        "unitRate": 0.0017,
         "unit": "ml"
       }
     },
@@ -406,7 +406,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.0023,
+        "unitRate": 0.003,
         "unit": "g"
       }
     },
@@ -416,7 +416,7 @@
       "aisle": "Protein",
       "check": false,
       "price": {
-        "unitRate": 0.00589,
+        "unitRate": 0.0104,
         "unit": "g"
       }
     },
@@ -426,7 +426,7 @@
       "aisle": "Protein",
       "check": false,
       "price": {
-        "unitRate": 0.009,
+        "unitRate": 0.012,
         "unit": "g"
       }
     },
@@ -436,7 +436,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.45,
+        "unitRate": 0.6,
         "unit": "each"
       }
     },
@@ -446,7 +446,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.012,
+        "unitRate": 0.015,
         "unit": "ml"
       }
     },
@@ -456,7 +456,7 @@
       "aisle": "Frozen",
       "check": true,
       "price": {
-        "unitRate": 0.0028,
+        "unitRate": 0.0035,
         "unit": "g"
       }
     },
@@ -466,7 +466,7 @@
       "aisle": "Protein",
       "check": false,
       "price": {
-        "unitRate": 0.016,
+        "unitRate": 0.02,
         "unit": "g"
       }
     },
@@ -476,7 +476,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.0015,
+        "unitRate": 0.0025,
         "unit": "ml"
       }
     },
@@ -486,7 +486,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.018,
+        "unitRate": 0.02,
         "unit": "g"
       }
     },
@@ -496,7 +496,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.0023,
+        "unitRate": 0.003,
         "unit": "g"
       }
     },
@@ -506,7 +506,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.0014,
+        "unitRate": 0.0016,
         "unit": "g"
       }
     },
@@ -516,7 +516,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.0025,
+        "unitRate": 0.003,
         "unit": "g"
       }
     },
@@ -526,7 +526,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.00198,
+        "unitRate": 0.00218,
         "unit": "g"
       }
     },
@@ -536,7 +536,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.02,
+        "unitRate": 0.05,
         "unit": "g"
       }
     },
@@ -546,7 +546,7 @@
       "aisle": "Chilled",
       "check": true,
       "price": {
-        "unitRate": 0.00125,
+        "unitRate": 0.0008,
         "unit": "ml"
       }
     },
@@ -556,7 +556,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.7,
+        "unitRate": 0.8,
         "unit": "each"
       }
     },
@@ -566,7 +566,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.0023,
+        "unitRate": 0.003,
         "unit": "g"
       }
     },
@@ -576,7 +576,7 @@
       "aisle": "Chilled",
       "check": true,
       "price": {
-        "unitRate": 0.006,
+        "unitRate": 0.007,
         "unit": "g"
       }
     },
@@ -586,7 +586,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.004,
+        "unitRate": 0.005,
         "unit": "g"
       }
     },
@@ -596,7 +596,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.012,
+        "unitRate": 0.015,
         "unit": "g"
       }
     },
@@ -606,7 +606,7 @@
       "aisle": "Chilled",
       "check": true,
       "price": {
-        "unitRate": 0.005,
+        "unitRate": 0.007,
         "unit": "g"
       }
     },
@@ -616,7 +616,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.003,
+        "unitRate": 0.0035,
         "unit": "g"
       }
     },
@@ -626,7 +626,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.004,
+        "unitRate": 0.005,
         "unit": "g"
       }
     },
@@ -636,7 +636,7 @@
       "aisle": "Produce",
       "check": false,
       "price": {
-        "unitRate": 0.018,
+        "unitRate": 0.05,
         "unit": "g"
       }
     },
@@ -646,7 +646,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.00113,
+        "unitRate": 0.00123,
         "unit": "g"
       }
     },
@@ -666,7 +666,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.0025,
+        "unitRate": 0.0018,
         "unit": "g"
       }
     },
@@ -676,7 +676,7 @@
       "aisle": "Cupboard",
       "check": true,
       "price": {
-        "unitRate": 0.0015,
+        "unitRate": 0.009,
         "unit": "g"
       }
     },
@@ -1499,8 +1499,9 @@
   ],
   "pricing": {
     "checkedOn": "2026-12-29",
-    "basis": "Lowest comparable published prices observed across Aldi, Lidl, Dunnes Stores, Tesco and SuperValu, with estimates for ingredients without a directly comparable listing. M&S Ireland is not covered by this tracker; mixed-store totals may require more than one shop.",
-    "source": "https://item.ie/grocery",
+    "basis": "Rounded everyday-value estimates, not a one-off-sale basket. Costs are based on recipe quantities used per serving, not the full checkout price of buying each pack. Unit costs use current Irish retailer comparison and product listings, with conservative estimates for ingredients that lack a comparable current listing. Whole packs may cost more and leave leftovers; M&S Ireland is not covered by the trackers.",
+    "source": "https://fairprice.ie/groceries",
+    "additionalSource": "https://item.ie/grocery",
     "glutenFreePastaSource": "https://item.ie/c/gluten-free-pasta"
   }
 }
