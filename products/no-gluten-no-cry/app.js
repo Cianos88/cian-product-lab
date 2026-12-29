@@ -63,7 +63,7 @@ const nf=new Intl.NumberFormat('en-IE',{maximumFractionDigits:1});
 function amount(quantity,unit) {
   return nf.format(quantity)+(unit==='each'?'':' '+unit);
 }
-function euro(value) { return new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(value); }
+function euro(value) { return new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',minimumFractionDigits:2,maximumFractionDigits:2}).format(Math.round(value*10)/10); }
 function estimateCost(recipe,people=1) { return Object.entries(recipe.ingredients).reduce((sum,[index,quantity])=>sum+quantity*catalog.ingredients[Number(index)].price.unitRate,0)*people; }
 function recipeList(recipe,people) {
   return Object.entries(recipe.ingredients).map(([index,count])=>{
