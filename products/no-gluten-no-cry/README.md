@@ -21,12 +21,13 @@ Then open http://127.0.0.1:8791/products/no-gluten-no-cry/ if serving from the r
 - Snack and drink ideas with flexible timing cues, plus coeliac kitchen and cross-contact reminders.
 - An optional AI planner that selects only from the fixed recipe library when a user-configured server is available.
 
-The recipe library is oat-free by default. Approximate prices were checked on 29 Dec 2026 against Irish price-comparison listings; M&S Ireland is not covered, some ingredient costs are estimates and prices change. The app does not certify store brands, diagnose a condition or guarantee that a meal is safe in a particular kitchen. Packaged ingredients, shared equipment and cross-contact need checking each time.
+The recipe library is oat-free by default. Meal costs are rounded to €0.10 and use everyday-value estimates for recipe quantities, not full-pack checkout totals. Price listings were checked on 29 Dec 2026; some items are estimated, and M&S Ireland is not covered. The app does not certify store brands, diagnose a condition or guarantee that a meal is safe in a particular kitchen. Packaged ingredients, shared equipment and cross-contact need checking each time.
 
 ## Source-informed approach
 
 Recipe ideas and guidance were developed using these sources:
 
+- [FairPrice Irish grocery guide](https://fairprice.ie/groceries)
 - [Irish grocery price tracker](https://item.ie/grocery)
 - [Gluten-free pasta prices in Ireland](https://item.ie/c/gluten-free-pasta)
 - [The Happy Pear: chocolate banana bread inspiration](https://thehappypear.ie/plant-based-and-vegan-recipes/chocolate-banana-bread/)
