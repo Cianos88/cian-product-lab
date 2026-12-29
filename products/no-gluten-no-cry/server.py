@@ -20,18 +20,35 @@ SLOT = threading.BoundedSemaphore(2)
 PUBLIC_FILES = {'/', '/index.html', '/style.css', '/app.js', '/catalog.json'}
 
 
+def diet_allows(recipe, diet):
+    if diet == 'any':
+        return True
+    if diet == 'vegan':
+        return recipe['diet'] == 'vegan'
+    if diet == 'vegetarian':
+        return recipe['diet'] in ('vegan', 'vegetarian')
+    if diet == 'pescatarian':
+        return recipe['diet'] in ('vegan', 'vegetarian', 'fish')
+    return False
+
+
 def recipe_pools(prefs):
     diet, speed, dairy = prefs.get('diet'), prefs.get('speed'), prefs.get('dairy')
-    if (diet not in ('any', 'vegetarian', 'pescatarian') or speed not in ('simple', 'quick')
+    profile = prefs.get('profile', 'coeliac')
+    store = prefs.get('store', 'Tesco Ireland')
+    stores = ('Aldi Ireland', 'Lidl Ireland', 'Dunnes Stores', 'Marks & Spencer Ireland',
+              'Tesco Ireland', 'SuperValu Ireland')
+    if (diet not in ('any', 'vegetarian', 'pescatarian', 'vegan')
+            or speed not in ('simple', 'quick')
+            or profile not in ('coeliac', 'sensitivity') or store not in stores
             or type(dairy) is not bool or type(prefs.get('people')) is not int
             or not 1 <= prefs['people'] <= 8):
         raise ValueError('Invalid meal preferences')
     return [[{'id': r['id'], 'name': r['name'], 'minutes': r['minutes']}
              for r in RECIPES if r['meal'] == meal
-             and (diet == 'any' or r['diet'] == 'vegetarian' or diet == 'pescatarian' and r['diet'] == 'fish')
+             and diet_allows(r, diet)
              and (not dairy or not r['dairy']) and (speed != 'quick' or r['minutes'] <= 30)]
             for meal in MEALS]
-
 
 def choose_plan(pools):
     api_key = os.environ.get('OPENAI_API_KEY')
