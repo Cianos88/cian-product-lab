@@ -9,3 +9,17 @@ button,input{font:inherit;border:1px solid var(--border);border-radius:8px;paddi
 .input-row{display:flex;gap:8px;margin-top:5px}.input-row button{white-space:nowrap}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #ffdc96;outline-offset:3px}
 #sensor-status,#notice{font-size:.92rem}details{margin-top:12px}summary{cursor:pointer;color:var(--ember)}.evolution{margin-top:15px}.evolution ol{columns:2;list-style:none;padding:0;margin:8px 0 0}.evolution li{padding:5px 0;color:var(--muted);break-inside:avoid}.evolution li[aria-current="step"]{color:var(--ember);font-weight:800}.evolution li.unlocked{color:var(--text)}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.evolution ol{columns:1}main{padding:15px 12px 40px}}
+.sanctuary{margin-top:15px;background:radial-gradient(ellipse at 92% 5%,#52354d,var(--panel) 55%)}
+.sanctuary-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sanctuary-head button{flex-shrink:0}button:disabled{opacity:.55;cursor:default}
+.roost{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:8px}
+.roost li{min-width:0}
+.roost button{display:block;width:100%;height:100%;text-align:left;background:#2c2236;color:var(--text);border:1px solid #73506c;font-weight:600}
+.roost button:hover,.roost button[aria-pressed="true"]{border-color:var(--ember);background:#453042}
+.roost button small{display:block;color:var(--muted)}
+.roost .today{border-color:var(--ember)}
+.roost .complete{box-shadow:inset 0 2px #e58048}
+dialog{color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;max-width:min(880px,94vw);max-height:90vh}
+dialog::backdrop{background:#0f0911d9}dialog canvas{border-radius:12px;margin-top:12px}footer{margin-top:15px}
+#return-today{margin-top:8px}.welcome-mark{color:var(--ember)}
+.party-actions{display:flex;flex-wrap:wrap;gap:8px}

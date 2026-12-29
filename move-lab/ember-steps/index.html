@@ -4,9 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#16111c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <title>Ember Steps</title>
   <link rel="stylesheet" href="style.css">
   <script src="dragon.js" defer></script>
+  <script src="sanctuary.js" defer></script>
   <script src="steps.js" defer></script>
 </head>
 <body>
@@ -15,7 +18,7 @@
   <header>
     <p class="kicker">The Ashwing Chronicle</p>
     <h1>Ember Steps</h1>
-    <p>Every 1,000 steps changes your dragon. Take an egg all the way to a fire-breathing Ashwing at 10,000.</p>
+    <p>A fresh egg every day. Raise it through ten evolutions, then meet the dragons you’ve already raised in the sanctuary.</p>
   </header>
   <div class="grid">
     <section class="scene" aria-labelledby="stage">
@@ -24,11 +27,13 @@
       <h2 id="stage">Ember Egg</h2><p id="description"></p></div>
     </section>
     <section class="panel" aria-labelledby="journey">
-      <h2 id="journey">Your journey</h2>
+      <p class="kicker" id="day-label">Today</p><h2 id="journey">Today’s dragon</h2>
       <div class="total"><strong id="steps">0</strong><span> / 10,000 steps</span></div>
       <progress id="progress" max="10000" value="0" aria-label="Steps toward final evolution"></progress>
       <p id="next"></p>
-      <div class="controls">
+      <button id="return-today" class="secondary" type="button" hidden>Return to today</button>
+      <button type="button" class="secondary" id="breath" hidden>Breathe fire</button>
+      <div class="controls" id="controls-today">
         <h3>Count as you walk</h3>
         <p>Uses your phone’s motion sensor while this page is visible.</p>
         <button id="sensor" type="button">Start motion counting</button>
@@ -42,14 +47,39 @@
           </div>
         </form>
         <p id="notice" role="status"></p>
-        <button type="button" class="secondary" id="breath" hidden>Breathe fire</button>
+
         <details><summary>How counting works</summary>
-          <p>Steps accumulate across days in this browser. Live counting estimates steps from phone motion and pauses when you leave the page. It can miss or overcount steps. Use the manual field for steps from a watch or another app. To avoid duplicates, add only steps that aren’t already logged.</p>
+          <p>Live counting estimates steps from phone motion and stops when the page is hidden. It can miss or overcount steps. Add steps from a phone or watch only if they aren’t already counted here.</p>
         </details>
       </div>
     </section>
   </div>
+  <section class="panel sanctuary" aria-labelledby="sanctuary-title">
+    <div class="sanctuary-head">
+      <div><p class="kicker">The sanctuary</p><h2 id="sanctuary-title">A flight of thirty</h2></div>
+      <div class="party-actions"><button id="party" type="button" class="secondary" disabled>See the dragon party</button>
+      <button id="preview-party" type="button" class="secondary">Preview party</button></div>
+    </div>
+    <p id="run"></p>
+    <progress id="run-progress" max="30" value="0" aria-label="Consecutive days at 10,000 steps"></progress>
+    <p class="welcome-mark" id="hatch-run"></p>
+    <p id="greeting"></p>
+    <ul class="roost" id="roost" aria-label="Daily dragon archive"></ul>
+    <details><summary>How the sanctuary works</summary>
+      <p>Every day with steps raises a dragon you keep. Hit 10,000 in one day to raise its final form. Do that on 30 consecutive days to unlock a permanent party. A missed day starts the streak again and your dragons stay in the sanctuary.</p>
+    </details>
+  </section>
+  <dialog id="party-dialog" aria-labelledby="party-title">
+    <div class="sanctuary-head"><div><p class="kicker" id="party-kicker">30 dragons · 30 days</p><h2 id="party-title">The Ashwing Festival</h2></div>
+      <form method="dialog"><button class="secondary">Close</button></form></div>
+    <canvas id="party-scene" width="1000" height="640" role="img"></canvas>
+    <p id="party-summary"></p>
+  </dialog>
   <section class="panel evolution"><h2>Evolution path</h2><ol id="milestones"></ol></section>
+  <footer>
+    <button class="secondary" id="install" type="button" hidden>Install Ember Steps</button>
+    <details><summary>Use as an app</summary><p>On a supported phone browser, open a secure hosted copy and use Add to Home Screen or Install from the browser menu. Manual step logging works offline once the app is installed and cached.</p></details>
+  </footer>
 </main>
 </body>
 </html>

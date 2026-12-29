@@ -80,10 +80,11 @@ function wings(ctx,level, colour) {
   }
 }
 
-function dragon(ctx, level) {
-  const size=.48+level*.084;
+function dragon(ctx, level, x=453, y=495, scale=1, variation=0) {
+  const size=(.48+level*.084)*scale;
   ctx.save();
-  ctx.translate(453,495);
+  ctx.translate(x,y);
+  if (variation) ctx.filter = `hue-rotate(${variation}deg)`;
   ctx.scale(size,size);
   const body=['','#ba765e','#b36b59','#ad654f','#a6604d','#a15e48','#955b49','#704b4a','#784448','#84434a','#984737'][level];
   const copper=level>=7?'#d37653':'#f0aa76';
@@ -148,14 +149,37 @@ function flame(ctx,time) {
   ctx.restore();
 }
 
-function scene(canvas,level,time,breathUntil) {
+function scene(canvas,level,time,breathUntil,greeter=null,variation=0) {
   const ctx=canvas.getContext('2d');
   if(!ctx) return;
   sky(ctx,level);
+  if(greeter && greeter.level>0) {
+    dragon(ctx,greeter.level,level>=7?243:230,413,.54,greeter.tint);
+  }
   if(level===0) egg(ctx);
-  else dragon(ctx,level);
+  else dragon(ctx,level,453,495,1,variation);
   if(level>=7) {
     for(let i=0;i<20;i++) oval(ctx,210+(i*53)%545,165+(i*83)%290,1+i%3,1.5,'#ffb57991');
   }
   if(level===10) flame(ctx,time<breathUntil?time:0);
+}
+
+
+function partyScene(canvas, dates, epoch, animateFire) {
+  const ctx=canvas.getContext('2d');
+  if(!ctx) return;
+  sky(ctx,10);
+  const colours=['#ffbe77','#e8a9cd','#ffe1a3','#fe8f78','#e6ceff'];
+  for(let i=0;i<60;i++) {
+    const x=(i*167+38)%970;
+    const wave=animateFire?Math.sin(epoch/700+i)*9:0;
+    oval(ctx,x,32+(i*79)%570+wave,2+i%4,1+i%3,colours[i%colours.length]);
+  }
+  for(const [index,date] of dates.entries()) {
+    const row=Math.floor(index/6);
+    const x=94+(index%6)*162+(row%2?7:-7);
+    const y=188+row*104;
+    const bounce=animateFire?Math.sin(epoch/300+index*.8)*4:0;
+    dragon(ctx,10,x,y+bounce,.24+(row*.008),dateTint(date));
+  }
 }

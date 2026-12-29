@@ -14,7 +14,7 @@ const stages = [
   ['Ashwing Ascendant', 'A massive, armoured dragon with wings of burning copper and a roar of fire.']
 ];
 
-const key = 'ember-steps:v1';
+const legacyKey = 'ember-steps:v1';
 const gym = document.querySelector('#dragon');
 const motionButton = document.querySelector('#sensor');
 const motionStatus = document.querySelector('#sensor-status');
@@ -23,7 +23,12 @@ const breath = document.querySelector('#breath');
 const entry = document.querySelector('#entry');
 const fmt = new Intl.NumberFormat();
 const motionSupported = window.isSecureContext && typeof window.DeviceMotionEvent !== 'undefined';
-let steps = 0;
+let today = dateKey();
+let viewedDate = today;
+let sanctuary = {days:{}};
+let partyDates = [];
+let lastArchived = '';
+const nativeStore = window.webkit?.messageHandlers?.sanctuaryStore;
 let saved = true;
 let counting = false;
 let armed = false;
@@ -35,13 +40,41 @@ let sensorTimeout = 0;
 let breathUntil = 0;
 
 try {
-  const prior = Number(localStorage.getItem(key) || '0');
-  if (Number.isSafeInteger(prior) && prior >= 0) steps = prior;
+  const raw = window.emberNativeState ?? localStorage.getItem(sanctuaryKey);
+  sanctuary = decodeState(raw);
+  if (!raw) {
+    const previous = Number(localStorage.getItem(legacyKey) || '0');
+    if (Number.isSafeInteger(previous) && previous > 0) sanctuary.days[today] = previous;
+    persist();
+  }
 } catch {
   saved = false;
 }
 
-const stageIndex = () => Math.min(10, Math.floor(steps / 1000));
+function persist() {
+  const raw = JSON.stringify(sanctuary);
+  if (nativeStore) nativeStore.postMessage(raw);
+  try {
+    localStorage.setItem(sanctuaryKey,raw);
+  } catch {
+    saved = Boolean(nativeStore);
+  }
+}
+
+const dateFormat = new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const shortDate = new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',timeZone:'UTC'});
+const levelFor = day => Math.min(10, Math.floor((sanctuary.days[day] || 0) / 1000));
+function dateTint(day) { return ((dayNumber(day) % 9) - 4) * 13; }
+
+function refreshDate() {
+  const next = dateKey();
+  if (next === today) return;
+  if (viewedDate === today) viewedDate = next;
+  today = next;
+  breathUntil = 0;
+  render();
+}
+
 const list = document.querySelector('#milestones');
 const labels = stages.map(([name], index) => {
   const row = document.createElement('li');
@@ -50,41 +83,105 @@ const labels = stages.map(([name], index) => {
 });
 list.replaceChildren(...labels);
 
-function render() {
-  const level = stageIndex();
-  document.querySelector('#steps').textContent = fmt.format(steps);
-  document.querySelector('#progress').value = Math.min(steps, 10000);
-  document.querySelector('#stage').textContent = stages[level][0];
-  document.querySelector('#level').textContent = level;
-  document.querySelector('#description').textContent = stages[level][1];
-  document.querySelector('#next').textContent = level < 10
-    ? fmt.format((level + 1) * 1000 - steps) + ' steps to ' + stages[level + 1][0] + '.'
-    : 'Final form unlocked. Keep walking or let Ashwing breathe fire.';
-  gym.setAttribute('aria-label', stages[level].join('. '));
-  breath.hidden = level !== 10;
-  labels.forEach((row, i) => {
-    row.classList.toggle('unlocked', i <= level);
-    if (i === level) row.setAttribute('aria-current','step');
-    else row.removeAttribute('aria-current');
-  });
-  scene(gym, level, performance.now(), breathUntil);
+const roost = document.querySelector('#roost');
+const partyButton = document.querySelector('#party');
+const dialog = document.querySelector('#party-dialog');
+
+function drawScene(time) {
+  const yesterday = moveDate(today,-1);
+  const greeter = viewedDate===today && levelFor(yesterday)>0
+    ? {level:levelFor(yesterday),tint:dateTint(yesterday)} : null;
+  scene(gym,levelFor(viewedDate),time,breathUntil,greeter,dateTint(viewedDate));
 }
 
-function addSteps(amount, manual = false) {
-  const before = stageIndex();
-  steps = Math.min(Number.MAX_SAFE_INTEGER, steps + amount);
-  try {
-    localStorage.setItem(key, String(steps));
-  } catch {
-    saved = false;
-  }
-  const after = stageIndex();
-  if (after === 10 && before < 10) breathUntil = performance.now() + 4200;
+function renderArchive() {
+  const streak = currentRun(sanctuary.days,today);
+  const hatchRun = currentRun(sanctuary.days,today,1000);
+  const finished = Object.keys(sanctuary.days).filter(key => sanctuary.days[key]>=targetSteps).length;
+  partyDates = earnedParty(sanctuary.days,today);
+  document.querySelector('#run').textContent =
+    fmt.format(streak) + ' consecutive days at 10,000 steps · ' + fmt.format(finished) + ' fully grown in your sanctuary';
+  document.querySelector('#run-progress').value=Math.min(streak,30);
+  document.querySelector('#hatch-run').textContent = 'Hatch streak: ' + fmt.format(hatchRun) + ' days at 1,000 steps.';
+  const yesterday = moveDate(today,-1);
+  document.querySelector('#greeting').textContent = levelFor(yesterday)>0
+    ? stages[levelFor(yesterday)][0] + ' from yesterday is here to greet today’s egg.'
+    : 'Come back tomorrow to see the dragon you raise today. Even a small hatchling gets a place here.';
+  partyButton.disabled = partyDates.length === 0;
+  partyButton.textContent = partyDates.length ? 'See the dragon party' : 'Dragon party · unlock at 30 days';
+
+  const dates = [today,...Object.keys(sanctuary.days).filter(key=>key<today).sort().reverse()];
+  const stateKey = dates.map(date=>`${date}:${levelFor(date)}`).join(',') + '|' + viewedDate;
+  if (stateKey === lastArchived) return;
+  lastArchived=stateKey;
+  const focusedDate=roost.contains(document.activeElement)?document.activeElement.dataset.date:null;
+  roost.replaceChildren(...dates.map(day=>{
+    const row=document.createElement('li');
+    const button=document.createElement('button');
+    const subtitle=document.createElement('small');
+    const level=levelFor(day);
+    button.type='button';
+    button.dataset.date=day;
+    button.textContent=day===today?'Today':shortDate.format(new Date(day+'T00:00:00Z'));
+    button.classList.toggle('today',day===today);
+    button.classList.toggle('complete',level===10);
+    button.setAttribute('aria-pressed',String(day===viewedDate));
+    subtitle.textContent=stages[level][0];
+    button.append(subtitle);
+    button.onclick=()=>{
+      viewedDate=day;
+      breathUntil=0;
+      render();
+    };
+    row.append(button);
+    return row;
+  }));
+  if (focusedDate) roost.querySelector('[data-date="'+focusedDate+'"]')?.focus({preventScroll:true});
+}
+
+function render() {
+  const level=levelFor(viewedDate);
+  const count=sanctuary.days[viewedDate] || 0;
+  document.querySelector('#journey').textContent=viewedDate===today?'Today’s dragon':'Archived dragon';
+  document.querySelector('#day-label').textContent=dateFormat.format(new Date(viewedDate+'T00:00:00Z'));
+  document.querySelector('#steps').textContent=fmt.format(count);
+  document.querySelector('#progress').value=Math.min(count,targetSteps);
+  document.querySelector('#stage').textContent=stages[level][0];
+  document.querySelector('#level').textContent=level;
+  document.querySelector('#description').textContent=stages[level][1];
+  document.querySelector('#next').textContent=level<10
+    ? (viewedDate===today ? fmt.format((level+1)*1000-count)+' steps to '+stages[level+1][0]+'.'
+      : 'This dragon is resting in the sanctuary.')
+    : 'Ashwing Ascendant unlocked.';
+  document.querySelector('#return-today').hidden=viewedDate===today;
+  gym.setAttribute('aria-label',stages[level].join('. '));
+  breath.hidden=level!==10;
+  labels.forEach((row,i)=>{
+    row.classList.toggle('unlocked',i<=level);
+    if(i===level) row.setAttribute('aria-current','step');
+    else row.removeAttribute('aria-current');
+  });
+  document.querySelector('#controls-today').hidden=viewedDate!==today;
+  drawScene(performance.now());
+  renderArchive();
+}
+
+function addSteps(amount,manual=false) {
+  refreshDate();
+  const before=levelFor(today);
+  const priorParty=partyDates.at(-1);
+  sanctuary.days[today]=Math.min(Number.MAX_SAFE_INTEGER,(sanctuary.days[today]||0)+amount);
+  persist();
+  const after=levelFor(today);
+  if(after===10&&before<10&&viewedDate===today) breathUntil=performance.now()+4200;
   render();
-  if (after === 10 && before < 10 && !animation) animate(performance.now());
-  if (after > before || manual) {
-    notice.textContent = (after > before ? 'Unlocked ' + stages[after][0] + '!' :
-      'Added ' + fmt.format(amount) + ' steps.') + (saved ? '' : ' Progress could not be saved in this browser.');
+  if(after===10&&before<10&&viewedDate===today&&!animation) animate(performance.now());
+  if(after>before||manual) {
+    notice.textContent=(after>before?'Unlocked '+stages[after][0]+'!':'Added '+fmt.format(amount)+' steps.')+
+      (saved?'':' Progress could not be saved in this browser.');
+  }
+  if(partyDates.at(-1)&&partyDates.at(-1)!==priorParty) {
+    notice.textContent='Thirty dragons have gathered. Your festival is ready!';
   }
 }
 
@@ -157,11 +254,38 @@ document.addEventListener('visibilitychange',() => {
   if (document.hidden && counting) stopMotion('Counting paused while the page was hidden. Start it again when you’re ready.');
 });
 
-window.addEventListener('storage',event => {
-  if (event.key !== key) return;
-  const total = Number(event.newValue || '0');
-  if (Number.isSafeInteger(total) && total >= 0) {steps = total; render();}
+window.addEventListener('storage',event=>{
+  if(event.key!==sanctuaryKey) return;
+  try {sanctuary=decodeState(event.newValue); render();} catch {}
 });
+
+document.querySelector('#return-today').onclick=()=>{
+  viewedDate=today;
+  render();
+};
+
+let partyAnimation=0;
+let partyStarted=0;
+function openParty(dragons, preview=false) {
+  if(dragons.length!==30) return;
+  dialog.showModal();
+  document.querySelector('#party-kicker').textContent=preview?'Sample festival · 30 dragons':'30 dragons · 30 days';
+  document.querySelector('#party-summary').textContent=preview
+    ? 'A preview of what your sanctuary can unlock. Your real dragons will take these places.'
+    : 'Your thirty Ashwings, from '+shortDate.format(new Date(dragons[0]+'T00:00:00Z'))+
+      ' to '+shortDate.format(new Date(dragons.at(-1)+'T00:00:00Z'))+'. The party stays unlocked.';
+  partyStarted=performance.now();
+  function draw(time) {
+    const moving=!still.matches&&time-partyStarted<5500;
+    partyScene(document.querySelector('#party-scene'),dragons,time,moving);
+    if(moving&&dialog.open) partyAnimation=requestAnimationFrame(draw);
+  }
+  draw(partyStarted);
+}
+partyButton.onclick=()=>openParty(partyDates);
+document.querySelector('#preview-party').onclick=()=>
+  openParty(Array.from({length:30},(_,index)=>moveDate(today,index-29)),true);
+dialog.addEventListener('close',()=>cancelAnimationFrame(partyAnimation));
 
 document.querySelector('#manual').onsubmit = event => {
   event.preventDefault();
@@ -174,7 +298,7 @@ const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 let animation = 0;
 
 function animate(time) {
-  scene(gym, stageIndex(), time, breathUntil);
+  drawScene(time);
   if (!still.matches && time < breathUntil) animation = requestAnimationFrame(animate);
   else animation = 0;
 }
@@ -185,3 +309,19 @@ breath.onclick = () => {
 };
 
 render();
+
+setInterval(refreshDate,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) refreshDate();});
+
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('./worker.js').catch(()=>{});
+}
+const install = document.querySelector('#install');
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  install.hidden=false;
+  install.onclick=async()=>{
+    install.hidden=true;
+    await event.prompt();
+  };
+});
