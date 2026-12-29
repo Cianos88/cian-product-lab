@@ -63,7 +63,9 @@ const nf=new Intl.NumberFormat('en-IE',{maximumFractionDigits:1});
 function amount(quantity,unit) {
   return nf.format(quantity)+(unit==='each'?'':' '+unit);
 }
-function euro(value) { return new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(value); }\nfunction estimateCost(recipe,people=1) { return Object.entries(recipe.ingredients).reduce((sum,[index,quantity])=>sum+quantity*catalog.ingredients[Number(index)].price.unitRate,0)*people; }\nfunction recipeList(recipe,people) {
+function euro(value) { return new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(value); }
+function estimateCost(recipe,people=1) { return Object.entries(recipe.ingredients).reduce((sum,[index,quantity])=>sum+quantity*catalog.ingredients[Number(index)].price.unitRate,0)*people; }
+function recipeList(recipe,people) {
   return Object.entries(recipe.ingredients).map(([index,count])=>{
     const item=catalog.ingredients[Number(index)];
     return amount(count*people,item.unit)+' '+item.name+(item.check?' · check current gluten-free label':'');
@@ -126,7 +128,8 @@ function render() {
     for(const [i,id] of row.entries()) {
       const r=byId.get(id),btn=label('','button');
       btn.type='button';btn.className='meal';
-      const photo=label('','span');photo.className='recipe-photo '+r.imageClass;photo.setAttribute('aria-label','Finished '+r.name);\n      btn.append(photo,label(meals[i]+' · '+r.minutes+' min','small'),label(r.name,'span'),label(euro(estimateCost(r))+' approx. / serving','small'));
+      const photo=label('','span');photo.className='recipe-photo '+r.imageClass;photo.setAttribute('aria-label','Finished '+r.name);
+      btn.append(photo,label(meals[i]+' · '+r.minutes+' min','small'),label(r.name,'span'),label(euro(estimateCost(r))+' approx. / serving','small'));
       btn.onclick=()=>openRecipe(r);day.append(btn);
     }
     return day;
